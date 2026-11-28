@@ -72,20 +72,28 @@
     .sub-pill.active { background: #f05323; color: #ffffff !important; box-shadow: 0 2px 10px rgba(240, 83, 35, 0.35); }
 
     :root[data-theme="light"] {
-      & header { background: rgba(255, 255, 255, 0.86) !important; border-color: #cbd5e1 !important; }
+      & header { background: rgba(255, 255, 255, 0.88) !important; border-color: #cbd5e1 !important; }
       & header img { background: #061626; padding: 3px 8px; border-radius: 10px; }
       & .card { background: #ffffff !important; border-color: #cbd5e1 !important; box-shadow: var(--shadow-card-light) !important; }
       & .input-dark { background: #f8fafc !important; border-color: #cbd5e1 !important; color: #0f172a !important; }
-      & .bg-\[\#051321\], & .bg-\[\#07192b\], & .bg-\[\#0a1e33\] { background-color: #f8fafc !important; }
+      & .bg-\[\#051321\], & .bg-\[\#07192b\], & .bg-\[\#0a1e33\], & .bg-\[\#091322\] { background-color: #f8fafc !important; }
       & .bg-\[\#0c2238\] { background-color: #ffffff !important; }
-      & .border-\[\#1b3a5c\], & .border-\[\#23476e\], & .divide-\[\#1b3a5c\] > :not([hidden]) ~ :not([hidden]) { border-color: #cbd5e1 !important; }
+      & .bg-emerald-950\/10 { background-color: #ecfdf5 !important; }
+      & .hover\:bg-\[\#0c2238\]:hover, & .hover\:bg-\[\#13253e\]:hover { background-color: #eef2f6 !important; }
+      & .border-\[\#1b3a5c\], & .border-\[\#23476e\], & .border-\[\#26466d\], & .divide-\[\#1b3a5c\] > :not([hidden]) ~ :not([hidden]) { border-color: #cbd5e1 !important; }
       & h1, & h2, & h3, & h4 { color: #0f172a !important; }
-      & .text-white:not(.btn-friends):not([class*='bg-orange-']):not([class*='bg-emerald-']):not([class*='bg-sky-']):not([class*='bg-rose-']):not([class*='bg-amber-']), & .text-slate-100, & .text-slate-200 { color: #0f172a !important; }
+      & .text-white:not(.btn-friends):not([class*='bg-orange-']):not([class*='bg-emerald-']):not([class*='bg-sky-']):not([class*='bg-rose-']):not([class*='bg-amber-']):not([class*='bg-slate-']), & .text-slate-100, & .text-slate-200 { color: #0f172a !important; }
       & .text-slate-300 { color: #334155 !important; }
       & .text-slate-400 { color: #475569 !important; }
-      & .text-emerald-400, & .text-emerald-300 { color: #047857 !important; }
-      & .text-sky-400, & .text-sky-300 { color: #0369a1 !important; }
-      & .text-amber-300 { color: #b45309 !important; }
+      & .text-emerald-400, & .text-emerald-300, & .text-emerald-200 { color: #047857 !important; }
+      & .text-sky-400, & .text-sky-300, & .text-sky-200 { color: #0369a1 !important; }
+      & .text-amber-200, & .text-amber-300, & .text-amber-400 { color: #b45309 !important; }
+      & .text-orange-300, & .text-orange-400, & .text-\[\#ff764d\] { color: #c2410c !important; }
+      & .text-rose-300, & .text-rose-400 { color: #be123c !important; }
+      & .modal-backdrop { background: rgba(15, 23, 42, 0.48) !important; }
+      & .modal-sheet { background: #ffffff !important; border-color: #cbd5e1 !important; box-shadow: 0 20px 50px rgba(15, 23, 42, 0.22) !important; }
+      & .sheet-grabber { background: rgba(100, 116, 139, 0.4) !important; }
+      & .qty-mode-btn:not(.active) { color: #475569 !important; }
       & #sellerSidebarNav > button:not(.btn-friends) { background-color: #ffffff !important; color: #0f172a !important; border-color: #cbd5e1 !important; }
       & #eodDiscrepancyWarningBanner { background-color: #fef2f2 !important; border-color: #dc2626 !important; color: #991b1b !important; }
     }
@@ -111,6 +119,20 @@
     #dataLoaderPill { position: fixed; top: 12px; left: 50%; transform: translate(-50%, -18px) scale(0.96); z-index: 9998; display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.45rem 0.95rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700; pointer-events: none; opacity: 0; backdrop-filter: blur(14px); background: light-dark(rgba(255,255,255,0.92), rgba(15,31,53,0.92)); color: light-dark(#0f172a, #f8fafc); border: 1px solid rgba(249,115,22,0.4); transition: opacity 200ms ease, transform 220ms ease; }
     #dataLoaderPill.active { opacity: 1; transform: translate(-50%, 0) scale(1); }
     .loader-orbital { width: 16px; height: 16px; border-radius: 50%; border: 2px solid rgba(249,115,22,0.22); border-top-color: #f97316; animation: spinRing 0.72s linear infinite; }
+    @keyframes sheetPopUp { from { opacity: 0; transform: translateY(22px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes toastSlideIn { from { opacity: 0; transform: translate(-50%, 16px) scale(0.96); } to { opacity: 1; transform: translate(-50%, 0) scale(1); } }
+    .modal-backdrop { position: fixed; inset: 0; z-index: 1050; background: rgba(3, 10, 20, 0.78); backdrop-filter: blur(8px); display: flex; align-items: flex-end; justify-content: center; padding: 0; }
+    .modal-backdrop.hidden { display: none !important; }
+    @media (min-width: 640px) { .modal-backdrop { align-items: center; padding: 1rem; } }
+    .modal-sheet { width: 100%; max-width: 32rem; max-height: 90dvh; overflow-y: auto; border-radius: 22px 22px 0 0 !important; padding: 1.15rem 1.15rem calc(1.25rem + env(safe-area-inset-bottom)) !important; animation: sheetPopUp 210ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+    @media (min-width: 640px) { .modal-sheet { border-radius: 20px !important; padding: 1.35rem !important; } }
+    .modal-sheet.wide { max-width: 44rem; }
+    .sheet-grabber { width: 40px; height: 4px; border-radius: 999px; background: rgba(148, 163, 184, 0.35); margin: 0 auto 0.65rem; }
+    @media (min-width: 640px) { .sheet-grabber { display: none; } }
+    .toast-modern { animation: toastSlideIn 200ms cubic-bezier(0.22, 1, 0.36, 1) both; bottom: calc(1.1rem + env(safe-area-inset-bottom)) !important; max-width: min(92vw, 440px); }
+    .qty-mode-btn { padding: 0.3rem 0.65rem; border-radius: 8px; font-size: 0.7rem; font-weight: 800; color: var(--text-muted); transition: all 150ms ease; cursor: pointer; }
+    .qty-mode-btn.active { background: #f05323; color: #fff !important; box-shadow: 0 2px 8px rgba(240,83,35,0.35); }
+    .ui-ico { width: 1em; height: 1em; display: inline-block; vertical-align: -0.15em; flex-shrink: 0; }
   </style>
 </head>
 <body class="min-h-screen pb-24">
@@ -175,8 +197,8 @@
             <div>
               <label class="block text-xs text-slate-300 mb-1 font-bold">תאריך (יום עבודה — מתחלף ב-08:00)</label>
               <select id="sellerDaySelect" onchange="userPickedDay=true;onSellerDaySelect();saveEodDraft()" class="input-dark text-sm font-bold"></select>
-              <div id="dayAlreadyClosedNotice" class="hidden mt-1.5 px-2.5 py-1.5 rounded-lg bg-rose-500/15 border border-rose-500/50 text-rose-300 text-[11px] font-extrabold">
-                🔒 סוף יום לתאריך זה כבר בוצע — לא ניתן לבצע סגירה כפולה על אותו יום
+              <div id="dayAlreadyClosedNotice" class="hidden mt-1.5 px-2.5 py-1.5 rounded-lg bg-rose-500/15 border border-rose-500/50 text-rose-300 text-[11px] font-extrabold flex items-center gap-1.5">
+                <svg class="ui-ico w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>סוף יום לתאריך זה כבר בוצע — לא ניתן לבצע סגירה כפולה על אותו יום</span>
               </div>
             </div>
             <div>
@@ -651,88 +673,97 @@
           <div id="mgrSupLowStockAlerts" class="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/40 text-xs space-y-1.5"></div>
 
           <div id="mgrSupPane-order" class="space-y-4">
-            <div class="p-4 rounded-xl bg-[#07192b] border border-orange-500/40 space-y-3">
+            <div id="mgrSupSavedDraftsBox" class="hidden p-3.5 rounded-xl bg-sky-500/10 border border-sky-500/40 space-y-2 text-xs"></div>
+
+            <div class="p-4 rounded-xl bg-[#07192b] border border-orange-500/40 space-y-3.5">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <h3 class="text-xs font-extrabold text-orange-400">הזמנה חדשה או ספירת מלאי באמצע שבוע</h3>
-                <span id="supOrderRuleBadge" class="text-[11px] font-bold text-slate-300"></span>
+                <div>
+                  <h3 class="text-sm font-extrabold text-orange-400">הזמנה חדשה לפי ספק / ספירת מלאי</h3>
+                  <p class="text-[11px] text-slate-400">בחר ספק ← סמן כמויות בקרטונים או ביחידות ← שמור כטיוטה או אשר הזמנה</p>
+                </div>
+                <span id="mgrDraftStatusBadge" class="hidden px-2.5 py-1 rounded-full bg-amber-500/20 border border-amber-500/50 text-amber-300 text-[11px] font-extrabold"></span>
               </div>
+
               <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
                 <div>
-                  <label class="block text-[10px] text-slate-400 font-bold mb-0.5">תאריך (ניתן לשינוי גם להזמנות קודמות)</label>
-                  <input id="supOrderDateInput" type="date" class="input-dark text-xs font-bold" />
-                </div>
-                <div>
-                  <label class="block text-[10px] text-slate-400 font-bold mb-0.5">סוג פעולה</label>
-                  <select id="supEntryType" onchange="onSupEntryTypeChange()" class="input-dark text-xs font-bold">
-                    <option value="">-- בחר פעולה --</option>
-                    <option value="הזמנה">הזמנה מספק</option>
+                  <label class="block text-[10px] text-slate-400 font-bold mb-0.5">1. סוג פעולה</label>
+                  <select id="supEntryType" onchange="onMgrBuilderTypeChange()" class="input-dark text-xs font-extrabold border-orange-500/50">
+                    <option value="הזמנה" selected>הזמנה מספק</option>
                     <option value="ספירת ביניים">ספירת מלאי באמצע שבוע</option>
                   </select>
                 </div>
-                <div class="relative">
-                  <label class="block text-[10px] text-slate-400 font-bold mb-0.5">מוצר (הקלד חלק ממילה או בחר)</label>
-                  <input id="supItemSearchInput" type="text" autocomplete="off" placeholder="הקלד לחיפוש מוצר..." onfocus="openSupProductDropdown()" oninput="onSupItemSearchTyped()" class="input-dark text-xs font-bold !mb-1.5" />
-                  <select id="supItemNameSelect" onchange="onSupProductOrVendorChange(true)" class="input-dark text-xs font-bold">
-                    <option value="">-- בחר מוצר --</option>
-                  </select>
-                  <div id="supProductDropdownList" class="hidden absolute left-0 right-0 top-full mt-1 z-30 max-h-44 overflow-y-auto rounded-xl bg-[#051321] border border-orange-500/60 shadow-2xl divide-y divide-[#1b3a5c] text-xs"></div>
-                </div>
-                <div>
-                  <label class="block text-[10px] text-slate-400 font-bold mb-0.5">ספק</label>
-                  <select id="supVendorSelect" onchange="onSupProductOrVendorChange(false)" class="input-dark text-xs font-bold">
+                <div id="supVendorFieldWrap">
+                  <label class="block text-[10px] text-slate-400 font-bold mb-0.5">2. בחר ספק להזמנה</label>
+                  <select id="supVendorSelect" onchange="onMgrBuilderVendorChange(this.value)" class="input-dark text-xs font-extrabold border-orange-500/50">
                     <option value="">-- בחר ספק --</option>
                   </select>
                 </div>
-              </div>
-
-              <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
-                <div>
-                  <label class="block text-[10px] text-slate-400 font-bold mb-0.5">סה״כ יחידות בקרטון</label>
-                  <input id="supPackSizeInput" type="number" min="1" placeholder="ריק" oninput="recalcMgrSupplierOrderPreview()" class="input-dark text-xs font-bold text-center" />
+                <div id="supMidCatFieldWrap" class="hidden">
+                  <label class="block text-[10px] text-slate-400 font-bold mb-0.5">2. סינון קטגוריה (כל המוצרים)</label>
+                  <select id="supMidCatFilter" onchange="renderMgrOrderBuilderRows()" class="input-dark text-xs font-bold">
+                    <option value="הכל">כל הקטגוריות</option>
+                    <option value="שתייה">שתייה</option>
+                    <option value="חטיף">חטיף</option>
+                    <option value="שונות">שונות</option>
+                  </select>
                 </div>
                 <div>
-                  <label class="block text-[10px] text-slate-400 font-bold mb-0.5">מחיר ליחידה בודדת (₪)</label>
-                  <input id="supUnitPriceInput" type="number" min="0" step="0.01" placeholder="ריק" oninput="recalcMgrSupplierOrderPreview()" class="input-dark text-xs font-bold text-center" />
-                </div>
-                <div id="supOrderedCartonsWrap">
-                  <label class="block text-[10px] text-emerald-400 font-bold mb-0.5">קרטונים שלמים להזמנה</label>
-                  <input id="supOrderedCartonsInput" type="number" min="0" step="1" placeholder="0" oninput="recalcMgrSupplierOrderPreview()" class="input-dark text-xs font-bold text-center" />
-                </div>
-                <div id="supOrderedLooseWrap" class="hidden">
-                  <label class="block text-[10px] text-sky-400 font-bold mb-0.5">יחידות בודדות (חלק מקרטון)</label>
-                  <input id="supOrderedLooseInput" type="number" min="0" step="1" placeholder="0" oninput="recalcMgrSupplierOrderPreview()" class="input-dark text-xs font-bold text-center" />
+                  <label class="block text-[10px] text-slate-400 font-bold mb-0.5">תאריך</label>
+                  <input id="supOrderDateInput" type="date" onchange="markMgrBuilderDirty()" class="input-dark text-xs font-bold" />
                 </div>
                 <div>
-                  <label class="block text-[10px] text-slate-300 font-extrabold mb-0.5">שארית שנספרה כעת (חתיכות)</label>
-                  <input id="supRemainingQtyInput" type="number" min="0" placeholder="ריק" class="input-dark text-xs font-bold text-center border-amber-500/50" />
+                  <label class="block text-[10px] text-slate-400 font-bold mb-0.5">הערה</label>
+                  <input id="supNoteInput" type="text" oninput="markMgrBuilderDirty()" placeholder="אספקה יום ג׳ / הערה..." class="input-dark text-xs" />
                 </div>
               </div>
 
-              <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-                <input id="supNoteInput" type="text" placeholder="הערה (לא חובה)..." class="input-dark text-xs flex-1 min-w-[180px]" />
-                <div id="supOrderCalcPreview" class="text-xs font-bold text-slate-300 tabular-nums"></div>
-                <button type="button" onclick="saveMgrSupplierEntry()" class="px-5 py-2 rounded-xl btn-friends font-extrabold text-xs">+ שמור רשומה</button>
+              <div id="mgrBuilderBodyWrap" class="space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-[#051321] border border-[#1b3a5c]">
+                  <input id="mgrBuilderProdFilter" type="text" oninput="renderMgrOrderBuilderRows()" placeholder="סינון מהיר של מוצרים..." class="input-dark !w-48 !min-h-[34px] py-1 text-xs" />
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <button type="button" id="btnMgrFillRec" onclick="fillMgrBuilderRecommended()" class="px-3 py-1.5 rounded-xl bg-sky-600/25 hover:bg-sky-600/40 border border-sky-500/40 text-sky-300 font-bold text-[11px]">מלא כמויות מומלצות</button>
+                    <button type="button" onclick="openMgrAddCustomItemPrompt()" class="px-3 py-1.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/35 border border-emerald-500/40 text-emerald-300 font-bold text-[11px]">+ הוסף מוצר</button>
+                  </div>
+                </div>
+
+                <div id="mgrBuilderItemsList" class="space-y-2 max-h-[52vh] overflow-y-auto pr-0.5"></div>
+
+                <div id="mgrBuilderSummaryBar" class="p-3.5 rounded-xl bg-[#051321] border border-orange-500/40 flex flex-wrap items-center justify-between gap-3">
+                  <div id="mgrBuilderTotalsText" class="text-xs font-bold text-slate-200 tabular-nums">בחר ספק כדי להתחיל הזמנה</div>
+                  <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto justify-end">
+                    <button type="button" onclick="clearMgrOrderBuilderWithConfirm()" class="btn-secondary !py-2 !px-3 !text-xs text-rose-300 border-rose-500/40">נקה</button>
+                    <button type="button" onclick="saveMgrOrderAsDraft()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-extrabold text-xs shadow"><svg class="ui-ico w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg><span>שמור טיוטה</span></button>
+                    <button type="button" id="btnMgrApproveOrder" onclick="openMgrOrderApproveModal()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl btn-friends font-extrabold text-xs shadow-lg"><svg class="ui-ico w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>אשר הזמנה</span></button>
+                  </div>
+                </div>
               </div>
             </div>
 
-            <div class="p-4 rounded-xl bg-[#07192b] border border-[#1b3a5c] space-y-2">
-              <h3 class="text-xs font-extrabold text-slate-200">היסטוריית הזמנות וספירות ביניים</h3>
-              <div class="overflow-x-auto">
-                <table class="w-full text-xs text-right">
-                  <thead><tr class="border-b border-[#23476e] text-slate-300"><th class="py-2 px-2">תאריך</th><th class="px-2">סוג</th><th class="px-2">ספק</th><th class="px-2">מוצר</th><th class="px-2">הוזמן</th><th class="px-2">שארית</th><th class="px-2">ליחידה / קרטון</th><th class="px-2"></th></tr></thead>
-                  <tbody id="mgrSupplierHistoryBody" class="divide-y divide-[#1b3a5c]"></tbody>
-                </table>
+            <div class="p-4 rounded-xl bg-[#07192b] border border-[#1b3a5c] space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-sm font-extrabold text-white">היסטוריית הזמנות לפי ספק</h3>
+                  <p class="text-[11px] text-slate-400">לחץ על הזמנה כדי לפתוח פירוט מלא של כל המוצרים, הכמויות והמחירים</p>
+                </div>
+                <div class="flex items-center gap-1 bg-[#051321] p-1 rounded-xl border border-[#23476e]">
+                  <button type="button" id="mgrHistViewBtn-vendor" onclick="setMgrHistoryView('vendor')" class="sub-pill active !py-1 !px-2.5 !text-[11px]">לפי ספק והזמנה</button>
+                  <button type="button" id="mgrHistViewBtn-orders" onclick="setMgrHistoryView('orders')" class="sub-pill !py-1 !px-2.5 !text-[11px]">כל ההזמנות</button>
+                </div>
               </div>
+              <div id="mgrSupplierHistoryGrouped" class="space-y-2.5"></div>
             </div>
           </div>
 
           <div id="mgrSupPane-catalog" class="hidden space-y-4">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
               <div class="p-4 rounded-xl bg-[#07192b] border border-sky-500/40 space-y-2.5">
-                <h4 class="text-xs font-extrabold text-sky-400">+ הוספת ספק חדש</h4>
+                <div class="flex items-center justify-between">
+                  <h4 class="text-xs font-extrabold text-sky-400">ניהול ספקים (הוספה, עריכת שם ומחיקה)</h4>
+                  <span class="text-[10px] text-slate-400">לחץ ✎ לעריכה או ✕ למחיקה</span>
+                </div>
                 <div class="flex gap-2">
-                  <input id="newMgrVendorName" type="text" placeholder="שם ספק חדש..." class="input-dark text-xs font-bold flex-1" />
-                  <button type="button" onclick="registerNewVendor()" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs shrink-0">הוסף ספק</button>
+                  <input id="newMgrVendorName" type="text" placeholder="שם ספק חדש..." onkeydown="if(event.key==='Enter') registerNewVendor()" class="input-dark text-xs font-bold flex-1" />
+                  <button type="button" onclick="registerNewVendor()" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs shrink-0">+ הוסף ספק</button>
                 </div>
                 <div id="mgrVendorsChips" class="flex flex-wrap gap-1.5 pt-1 text-[11px]"></div>
               </div>
@@ -936,8 +967,9 @@
   </main>
 
   <!-- Modals -->
-  <div id="messageModal" class="fixed inset-0 z-50 bg-black/80 hidden flex items-center justify-center p-4">
-    <div class="card p-5 max-w-md w-full space-y-3 border-[#f05323]">
+  <div id="messageModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeMessageModal()">
+    <div class="card modal-sheet space-y-3 border-[#f05323]">
+      <div class="sheet-grabber"></div>
       <div class="flex items-center justify-between border-b border-[#1b3a5c] pb-2"><h3 class="text-base font-extrabold text-white">שליחת הודעה למנהלים</h3><button onclick="closeMessageModal()" class="btn-modal-close">✕</button></div>
       <div class="grid grid-cols-2 gap-2">
         <select id="msgModalSeller" class="input-dark text-xs font-bold"></select>
@@ -949,8 +981,9 @@
     </div>
   </div>
 
-  <div id="pinModal" class="fixed inset-0 z-[998] bg-black/80 hidden flex items-center justify-center p-4">
-    <div class="card w-full max-w-sm p-5 space-y-4 border-orange-500/40">
+  <div id="pinModal" class="modal-backdrop hidden" onclick="if(event.target===this) closePinModal()">
+    <div class="card modal-sheet !max-w-sm space-y-4 border-orange-500/40">
+      <div class="sheet-grabber"></div>
       <div class="flex items-center justify-between"><h3 class="text-base font-black text-white">כניסה למצב מנהל</h3><button type="button" onclick="closePinModal()" class="btn-modal-close">✕</button></div>
       <input id="pinModalInput" type="password" inputmode="numeric" placeholder="••••" class="input-dark text-center text-xl font-black tracking-[0.4em]" onkeydown="if(event.key==='Enter') submitPinModal()" />
       <div id="pinModalError" class="hidden text-xs font-bold text-rose-400 text-center">קוד מנהל שגוי</div>
@@ -958,8 +991,9 @@
     </div>
   </div>
 
-  <div id="mgrSettingsModal" class="fixed inset-0 z-[998] bg-black/80 hidden flex items-center justify-center p-4">
-    <div class="card w-full max-w-md p-5 space-y-4">
+  <div id="mgrSettingsModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeMgrSettingsModal()">
+    <div class="card modal-sheet space-y-4">
+      <div class="sheet-grabber"></div>
       <div class="flex items-center justify-between"><h3 id="mgrSettingsTitle" class="text-base font-black text-white">הגדרות</h3><button type="button" onclick="closeMgrSettingsModal()" class="btn-modal-close">✕</button></div>
       <div id="mgrSettingsPinPane" class="space-y-2.5 hidden"><input id="mgrOldPinInput" type="password" inputmode="numeric" placeholder="קוד נוכחי" class="input-dark text-center font-bold" /><input id="mgrNewPinInput" type="password" inputmode="numeric" placeholder="קוד חדש" class="input-dark text-center font-bold" /></div>
       <div id="mgrSettingsUrlPane" class="space-y-2.5 hidden"><input id="mgrGasUrlInput" type="url" dir="ltr" class="input-dark text-xs font-mono" /></div>
@@ -967,8 +1001,9 @@
     </div>
   </div>
 
-  <div id="eodModal" class="fixed inset-0 z-[999] bg-black/85 hidden flex items-center justify-center p-4">
-    <div class="card p-5 max-w-md w-full space-y-4 border-[#f05323]">
+  <div id="eodModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeEodModal()">
+    <div class="card modal-sheet space-y-4 border-[#f05323]">
+      <div class="sheet-grabber"></div>
       <div class="flex items-center justify-between border-b border-[#1b3a5c] pb-2"><h3 class="text-base font-extrabold text-amber-300">משימות סוף יום</h3><button type="button" onclick="closeEodModal()" class="btn-modal-close">✕</button></div>
       <div id="eodDiscrepancyWarningBanner" class="hidden p-3 rounded-xl bg-amber-500/20 border border-amber-500/60 text-amber-200 text-xs font-extrabold"></div>
       <div class="space-y-2 text-xs">
@@ -985,7 +1020,39 @@
       </div>
     </div>
   </div>
-  <div id="sellerToast" role="status" aria-live="polite" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[1000] px-4 py-2.5 rounded-full text-xs font-bold shadow-xl border backdrop-blur-md"></div>
+
+  <div id="orderDetailsModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeOrderDetailsModal()">
+    <div class="card modal-sheet wide space-y-3 border-sky-500/40">
+      <div class="sheet-grabber"></div>
+      <div class="flex items-center justify-between border-b border-[#1b3a5c] pb-2">
+        <div>
+          <h3 id="orderDetailsModalTitle" class="text-base font-black text-white">פרטי הזמנה</h3>
+          <p id="orderDetailsModalSub" class="text-[11px] text-slate-400"></p>
+        </div>
+        <button type="button" onclick="closeOrderDetailsModal()" class="btn-modal-close">✕</button>
+      </div>
+      <div id="orderDetailsModalBody" class="space-y-2 text-xs"></div>
+      <div id="orderDetailsModalFooter" class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#1b3a5c]"></div>
+    </div>
+  </div>
+
+  <div id="uiDialogModal" class="modal-backdrop hidden !z-[1100]" onclick="if(event.target===this) resolveUiDialog(null)">
+    <div class="card modal-sheet !max-w-md space-y-3.5" id="uiDialogCard">
+      <div class="sheet-grabber"></div>
+      <div class="flex items-start justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <span id="uiDialogIcon" class="w-9 h-9 rounded-2xl flex items-center justify-center text-base font-black shrink-0 bg-orange-500/20 text-orange-400">!</span>
+          <h3 id="uiDialogTitle" class="text-base font-black text-white leading-snug">אישור פעולה</h3>
+        </div>
+        <button type="button" onclick="resolveUiDialog(null)" class="btn-modal-close">✕</button>
+      </div>
+      <div id="uiDialogBody" class="text-xs text-slate-300 leading-relaxed space-y-2"></div>
+      <div id="uiDialogInputWrap" class="hidden space-y-2"></div>
+      <div id="uiDialogActions" class="flex flex-wrap justify-end gap-2 pt-2 border-t border-[#1b3a5c]"></div>
+    </div>
+  </div>
+
+  <div id="sellerToast" role="status" aria-live="polite" class="hidden fixed left-1/2 -translate-x-1/2 z-[1200] px-4 py-2.5 rounded-2xl text-xs font-bold shadow-2xl border backdrop-blur-md toast-modern"></div>
   <script>
     const _memStore = {};
     function safeGet(k, defVal) { try { const v = window.localStorage.getItem(k); return v !== null ? v : defVal; } catch (e) { return _memStore[k] !== undefined ? _memStore[k] : defVal; } }
@@ -997,6 +1064,26 @@
     // מחרוזת בטוחה לשימוש בתוך onclick="fn('...')"
     function jsq(v) { return esc(String(v === undefined || v === null ? "" : v).replace(/\\/g, "\\\\").replace(/'/g, "\\'").replace(/\n/g, " ")); }
     function numOr(v, def) { const n = Number(v); return (v === null || v === undefined || v === "" || !isFinite(n)) ? def : n; }
+    const UI_ICONS = {
+      trash: '<polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>',
+      alert: '<path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>',
+      check: '<polyline points="20 6 9 17 4 12"/>',
+      info: '<circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>',
+      edit: '<path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>',
+      plus: '<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>',
+      box: '<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/>',
+      clipboard: '<path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/>',
+      draft: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>',
+      lock: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+      trendUp: '<polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/>',
+      trendDown: '<polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/>',
+      tag: '<path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/>',
+      pause: '<circle cx="12" cy="12" r="10"/><line x1="10" y1="15" x2="10" y2="9"/><line x1="14" y1="15" x2="14" y2="9"/>',
+      wifiOff: '<line x1="1" y1="1" x2="23" y2="23"/><path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"/><path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"/><path d="M10.71 5.05A16 16 0 0 1 22.58 9"/><path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/>'
+    };
+    function uiIcon(name, cls = "w-4 h-4") {
+      return `<svg class="ui-ico ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${UI_ICONS[name] || UI_ICONS.info}</svg>`;
+    }
 
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxaJ9beaP0gQRIxn-qnZORY784iChTuofT3vMZUgHC6TFd0V9Dzjpf7dCjvsoStlGVJnA/exec";
     const DAYS_HE = ["יום ראשון", "יום שני", "יום שלישי", "יום רביעי", "יום חמישי", "יום שישי", "מוצ\"ש"];
@@ -1041,6 +1128,7 @@
       staffContacts: safeJSON(safeGet("friends_staff_contacts"), JSON.parse('{"ארי קארפ":"0503265609"}')),
       equipment: safeJSON(safeGet("friends_equipment"), JSON.parse('[]')),
       supplierOrders: safeJSON(safeGet("friends_supplier_orders"), JSON.parse('[]')),
+      supplierOrderDrafts: safeJSON(safeGet("friends_supplier_order_drafts"), JSON.parse('[]')),
       supplierCatalog: safeJSON(safeGet("friends_supplier_catalog"), JSON.parse('[]')),
       supplierVendors: safeJSON(safeGet("friends_supplier_vendors"), JSON.parse('[]')),
       priceHistory: safeJSON(safeGet("friends_price_history"), JSON.parse('[]')),
@@ -1055,6 +1143,19 @@
       guides: [],
       receiptPhotoBase64: "", envelopePhotoBase64: "", faultScreenPhotoBase64: "", faultSnookerPhotoBase64: "", shortagePhotoBase64: ""
     };
+
+    const MGR_WORKING_ORDER_KEY = "friends_mgr_working_order_v1";
+    let mgrOrderBuilder = {
+      draftId: "",
+      vendor: "",
+      entryType: "הזמנה",
+      isoDate: _initBiz.isoDate,
+      note: "",
+      items: {}, // itemName -> { mode: 'cartons'|'units', qty: number, remainingQty: string|number, unitPrice: number, packSize: number, category: string, custom: boolean }
+      dirty: false
+    };
+    let mgrHistoryView = "vendor";
+    let mgrExpandedVendors = {};
 
     function getAllStaffNames() {
       const fromList = (state.staffList || []).map(x => x.name).filter(Boolean);
@@ -1098,6 +1199,7 @@
       if (sd) sd.value = _initBiz.isoDate;
       const sod = document.getElementById("supOrderDateInput");
       if (sod) sod.value = _initBiz.isoDate;
+      restoreMgrWorkingOrder();
       const cyc = document.getElementById("mgrCycleDaysInput");
       if (cyc) cyc.value = state.supplierOrderCycleDays || 30;
       syncSettingsInputs();
@@ -1290,8 +1392,9 @@
       _memStore[EOD_DRAFT_KEY] = undefined;
     }
 
-    function resetSellerFormWithConfirm() {
-      if (!confirm("לאפס את כל שדות הטופס, התמונות, המחשבון והטיוטה?")) return;
+    async function resetSellerFormWithConfirm() {
+      const ok = await uiConfirm("לאפס את כל שדות הטופס, התמונות, המחשבון והטיוטה?", { title: "איפוס טופס סגירת קופה", tone: "danger", confirmText: "אפס טופס" });
+      if (!ok) return;
       clearSellerClosingForm();
       showSellerToast("הטופס והטיוטה אופסו ✓");
     }
@@ -1539,6 +1642,7 @@
           if (data.staffContacts) { state.staffContacts = data.staffContacts; safeSet("friends_staff_contacts", JSON.stringify(state.staffContacts)); }
           if (data.equipment) { state.equipment = data.equipment; safeSet("friends_equipment", JSON.stringify(state.equipment)); }
           if (data.supplierOrders) { state.supplierOrders = data.supplierOrders; safeSet("friends_supplier_orders", JSON.stringify(state.supplierOrders)); }
+          if (Array.isArray(data.supplierOrderDrafts)) { state.supplierOrderDrafts = data.supplierOrderDrafts; safeSet("friends_supplier_order_drafts", JSON.stringify(state.supplierOrderDrafts)); }
           if (data.supplierCatalog) { state.supplierCatalog = data.supplierCatalog; safeSet("friends_supplier_catalog", JSON.stringify(state.supplierCatalog)); }
           if (data.supplierVendors) { state.supplierVendors = data.supplierVendors; safeSet("friends_supplier_vendors", JSON.stringify(state.supplierVendors)); }
           if (data.priceHistory) { state.priceHistory = data.priceHistory; safeSet("friends_price_history", JSON.stringify(state.priceHistory)); }
@@ -1584,7 +1688,7 @@
         }
       } catch (e) {
         const st = document.getElementById("statusSubtitle");
-        if (st) st.textContent = "⚠️ לא מחובר — מוצגים נתונים מקומיים";
+        if (st) st.innerHTML = `<span class="inline-flex items-center gap-1 text-amber-300">${uiIcon("wifiOff", "w-3.5 h-3.5")}<span>לא מחובר — מוצגים נתונים מקומיים</span></span>`;
       } finally { setDataLoading(false); }
     }
 
@@ -1769,22 +1873,180 @@
       document.getElementById("newMgrProdName").scrollIntoView({ behavior: "smooth", block: "center" });
     }
 
+    // ====== Modern Dialog Engine (Confirm / Info / Prompt / Choices) ======
+    let _uiDialogResolver = null;
+    function openUiDialog(opts) {
+      return new Promise(resolve => {
+        _uiDialogResolver = resolve;
+        const modal = document.getElementById("uiDialogModal");
+        const card = document.getElementById("uiDialogCard");
+        const iconEl = document.getElementById("uiDialogIcon");
+        const titleEl = document.getElementById("uiDialogTitle");
+        const bodyEl = document.getElementById("uiDialogBody");
+        const inpWrap = document.getElementById("uiDialogInputWrap");
+        const actEl = document.getElementById("uiDialogActions");
+        const tone = opts.tone || "info"; // info | danger | success | warn
+        const toneMap = {
+          danger: { icon: "trash", cls: "bg-rose-500/20 text-rose-400 border border-rose-500/40", border: "border-rose-500/50" },
+          warn:   { icon: "alert", cls: "bg-amber-500/20 text-amber-300 border border-amber-500/40", border: "border-amber-500/50" },
+          success:{ icon: "check", cls: "bg-emerald-500/20 text-emerald-400 border border-emerald-500/40", border: "border-emerald-500/50" },
+          info:   { icon: "info",  cls: "bg-sky-500/20 text-sky-300 border border-sky-500/40", border: "border-sky-500/50" }
+        };
+        const t = toneMap[tone] || toneMap.info;
+        const icoName = opts.iconName || t.icon;
+        iconEl.innerHTML = UI_ICONS[icoName] ? uiIcon(icoName, "w-5 h-5") : esc(opts.icon || "!");
+        iconEl.className = `w-9 h-9 rounded-2xl flex items-center justify-center shrink-0 ${t.cls}`;
+        card.className = `card modal-sheet !max-w-md space-y-3.5 ${t.border}`;
+        titleEl.textContent = opts.title || "אישור פעולה";
+        if (opts.bodyHtml) bodyEl.innerHTML = opts.bodyHtml;
+        else bodyEl.textContent = opts.message || "";
+
+        if (opts.inputs && opts.inputs.length) {
+          inpWrap.classList.remove("hidden");
+          inpWrap.innerHTML = opts.inputs.map((inp, idx) => {
+            if (inp.type === "select") {
+              return `<div>
+                ${inp.label ? `<label class="block text-[11px] font-bold text-slate-300 mb-1">${esc(inp.label)}</label>` : ""}
+                <select id="uiDlgInp_${idx}" class="input-dark text-xs font-bold">
+                  ${(inp.options || []).map(o => `<option value="${esc(o.value)}" ${o.value === inp.value ? 'selected' : ''}>${esc(o.label)}</option>`).join("")}
+                </select>
+              </div>`;
+            }
+            return `<div>
+              ${inp.label ? `<label class="block text-[11px] font-bold text-slate-300 mb-1">${esc(inp.label)}</label>` : ""}
+              <input id="uiDlgInp_${idx}" type="${inp.type || 'text'}" value="${esc(inp.value ?? '')}" placeholder="${esc(inp.placeholder || '')}" ${inp.min !== undefined ? `min="${inp.min}"` : ""} ${inp.step !== undefined ? `step="${inp.step}"` : ""} class="input-dark text-xs font-bold" onkeydown="if(event.key==='Enter') submitUiDialogPrimary()" />
+            </div>`;
+          }).join("");
+        } else {
+          inpWrap.classList.add("hidden");
+          inpWrap.innerHTML = "";
+        }
+
+        const buttons = opts.buttons || [
+          { label: opts.cancelText || "ביטול", value: false, cls: "btn-secondary" },
+          { label: opts.confirmText || "אישור", value: true, primary: true, cls: tone === "danger" ? "px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-black shadow" : "px-4 py-2 rounded-xl btn-friends text-xs font-black shadow" }
+        ];
+        actEl.innerHTML = buttons.map((b, i) => `<button type="button" data-dlg-btn="${i}" class="${b.cls || 'btn-secondary'}">${esc(b.label)}</button>`).join("");
+        actEl.querySelectorAll("[data-dlg-btn]").forEach((btnEl, i) => {
+          btnEl.addEventListener("click", () => {
+            const b = buttons[i];
+            if (opts.inputs && opts.inputs.length && b.primary) {
+              const vals = opts.inputs.map((_, idx) => document.getElementById("uiDlgInp_" + idx)?.value ?? "");
+              resolveUiDialog({ action: b.value, values: vals });
+            } else {
+              resolveUiDialog(b.value);
+            }
+          });
+        });
+        window.submitUiDialogPrimary = () => {
+          const pIdx = buttons.findIndex(b => b.primary);
+          if (pIdx >= 0) actEl.querySelector(`[data-dlg-btn="${pIdx}"]`)?.click();
+        };
+        modal.classList.remove("hidden");
+        const firstInp = document.getElementById("uiDlgInp_0");
+        if (firstInp) setTimeout(() => { firstInp.focus(); if (firstInp.select) firstInp.select(); }, 40);
+      });
+    }
+    function resolveUiDialog(val) {
+      document.getElementById("uiDialogModal")?.classList.add("hidden");
+      const r = _uiDialogResolver; _uiDialogResolver = null;
+      if (r) r(val);
+    }
+    function uiConfirm(message, opts = {}) {
+      return openUiDialog(Object.assign({ title: opts.title || "אישור פעולה", message, tone: opts.tone || "warn", confirmText: opts.confirmText || "אשר", cancelText: opts.cancelText || "ביטול" }, opts));
+    }
+
+    let _mgrDeletedVendors = safeJSON(safeGet("friends_deleted_vendors"), []);
+
     function registerNewVendor() {
       const inp = document.getElementById("newMgrVendorName");
       const name = String(inp?.value || "").trim();
       if (!name) return showSellerToast("הזן שם ספק", "error");
+      _mgrDeletedVendors = _mgrDeletedVendors.filter(v => v !== name);
+      safeSet("friends_deleted_vendors", JSON.stringify(_mgrDeletedVendors));
       if (!state.supplierVendors.includes(name)) {
         state.supplierVendors.push(name);
         safeSet("friends_supplier_vendors", JSON.stringify(state.supplierVendors));
       }
       inp.value = "";
       renderMgrSupplierModule();
-      const vSel = document.getElementById("supVendorSelect");
-      if (vSel) vSel.value = name;
       const pvSel = document.getElementById("newMgrProdVendor");
       if (pvSel) pvSel.value = name;
+      if (!mgrOrderBuilder.vendor) onMgrBuilderVendorChange(name);
       sendToGas({ action: "addSupplierVendor", vendor: name });
       showSellerToast(`הספק "${name}" נוסף ✓`);
+    }
+
+    async function promptEditMgrVendor(oldName) {
+      const res = await openUiDialog({
+        title: "עריכת שם ספק",
+        message: `שנה את שם הספק "${oldName}" — השם יתעדכן בכל המוצרים, ההזמנות והטיוטות המשויכים אליו:`,
+        tone: "info",
+        icon: "✎",
+        inputs: [{ label: "שם ספק עדכני", value: oldName, placeholder: "שם הספק..." }],
+        buttons: [
+          { label: "ביטול", value: null, cls: "btn-secondary" },
+          { label: "שמור שינוי ✓", value: "save", primary: true, cls: "px-4 py-2 rounded-xl btn-friends text-xs font-black shadow" }
+        ]
+      });
+      if (!res || res.action !== "save") return;
+      const newName = String(res.values[0] || "").trim();
+      if (!newName) return showSellerToast("שם ספק לא יכול להיות ריק", "error");
+      if (newName === oldName) return;
+
+      _mgrDeletedVendors = _mgrDeletedVendors.filter(v => v !== newName);
+      safeSet("friends_deleted_vendors", JSON.stringify(_mgrDeletedVendors));
+      state.supplierVendors = [...new Set(state.supplierVendors.map(v => v === oldName ? newName : v))];
+      if (!state.supplierVendors.includes(newName)) state.supplierVendors.push(newName);
+      (state.supplierCatalog || []).forEach(c => { if (c.supplier === oldName) c.supplier = newName; });
+      (state.supplierOrders || []).forEach(o => { if (o.supplier === oldName) o.supplier = newName; });
+      (state.priceHistory || []).forEach(h => { if (h.supplier === oldName) h.supplier = newName; });
+      (state.supplierOrderDrafts || []).forEach(d => { if (d.supplier === oldName) d.supplier = newName; });
+      if (mgrOrderBuilder.vendor === oldName) { mgrOrderBuilder.vendor = newName; persistMgrWorkingOrder(); }
+
+      safeSet("friends_supplier_vendors", JSON.stringify(state.supplierVendors));
+      safeSet("friends_supplier_catalog", JSON.stringify(state.supplierCatalog));
+      safeSet("friends_supplier_orders", JSON.stringify(state.supplierOrders));
+      safeSet("friends_price_history", JSON.stringify(state.priceHistory));
+      safeSet("friends_supplier_order_drafts", JSON.stringify(state.supplierOrderDrafts));
+      renderMgrSupplierModule();
+      await sendToGas({ action: "renameSupplierVendor", year: state.year, oldName, newName });
+      showSellerToast(`שם הספק עודכן ל-"${newName}" ✓`);
+    }
+
+    async function promptDeleteMgrVendor(vendorName) {
+      const prodCount = (state.supplierCatalog || []).filter(c => c.supplier === vendorName).length;
+      const choice = await openUiDialog({
+        title: `מחיקת הספק "${vendorName}"`,
+        bodyHtml: prodCount
+          ? `<p>לספק <strong>${esc(vendorName)}</strong> משויכים <strong>${prodCount}</strong> מוצרים בקטלוג.</p><p class="text-slate-400">בחר האם להסיר רק את הספק מהרשימה (המוצרים יישארו ללא שיוך ספק), או למחוק גם את שורות המוצרים שלו מהקטלוג. היסטוריית הזמנות קודמות תישמר.</p>`
+          : `<p>האם להסיר את הספק <strong>${esc(vendorName)}</strong> מרשימת הספקים?</p>`,
+        tone: "danger",
+        buttons: prodCount
+          ? [
+              { label: "ביטול", value: null, cls: "btn-secondary" },
+              { label: "הסר ספק בלבד", value: "keep_prods", cls: "px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-extrabold" },
+              { label: "מחק ספק ומוצריו", value: "del_prods", cls: "px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-black" }
+            ]
+          : [
+              { label: "ביטול", value: null, cls: "btn-secondary" },
+              { label: "מחק ספק", value: "keep_prods", cls: "px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-black" }
+            ]
+      });
+      if (!choice) return;
+      const deleteProducts = choice === "del_prods";
+      if (!_mgrDeletedVendors.includes(vendorName)) _mgrDeletedVendors.push(vendorName);
+      safeSet("friends_deleted_vendors", JSON.stringify(_mgrDeletedVendors));
+      state.supplierVendors = state.supplierVendors.filter(v => v !== vendorName);
+      if (deleteProducts) state.supplierCatalog = (state.supplierCatalog || []).filter(c => c.supplier !== vendorName);
+      else (state.supplierCatalog || []).forEach(c => { if (c.supplier === vendorName) c.supplier = ""; });
+      if (mgrOrderBuilder.vendor === vendorName) resetMgrOrderBuilderState();
+
+      safeSet("friends_supplier_vendors", JSON.stringify(state.supplierVendors));
+      safeSet("friends_supplier_catalog", JSON.stringify(state.supplierCatalog));
+      renderMgrSupplierModule();
+      await sendToGas({ action: "deleteSupplierVendor", year: state.year, vendor: vendorName, deleteProducts });
+      showSellerToast(`הספק "${vendorName}" הוסר ✓`);
     }
 
     async function registerNewProduct() {
@@ -1899,7 +2161,8 @@
     }
 
     async function deleteMgrCatalogEntry(itemName, vendorName) {
-      if (!confirm(`למחוק את "${itemName}" מהקטלוג?`)) return;
+      const ok = await uiConfirm(`למחוק את המוצר "${itemName}" מהקטלוג?`, { title: "מחיקת מוצר מהקטלוג", tone: "danger", confirmText: "מחק מוצר" });
+      if (!ok) return;
       const removed = state.supplierCatalog.filter(c => c.itemName === itemName && (!vendorName || c.supplier === vendorName));
       state.supplierCatalog = state.supplierCatalog.filter(c => !(c.itemName === itemName && (!vendorName || c.supplier === vendorName)));
       safeSet("friends_supplier_catalog", JSON.stringify(state.supplierCatalog));
@@ -1907,137 +2170,823 @@
       for (const it of removed) {
         await sendToGas({ action: "deleteSupplierCatalogItem", year: state.year, id: it.id, itemName: it.itemName, supplier: it.supplier });
       }
-      showSellerToast("הרשומה נמחקה ✓");
+      showSellerToast("המוצר נמחק מהקטלוג ✓");
     }
 
-    function openSupProductDropdown() {
-      renderSupProductDropdownList(document.getElementById("supItemSearchInput")?.value || "");
-      document.getElementById("supProductDropdownList")?.classList.remove("hidden");
+    // ====== Supplier-First Multi-Item Order Builder, Synced Drafts & Grouped Order History ======
+    function persistMgrWorkingOrder() {
+      try { safeSet(MGR_WORKING_ORDER_KEY, JSON.stringify(mgrOrderBuilder)); } catch (e) {}
     }
 
-    function renderSupProductDropdownList(query) {
-      const drop = document.getElementById("supProductDropdownList");
-      if (!drop) return;
-      const { allProducts } = computeSupplierAnalytics();
-      const q = normalizeSearchStr(query);
-      const matches = allProducts.filter(p => !q || normalizeSearchStr(p).includes(q));
-      let html = matches.map(p => `<button type="button" onclick="pickSupplierOrderProduct('${jsq(p)}')" class="w-full text-right px-3 py-2 hover:bg-orange-500/20 font-bold text-white flex justify-between items-center"><span>${esc(p)}</span><span class="text-[10px] text-orange-400">בחר</span></button>`).join("");
-      if (q && !allProducts.some(p => normalizeSearchStr(p) === q)) {
-        html += `<button type="button" onclick="pickSupplierOrderProduct('${jsq(String(query || '').trim())}')" class="w-full text-right px-3 py-2 bg-emerald-600/20 hover:bg-emerald-600/30 font-extrabold text-emerald-300">+ השתמש בשם המוקלד: "${esc(String(query || '').trim())}"</button>`;
+    function restoreMgrWorkingOrder() {
+      const saved = safeJSON(safeGet(MGR_WORKING_ORDER_KEY), null);
+      if (saved && typeof saved === "object" && saved.vendor) {
+        mgrOrderBuilder = Object.assign({ draftId: "", vendor: "", entryType: "הזמנה", isoDate: _initBiz.isoDate, note: "", items: {}, dirty: false }, saved);
+        const sod = document.getElementById("supOrderDateInput");
+        if (sod && mgrOrderBuilder.isoDate) sod.value = mgrOrderBuilder.isoDate;
+        const et = document.getElementById("supEntryType");
+        if (et && mgrOrderBuilder.entryType) et.value = mgrOrderBuilder.entryType;
+        const nt = document.getElementById("supNoteInput");
+        if (nt) nt.value = mgrOrderBuilder.note || "";
       }
-      drop.innerHTML = html || '<div class="px-3 py-2 text-slate-400">אין מוצרים תואמים</div>';
     }
 
-    function syncProductSelectBySearchQuery(query) {
-      const sel = document.getElementById("supItemNameSelect");
-      if (!sel) return "";
-      const { allProducts } = computeSupplierAnalytics();
-      const q = normalizeSearchStr(query);
-      if (!q) {
-        sel.innerHTML = `<option value="">-- בחר מוצר --</option>` + allProducts.map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join("");
-        sel.value = "";
-        return "";
+    function resetMgrOrderBuilderState() {
+      mgrOrderBuilder = { draftId: "", vendor: "", entryType: "הזמנה", isoDate: _initBiz.isoDate, note: "", items: {}, dirty: false };
+      try { window.localStorage.removeItem(MGR_WORKING_ORDER_KEY); } catch (e) {}
+      _memStore[MGR_WORKING_ORDER_KEY] = undefined;
+      const vSel = document.getElementById("supVendorSelect"); if (vSel) vSel.value = "";
+      const et = document.getElementById("supEntryType"); if (et) et.value = "הזמנה";
+      const sod = document.getElementById("supOrderDateInput"); if (sod) sod.value = _initBiz.isoDate;
+      const nt = document.getElementById("supNoteInput"); if (nt) nt.value = "";
+    }
+
+    function hasActiveMgrOrderLines() {
+      const isMid = mgrOrderBuilder.entryType === "ספירת ביניים";
+      return Object.values(mgrOrderBuilder.items || {}).some(it => isMid ? (it.remainingQty !== "" && it.remainingQty !== undefined) : (Number(it.qty) > 0));
+    }
+
+    function markMgrBuilderDirty() {
+      mgrOrderBuilder.isoDate = document.getElementById("supOrderDateInput")?.value || _initBiz.isoDate;
+      mgrOrderBuilder.note = document.getElementById("supNoteInput")?.value || "";
+      mgrOrderBuilder.entryType = document.getElementById("supEntryType")?.value || "הזמנה";
+      mgrOrderBuilder.dirty = hasActiveMgrOrderLines() || Boolean(mgrOrderBuilder.note.trim());
+      persistMgrWorkingOrder();
+      updateMgrDraftBadge();
+    }
+
+    function updateMgrDraftBadge() {
+      const b = document.getElementById("mgrDraftStatusBadge");
+      if (!b) return;
+      if (mgrOrderBuilder.draftId) {
+        b.classList.remove("hidden");
+        b.textContent = mgrOrderBuilder.dirty ? "טיוטה בעריכה (שינויים טרם סונכרנו)" : "טיוטה שמורה בענן ✓";
+      } else if (mgrOrderBuilder.dirty && hasActiveMgrOrderLines()) {
+        b.classList.remove("hidden");
+        b.textContent = "טיוטה מקומית — טרם אושרה";
+      } else {
+        b.classList.add("hidden");
       }
-      const matches = allProducts.filter(p => normalizeSearchStr(p).includes(q));
-      const exact = matches.find(p => normalizeSearchStr(p) === q);
-      sel.innerHTML = `<option value="">-- בחר מוצר (${matches.length} תואמים) --</option>` + matches.map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join("");
-      if (exact) { sel.value = exact; return exact; }
-      if (matches.length === 1) { sel.value = matches[0]; return matches[0]; }
-      sel.value = "";
-      return "";
     }
 
-    function onSupItemSearchTyped() {
-      const typed = document.getElementById("supItemSearchInput")?.value || "";
-      renderSupProductDropdownList(typed);
-      document.getElementById("supProductDropdownList")?.classList.remove("hidden");
-      syncProductSelectBySearchQuery(typed);
-      onSupProductOrVendorChange(false);
-    }
+    function ensureVendorItemsSeeded(vendor, summaries) {
+      if (!vendor) return;
+      const byName = {};
+      (summaries || computeSupplierAnalytics().summaries).forEach(s => { byName[s.itemName] = s; });
+      const vendorProds = new Set();
+      (state.supplierCatalog || []).forEach(c => { if (c.supplier === vendor && c.itemName) vendorProds.add(c.itemName); });
+      (state.supplierOrders || []).forEach(o => { if (o.supplier === vendor && o.itemName) vendorProds.add(o.itemName); });
 
-    function pickSupplierOrderProduct(prodName) {
-      const clean = String(prodName || "").trim();
-      document.getElementById("supItemSearchInput").value = clean;
-      const sel = document.getElementById("supItemNameSelect");
-      if (sel) {
-        if (![...sel.options].some(o => o.value === clean)) {
-          const opt = document.createElement("option"); opt.value = clean; opt.textContent = clean; sel.appendChild(opt);
+      vendorProds.forEach(prod => {
+        const sum = byName[prod];
+        const catEntry = (state.supplierCatalog || []).find(c => c.itemName === prod && c.supplier === vendor) || (state.supplierCatalog || []).find(c => c.itemName === prod);
+        const packSz = Math.max(1, Number(catEntry?.packSize || sum?.packSize || 1));
+        const rawEx = Number(catEntry?.unitPriceExVat ?? catEntry?.unitPrice ?? 0) || 0;
+        const unitEx = rawEx > 0 ? Math.round(rawEx * 100) / 100 : (sum?.vendorSpecs?.[vendor]?.unitPriceExVat || 0);
+        if (!mgrOrderBuilder.items[prod]) {
+          mgrOrderBuilder.items[prod] = {
+            mode: "cartons",
+            qty: 0,
+            remainingQty: "",
+            unitPrice: unitEx,
+            packSize: packSz,
+            category: catEntry?.category || sum?.category || "חטיף",
+            allowPartial: Boolean(catEntry?.allowPartial)
+          };
+        } else {
+          if (!mgrOrderBuilder.items[prod].packSize) mgrOrderBuilder.items[prod].packSize = packSz;
+          if (!mgrOrderBuilder.items[prod].unitPrice && unitEx) mgrOrderBuilder.items[prod].unitPrice = unitEx;
+          mgrOrderBuilder.items[prod].allowPartial = Boolean(catEntry?.allowPartial);
         }
-        sel.value = clean;
+      });
+    }
+
+    function ensureAllMidweekItemsSeeded(summaries) {
+      const byName = {};
+      (summaries || computeSupplierAnalytics().summaries).forEach(s => { byName[s.itemName] = s; });
+      const allProds = new Set();
+      (state.supplierCatalog || []).forEach(c => { if (c.itemName) allProds.add(c.itemName); });
+      (state.supplierOrders || []).forEach(o => { if (o.itemName) allProds.add(o.itemName); });
+
+      allProds.forEach(prod => {
+        const sum = byName[prod];
+        const catEntry = (state.supplierCatalog || []).find(c => c.itemName === prod);
+        const packSz = Math.max(1, Number(catEntry?.packSize || sum?.packSize || 1));
+        if (!mgrOrderBuilder.items[prod]) {
+          mgrOrderBuilder.items[prod] = {
+            mode: "units",
+            qty: 0,
+            remainingQty: "",
+            unitPrice: Number(catEntry?.unitPriceExVat ?? catEntry?.unitPrice ?? 0) || 0,
+            packSize: packSz,
+            category: catEntry?.category || sum?.category || "חטיף",
+            allowPartial: true
+          };
+        }
+      });
+    }
+
+    function syncMgrBuilderModeUI() {
+      const isMid = mgrOrderBuilder.entryType === "ספירת ביניים";
+      document.getElementById("supVendorFieldWrap")?.classList.toggle("hidden", isMid);
+      document.getElementById("supMidCatFieldWrap")?.classList.toggle("hidden", !isMid);
+      document.getElementById("btnMgrFillRec")?.classList.toggle("hidden", isMid);
+      const approveBtn = document.getElementById("btnMgrApproveOrder");
+      if (approveBtn) {
+        const span = approveBtn.querySelector("span");
+        if (span) span.textContent = isMid ? "אשר ושמור ספירה" : "אשר הזמנה";
       }
-      document.getElementById("supProductDropdownList")?.classList.add("hidden");
-      onSupProductOrVendorChange(false);
     }
 
-    function syncLooseCartonVisibility() {
-      const isMid = document.getElementById("supEntryType")?.value === "ספירת ביניים";
-      const prod = document.getElementById("supItemNameSelect")?.value || document.getElementById("supItemSearchInput")?.value.trim() || "";
-      const vend = document.getElementById("supVendorSelect")?.value || "";
-      const prodEntries = (state.supplierCatalog || []).filter(c => c.itemName === prod);
-      const exactEntry = vend ? prodEntries.find(c => c.supplier === vend) : null;
-      const allowPartial = Boolean(exactEntry ? exactEntry.allowPartial : false);
+    async function onMgrBuilderVendorChange(newVendor) {
+      if (mgrOrderBuilder.vendor && mgrOrderBuilder.vendor !== newVendor && hasActiveMgrOrderLines() && mgrOrderBuilder.dirty) {
+        const res = await openUiDialog({
+          title: "החלפת ספק באמצע הזמנה",
+          message: `יש פריטים שסימנת עבור "${mgrOrderBuilder.vendor}". האם לשמור אותם כטיוטה לפני המעבר לספק אחר?`,
+          tone: "warn",
+          buttons: [
+            { label: "חזור להזמנה", value: "cancel", cls: "btn-secondary" },
+            { label: "החלף ללא שמירה", value: "discard", cls: "px-3 py-2 rounded-xl bg-rose-600/25 border border-rose-500/40 text-rose-300 text-xs font-bold" },
+            { label: "שמור טיוטה והחלף", value: "save", primary: true, cls: "px-3.5 py-2 rounded-xl bg-sky-600 text-white text-xs font-black" }
+          ]
+        });
+        if (!res || res === "cancel") {
+          const sel = document.getElementById("supVendorSelect");
+          if (sel) sel.value = mgrOrderBuilder.vendor;
+          return;
+        }
+        if (res === "save") await saveMgrOrderAsDraft(true);
+      }
+      mgrOrderBuilder.draftId = "";
+      mgrOrderBuilder.vendor = newVendor || "";
+      mgrOrderBuilder.items = {};
+      mgrOrderBuilder.dirty = false;
+      ensureVendorItemsSeeded(mgrOrderBuilder.vendor);
+      persistMgrWorkingOrder();
+      renderMgrSupplierModule();
+    }
 
-      const looseWrap = document.getElementById("supOrderedLooseWrap");
-      const looseInp = document.getElementById("supOrderedLooseInput");
-      if (looseWrap) looseWrap.classList.toggle("hidden", isMid || !allowPartial);
-      if ((isMid || !allowPartial) && looseInp) looseInp.value = "";
+    async function onMgrBuilderTypeChange() {
+      const nextType = document.getElementById("supEntryType")?.value || "הזמנה";
+      if (mgrOrderBuilder.entryType !== nextType && hasActiveMgrOrderLines() && mgrOrderBuilder.dirty) {
+        const res = await openUiDialog({
+          title: "מעבר סוג פעולה",
+          message: "יש נתונים שטרם נשמרו בטופס הנוכחי. האם לשמור כטיוטה לפני המעבר?",
+          tone: "warn",
+          buttons: [
+            { label: "ביטול", value: "cancel", cls: "btn-secondary" },
+            { label: "עבור ללא שמירה", value: "discard", cls: "px-3 py-2 rounded-xl bg-rose-600/25 border border-rose-500/40 text-rose-300 text-xs font-bold" },
+            { label: "שמור טיוטה ועבור", value: "save", primary: true, cls: "px-3.5 py-2 rounded-xl bg-sky-600 text-white text-xs font-black" }
+          ]
+        });
+        if (!res || res === "cancel") {
+          const et = document.getElementById("supEntryType");
+          if (et) et.value = mgrOrderBuilder.entryType;
+          return;
+        }
+        if (res === "save") await saveMgrOrderAsDraft(true);
+      }
+      mgrOrderBuilder.entryType = nextType;
+      mgrOrderBuilder.draftId = "";
+      mgrOrderBuilder.items = {};
+      mgrOrderBuilder.dirty = false;
+      if (nextType === "ספירת ביניים") ensureAllMidweekItemsSeeded();
+      else ensureVendorItemsSeeded(mgrOrderBuilder.vendor);
+      syncMgrBuilderModeUI();
+      persistMgrWorkingOrder();
+      renderMgrOrderBuilderRows();
+    }
 
-      const badge = document.getElementById("supOrderRuleBadge");
-      if (badge) {
-        if (!prod) badge.textContent = "";
-        else badge.textContent = allowPartial ? "מותר חלק מקרטון אצל ספק זה" : "קרטונים שלמים בלבד (ברירת מחדל)";
+    function setMgrItemMode(prodName, mode) {
+      const it = mgrOrderBuilder.items[prodName];
+      if (!it || it.mode === mode) return;
+      const pack = Math.max(1, Number(it.packSize) || 1);
+      const cur = Math.max(0, Number(it.qty) || 0);
+      if (cur > 0) {
+        it.qty = mode === "units" ? Math.round(cur * pack) : Math.round((cur / pack) * 100) / 100;
+      }
+      it.mode = mode;
+      mgrOrderBuilder.dirty = true;
+      persistMgrWorkingOrder();
+      renderMgrOrderBuilderRows();
+    }
+
+    function stepMgrItemQty(prodName, delta) {
+      const it = mgrOrderBuilder.items[prodName];
+      if (!it) return;
+      const step = (it.mode === "cartons" && it.allowPartial && Math.abs(delta) < 1) ? delta : delta;
+      it.qty = Math.max(0, Math.round(((Number(it.qty) || 0) + step) * 100) / 100);
+      mgrOrderBuilder.dirty = hasActiveMgrOrderLines();
+      persistMgrWorkingOrder();
+      renderMgrOrderBuilderRows();
+    }
+
+    function setMgrItemField(prodName, field, rawVal) {
+      const it = mgrOrderBuilder.items[prodName];
+      if (!it) return;
+      if (field === "qty") it.qty = Math.max(0, Number(rawVal) || 0);
+      else if (field === "remainingQty") it.remainingQty = rawVal === "" ? "" : Math.max(0, Number(rawVal) || 0);
+      else if (field === "unitPrice") it.unitPrice = Math.max(0, Number(rawVal) || 0);
+      else if (field === "packSize") it.packSize = Math.max(1, Math.round(Number(rawVal) || 1));
+      mgrOrderBuilder.dirty = hasActiveMgrOrderLines();
+      persistMgrWorkingOrder();
+      updateMgrOrderBuilderSummary();
+      updateMgrDraftBadge();
+      const rowSub = document.getElementById("mgrRowSub_" + encodeURIComponent(prodName));
+      if (rowSub) rowSub.innerHTML = formatMgrItemSubLine(it);
+    }
+
+    function computeBuilderLinePieces(it) {
+      const pack = Math.max(1, Number(it.packSize) || 1);
+      const q = Math.max(0, Number(it.qty) || 0);
+      return it.mode === "units" ? Math.round(q) : Math.round(q * pack);
+    }
+
+    function formatMgrItemSubLine(it) {
+      const pieces = computeBuilderLinePieces(it);
+      const pack = Math.max(1, Number(it.packSize) || 1);
+      const uEx = Math.max(0, Number(it.unitPrice) || 0);
+      const costEx = Math.round(pieces * uEx * 100) / 100;
+      const costInc = Math.round(costEx * (1 + VAT_RATE) * 100) / 100;
+      if (!pieces) return `<span class="text-slate-400">${pack} יח׳ בקרטון${uEx ? ` • ${uEx} ₪/יח׳ (לפני מע״מ)` : ""}</span>`;
+      const cartonsEq = Math.round((pieces / pack) * 100) / 100;
+      return `<span class="text-emerald-400 font-extrabold">סה״כ: ${pieces} יח׳ (${cartonsEq} קרטון)</span>${uEx ? ` • <span class="text-sky-300 font-bold">${costInc.toLocaleString()} ₪ כולל מע״מ</span> <span class="text-slate-400">(${costEx.toLocaleString()} ₪ לפני)</span>` : ""}`;
+    }
+
+    function fillMgrBuilderRecommended() {
+      if (!mgrOrderBuilder.vendor) return showSellerToast("בחר קודם ספק להזמנה", "error");
+      const { summaries } = computeSupplierAnalytics();
+      ensureVendorItemsSeeded(mgrOrderBuilder.vendor, summaries);
+      let filled = 0;
+      summaries.forEach(s => {
+        if (mgrOrderBuilder.items[s.itemName] && s.recCartons > 0) {
+          mgrOrderBuilder.items[s.itemName].mode = "cartons";
+          mgrOrderBuilder.items[s.itemName].qty = s.recCartons;
+          filled++;
+        }
+      });
+      mgrOrderBuilder.dirty = filled > 0;
+      persistMgrWorkingOrder();
+      renderMgrOrderBuilderRows();
+      showSellerToast(filled ? `מולאו כמויות מומלצות ל-${filled} מוצרים ✓` : "אין כרגע המלצות כמות לספק זה");
+    }
+
+    async function openMgrAddCustomItemPrompt() {
+      const isMid = mgrOrderBuilder.entryType === "ספירת ביניים";
+      if (!isMid && !mgrOrderBuilder.vendor) return showSellerToast("בחר קודם ספק להזמנה", "error");
+      const { allProducts } = computeSupplierAnalytics();
+      const res = await openUiDialog({
+        title: isMid ? "הוספת מוצר לספירת מלאי" : `הוספת מוצר להזמנה (${mgrOrderBuilder.vendor})`,
+        message: isMid ? "הזן שם מוצר וקטגוריה להוספה לספירת המלאי:" : "הזן שם מוצר (קיים או חדש), יחידות בקרטון ומחיר ליחידה:",
+        tone: "info",
+        iconName: "plus",
+        inputs: isMid
+          ? [
+              { label: "שם מוצר", placeholder: allProducts[0] ? `למשל: ${allProducts[0]}` : "שם המוצר..." },
+              { label: "קטגוריה", type: "select", value: "חטיף", options: [{ value: "שתייה", label: "שתייה" }, { value: "חטיף", label: "חטיף" }, { value: "שונות", label: "שונות" }] },
+              { label: "שארית שנספרה כעת (יח׳)", type: "number", value: "0", min: 0, step: 1 }
+            ]
+          : [
+              { label: "שם מוצר", placeholder: allProducts[0] ? `למשל: ${allProducts[0]}` : "שם המוצר..." },
+              { label: "קטגוריה", type: "select", value: "חטיף", options: [{ value: "שתייה", label: "שתייה" }, { value: "חטיף", label: "חטיף" }, { value: "שונות", label: "שונות" }] },
+              { label: "יחידות בקרטון", type: "number", value: "24", min: 1, step: 1 },
+              { label: "מחיר ליחידה לפני מע״מ (₪)", type: "number", value: "", min: 0, step: 0.01 }
+            ],
+        buttons: [
+          { label: "ביטול", value: null, cls: "btn-secondary" },
+          { label: isMid ? "הוסף לספירה" : "הוסף להזמנה", value: "add", primary: true, cls: "px-4 py-2 rounded-xl btn-friends text-xs font-black" }
+        ]
+      });
+      if (!res || res.action !== "add") return;
+      const prodName = String(res.values[0] || "").trim();
+      if (!prodName) return showSellerToast("יש להזין שם מוצר", "error");
+      const category = res.values[1] || "חטיף";
+      if (isMid) {
+        mgrOrderBuilder.items[prodName] = { mode: "units", qty: 0, remainingQty: Math.max(0, Number(res.values[2]) || 0), unitPrice: 0, packSize: 1, category, custom: true, allowPartial: true };
+      } else {
+        const packSize = Math.max(1, Math.round(Number(res.values[2]) || 1));
+        const unitPrice = Math.max(0, Number(res.values[3]) || 0);
+        mgrOrderBuilder.items[prodName] = { mode: "cartons", qty: 1, remainingQty: "", unitPrice, packSize, category, custom: true, allowPartial: true };
+      }
+      mgrOrderBuilder.dirty = true;
+      persistMgrWorkingOrder();
+      renderMgrOrderBuilderRows();
+    }
+
+    function renderMgrOrderBuilderRows() {
+      const box = document.getElementById("mgrBuilderItemsList");
+      if (!box) return;
+      syncMgrBuilderModeUI();
+      const isMid = mgrOrderBuilder.entryType === "ספירת ביניים";
+      if (!isMid && !mgrOrderBuilder.vendor) {
+        box.innerHTML = `<div class="p-6 rounded-xl bg-[#051321] border border-dashed border-[#23476e] text-center text-xs text-slate-400">בחר ספק למעלה כדי להציג את כל המוצרים שלו ולהזין כמויות (בקרטונים או ביחידות)</div>`;
+        updateMgrOrderBuilderSummary();
+        updateMgrDraftBadge();
+        return;
+      }
+      const { summaries } = computeSupplierAnalytics();
+      if (isMid) ensureAllMidweekItemsSeeded(summaries);
+      else ensureVendorItemsSeeded(mgrOrderBuilder.vendor, summaries);
+      const sumMap = {}; summaries.forEach(s => { sumMap[s.itemName] = s; });
+      const q = normalizeSearchStr(document.getElementById("mgrBuilderProdFilter")?.value || "");
+      const midCat = isMid ? (document.getElementById("supMidCatFilter")?.value || "הכל") : "הכל";
+      const entries = Object.entries(mgrOrderBuilder.items).filter(([name, it]) => {
+        if (q && !normalizeSearchStr(name).includes(q)) return false;
+        if (isMid && midCat !== "הכל" && (it.category || "חטיף") !== midCat) return false;
+        return true;
+      });
+
+      if (!entries.length) {
+        box.innerHTML = isMid
+          ? `<div class="p-5 rounded-xl bg-[#051321] border border-[#1b3a5c] text-center text-xs text-slate-400">אין מוצרים התואמים לסינון — לחץ על <strong>"+ הוסף מוצר"</strong> כדי להוסיף לספירה.</div>`
+          : `<div class="p-5 rounded-xl bg-[#051321] border border-[#1b3a5c] text-center text-xs text-slate-400">לא משויכים עדיין מוצרים לספק <strong>${esc(mgrOrderBuilder.vendor)}</strong> — לחץ על <strong>"+ הוסף מוצר"</strong> או שייך מוצרים בלשונית הקטלוג.</div>`;
+        updateMgrOrderBuilderSummary();
+        updateMgrDraftBadge();
+        return;
+      }
+
+      box.innerHTML = entries.map(([name, it]) => {
+        const s = sumMap[name];
+        const active = isMid ? (it.remainingQty !== "" && it.remainingQty !== undefined) : (Number(it.qty) > 0);
+        const stockHint = s ? `מלאי משוער: ${s.estStockToday} יח׳${s.recCartons > 0 ? ` • מומלץ: ${s.recCartons} קרטון` : ""}` : (it.category || "חטיף");
+        return `<div class="p-3 rounded-xl bg-[#051321] border ${active ? 'border-emerald-500/60 bg-emerald-950/10' : 'border-[#1b3a5c]'} space-y-2 transition">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="text-xs font-extrabold text-white flex items-center gap-1.5">
+                <span>${esc(name)}</span>
+                <span class="px-1.5 py-0.5 rounded bg-[#0c2238] text-[10px] text-slate-300 font-bold">${esc(it.category || 'חטיף')}</span>
+                ${s?.lowStockAlert ? '<span class="px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 text-[10px] font-black">מלאי נמוך!</span>' : ''}
+              </div>
+              <div class="text-[11px] text-slate-400">${esc(stockHint)}</div>
+            </div>
+            ${!isMid ? `
+            <div class="flex items-center gap-1 bg-[#07192b] p-0.5 rounded-lg border border-[#23476e]">
+              <button type="button" onclick="setMgrItemMode('${jsq(name)}','cartons')" class="qty-mode-btn ${it.mode !== 'units' ? 'active' : ''}">לפי קרטון (${it.packSize})</button>
+              <button type="button" onclick="setMgrItemMode('${jsq(name)}','units')" class="qty-mode-btn ${it.mode === 'units' ? 'active' : ''}">לפי יחידות</button>
+            </div>` : ''}
+          </div>
+
+          ${isMid ? `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label class="text-[11px] text-amber-300 font-bold">כמות שנותרה במלאי כעת (יח׳):</label>
+            <input type="number" min="0" value="${it.remainingQty ?? ''}" placeholder="הזן כמות..." oninput="setMgrItemField('${jsq(name)}','remainingQty',this.value)" class="input-dark !w-36 text-center font-black text-xs !py-1 !min-h-[34px]" />
+          </div>` : `
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 items-end">
+            <div class="col-span-2 sm:col-span-1">
+              <label class="block text-[10px] text-emerald-400 font-bold mb-0.5">${it.mode === 'units' ? 'כמות יחידות להזמנה' : 'כמות קרטונים להזמנה'}</label>
+              <div class="flex items-center gap-1">
+                <button type="button" onclick="stepMgrItemQty('${jsq(name)}', 1)" class="w-8 h-8 rounded-lg bg-emerald-600/25 border border-emerald-500/50 text-emerald-300 font-black text-base shrink-0">+</button>
+                <input type="number" min="0" step="${it.mode === 'cartons' && it.allowPartial ? '0.5' : '1'}" value="${Number(it.qty) > 0 ? it.qty : ''}" placeholder="0" oninput="setMgrItemField('${jsq(name)}','qty',this.value)" class="input-dark text-center font-black text-xs !py-1 !min-h-[34px]" />
+                <button type="button" onclick="stepMgrItemQty('${jsq(name)}', -1)" class="w-8 h-8 rounded-lg bg-rose-600/20 border border-rose-500/40 text-rose-300 font-black text-base shrink-0">−</button>
+              </div>
+            </div>
+            <div>
+              <label class="block text-[10px] text-amber-300 font-bold mb-0.5">שארית במלאי כעת (יח׳)</label>
+              <input type="number" min="0" value="${it.remainingQty ?? ''}" placeholder="לא חובה" oninput="setMgrItemField('${jsq(name)}','remainingQty',this.value)" class="input-dark text-center font-bold text-xs !py-1 !min-h-[34px]" />
+            </div>
+            <div>
+              <label class="block text-[10px] text-slate-400 font-bold mb-0.5">יח׳ בקרטון</label>
+              <input type="number" min="1" value="${it.packSize || 1}" oninput="setMgrItemField('${jsq(name)}','packSize',this.value)" class="input-dark text-center font-bold text-xs !py-1 !min-h-[34px]" />
+            </div>
+            <div>
+              <label class="block text-[10px] text-slate-400 font-bold mb-0.5">מחיר ליחידה (₪ לפני מע״מ)</label>
+              <input type="number" min="0" step="0.01" value="${it.unitPrice || ''}" placeholder="0" oninput="setMgrItemField('${jsq(name)}','unitPrice',this.value)" class="input-dark text-center font-bold text-xs !py-1 !min-h-[34px]" />
+            </div>
+          </div>
+          <div id="mgrRowSub_${encodeURIComponent(name)}" class="text-[11px] tabular-nums">${formatMgrItemSubLine(it)}</div>`}
+        </div>`;
+      }).join("");
+
+      updateMgrOrderBuilderSummary();
+      updateMgrDraftBadge();
+    }
+
+    function collectMgrActiveOrderLines() {
+      const isMid = mgrOrderBuilder.entryType === "ספירת ביניים";
+      const lines = [];
+      Object.entries(mgrOrderBuilder.items || {}).forEach(([itemName, it]) => {
+        const orderedQty = isMid ? 0 : computeBuilderLinePieces(it);
+        const hasRem = it.remainingQty !== "" && it.remainingQty !== undefined;
+        if (isMid ? hasRem : orderedQty > 0) {
+          const packSize = Math.max(1, Number(it.packSize) || 1);
+          const unitPrice = Math.max(0, Number(it.unitPrice) || 0);
+          lines.push({
+            itemName,
+            category: it.category || "חטיף",
+            mode: it.mode || "cartons",
+            inputQty: Number(it.qty) || 0,
+            packSize,
+            unitPrice,
+            packPrice: Math.round(unitPrice * packSize * 100) / 100,
+            orderedQty,
+            remainingQty: hasRem ? Math.max(0, Number(it.remainingQty) || 0) : 0
+          });
+        }
+      });
+      return lines;
+    }
+
+    function updateMgrOrderBuilderSummary() {
+      const el = document.getElementById("mgrBuilderTotalsText");
+      if (!el) return;
+      const isMid = mgrOrderBuilder.entryType === "ספירת ביניים";
+      if (!isMid && !mgrOrderBuilder.vendor) { el.textContent = "בחר ספק כדי להתחיל הזמנה"; return; }
+      const lines = collectMgrActiveOrderLines();
+      if (!lines.length) {
+        el.innerHTML = isMid
+          ? `ספירת מלאי באמצע שבוע (כל המוצרים) • הזן שארית למוצר אחד לפחות`
+          : `ספק: <strong class="text-orange-400">${esc(mgrOrderBuilder.vendor)}</strong> • הזן כמות למוצר אחד לפחות`;
+        return;
+      }
+      const totalPieces = lines.reduce((a, l) => a + l.orderedQty, 0);
+      const totalEx = Math.round(lines.reduce((a, l) => a + l.orderedQty * l.unitPrice, 0) * 100) / 100;
+      const totalInc = Math.round(totalEx * (1 + VAT_RATE) * 100) / 100;
+      el.innerHTML = isMid
+        ? `ספירת מלאי כללית • נספרו <strong class="text-emerald-400">${lines.length}</strong> מוצרים`
+        : `ספק: <strong class="text-orange-400">${esc(mgrOrderBuilder.vendor)}</strong> • <strong>${lines.length}</strong> מוצרים • <strong>${totalPieces}</strong> יח׳ • סה״כ: <strong class="text-emerald-400">${totalInc.toLocaleString()} ₪ כולל מע״מ</strong> <span class="text-slate-400">(${totalEx.toLocaleString()} ₪ לפני)</span>`;
+    }
+
+    async function clearMgrOrderBuilderWithConfirm() {
+      if (hasActiveMgrOrderLines()) {
+        const ok = await uiConfirm("לנקות את כל הכמויות שסימנת בטופס הנוכחי?", { title: "איפוס טופס", tone: "danger", confirmText: "נקה הכל" });
+        if (!ok) return;
+      }
+      resetMgrOrderBuilderState();
+      renderMgrSupplierModule();
+      showSellerToast("הטופס נוקה ✓");
+    }
+
+    function formatBuilderDateDMY(iso) {
+      if (iso && /^\d{4}-\d{2}-\d{2}$/.test(iso)) {
+        const [yy, mm, dd] = iso.split("-");
+        return `${dd}/${mm}/${yy}`;
+      }
+      return getBusinessDateObj(state.businessDayCutoffHour).dateStr;
+    }
+
+    async function saveMgrOrderAsDraft(silent) {
+      const isMid = mgrOrderBuilder.entryType === "ספירת ביניים";
+      if (!isMid && !mgrOrderBuilder.vendor) { if (!silent) showSellerToast("בחר ספק לפני שמירת טיוטה", "error"); return false; }
+      const lines = collectMgrActiveOrderLines();
+      if (!lines.length) { if (!silent) showSellerToast(isMid ? "הזן שארית לפחות למוצר אחד לשמירת טיוטה" : "סמן כמות לפחות למוצר אחד לשמירת טיוטה", "error"); return false; }
+      markMgrBuilderDirty();
+      const draftId = mgrOrderBuilder.draftId || ("DRF" + Date.now());
+      const dateStr = formatBuilderDateDMY(mgrOrderBuilder.isoDate);
+      const nowStr = new Date().toLocaleString("he-IL");
+      const draftSupplier = isMid ? "ספירת מלאי כללית" : mgrOrderBuilder.vendor;
+      const draftObj = {
+        id: draftId,
+        date: dateStr,
+        isoDate: mgrOrderBuilder.isoDate,
+        supplier: draftSupplier,
+        entryType: mgrOrderBuilder.entryType || "הזמנה",
+        note: mgrOrderBuilder.note || "",
+        items: lines,
+        updatedBy: "מנהל",
+        updatedAt: nowStr
+      };
+      const idx = (state.supplierOrderDrafts || []).findIndex(d => d.id === draftId);
+      if (idx >= 0) state.supplierOrderDrafts[idx] = draftObj;
+      else state.supplierOrderDrafts.unshift(draftObj);
+      safeSet("friends_supplier_order_drafts", JSON.stringify(state.supplierOrderDrafts));
+      mgrOrderBuilder.draftId = draftId;
+      mgrOrderBuilder.dirty = false;
+      persistMgrWorkingOrder();
+      renderMgrSavedDraftsBar();
+      updateMgrDraftBadge();
+      await sendToGas({ action: "saveSupplierOrderDraft", year: state.year, draft: draftObj, reportedBy: "מנהל" });
+      if (!silent) showSellerToast(`הטיוטה (${draftObj.supplier}) נשמרה וסונכרנה ✓`);
+      return true;
+    }
+
+    async function loadMgrOrderDraft(draftId) {
+      const d = (state.supplierOrderDrafts || []).find(x => x.id === draftId);
+      if (!d) return;
+      if (hasActiveMgrOrderLines() && mgrOrderBuilder.dirty && mgrOrderBuilder.draftId !== draftId) {
+        const ok = await uiConfirm("יש שינויים לא שמורים בטופס הנוכחי. לטעון את הטיוטה במקומם?", { title: "טעינת טיוטה", tone: "warn", confirmText: "טען טיוטה" });
+        if (!ok) return;
+      }
+      let iso = d.isoDate || "";
+      if (!iso && d.date && /^\d{2}\/\d{2}\/\d{4}$/.test(d.date)) {
+        const [dd, mm, yy] = d.date.split("/");
+        iso = `${yy}-${mm}-${dd}`;
+      }
+      const isMid = d.entryType === "ספירת ביניים";
+      mgrOrderBuilder = {
+        draftId: d.id,
+        vendor: isMid ? "" : (d.supplier || ""),
+        entryType: d.entryType || "הזמנה",
+        isoDate: iso || _initBiz.isoDate,
+        note: d.note || "",
+        items: {},
+        dirty: false
+      };
+      if (isMid) ensureAllMidweekItemsSeeded();
+      else ensureVendorItemsSeeded(mgrOrderBuilder.vendor);
+      (d.items || []).forEach(it => {
+        const pack = Math.max(1, Number(it.packSize) || 1);
+        const mode = it.mode || "cartons";
+        const qty = it.inputQty !== undefined ? Number(it.inputQty) : (mode === "units" ? Number(it.orderedQty) : Math.round((Number(it.orderedQty) / pack) * 100) / 100);
+        mgrOrderBuilder.items[it.itemName] = {
+          mode,
+          qty,
+          remainingQty: it.remainingQty !== undefined && (isMid || it.remainingQty !== 0) ? it.remainingQty : "",
+          unitPrice: Number(it.unitPrice) || 0,
+          packSize: pack,
+          category: it.category || "חטיף",
+          allowPartial: true
+        };
+      });
+      const vSel = document.getElementById("supVendorSelect"); if (vSel) vSel.value = mgrOrderBuilder.vendor;
+      const et = document.getElementById("supEntryType"); if (et) et.value = mgrOrderBuilder.entryType;
+      const sod = document.getElementById("supOrderDateInput"); if (sod) sod.value = mgrOrderBuilder.isoDate;
+      const nt = document.getElementById("supNoteInput"); if (nt) nt.value = mgrOrderBuilder.note;
+      syncMgrBuilderModeUI();
+      persistMgrWorkingOrder();
+      renderMgrSupplierModule();
+      showSellerToast(`נטענה טיוטה (${d.supplier || 'ספירת מלאי'}) ✓`);
+    }
+
+    async function deleteMgrOrderDraft(draftId) {
+      const d = (state.supplierOrderDrafts || []).find(x => x.id === draftId);
+      const ok = await uiConfirm(`למחוק את הטיוטה של "${d?.supplier || ''}"?`, { title: "מחיקת טיוטה", tone: "danger", confirmText: "מחק טיוטה" });
+      if (!ok) return;
+      state.supplierOrderDrafts = (state.supplierOrderDrafts || []).filter(x => x.id !== draftId);
+      safeSet("friends_supplier_order_drafts", JSON.stringify(state.supplierOrderDrafts));
+      if (mgrOrderBuilder.draftId === draftId) { mgrOrderBuilder.draftId = ""; persistMgrWorkingOrder(); }
+      renderMgrSavedDraftsBar();
+      updateMgrDraftBadge();
+      await sendToGas({ action: "deleteSupplierOrderDraft", year: state.year, id: draftId });
+      showSellerToast("הטיוטה נמחקה ✓");
+    }
+
+    function renderMgrSavedDraftsBar() {
+      const box = document.getElementById("mgrSupSavedDraftsBox");
+      if (!box) return;
+      const drafts = state.supplierOrderDrafts || [];
+      if (!drafts.length) { box.classList.add("hidden"); box.innerHTML = ""; return; }
+      box.classList.remove("hidden");
+      box.innerHTML = `<div class="flex items-center justify-between"><span class="font-extrabold text-sky-300 inline-flex items-center gap-1.5">${uiIcon("draft", "w-4 h-4")}<span>טיוטות פתוחות (${drafts.length}) — מסונכרנות בין כל המכשירים:</span></span></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          ${drafts.map(d => {
+            const cnt = (d.items || []).length;
+            const totInc = Math.round((d.items || []).reduce((a, i) => a + (Number(i.orderedQty) || 0) * (Number(i.unitPrice) || 0), 0) * (1 + VAT_RATE));
+            return `<div class="p-2.5 rounded-xl bg-[#051321] border ${mgrOrderBuilder.draftId === d.id ? 'border-amber-400' : 'border-sky-500/40'} flex items-center justify-between gap-2">
+              <div>
+                <div class="font-extrabold text-white">${esc(d.supplier || 'ספירת מלאי כללית')} <span class="text-[10px] text-slate-400">• ${esc(d.date || '')}</span></div>
+                <div class="text-[11px] text-slate-300">${cnt} מוצרים${totInc ? ` • ~${totInc.toLocaleString()} ₪ כולל מע״מ` : ''}${d.updatedBy ? ` • עודכן ע״י ${esc(d.updatedBy)}` : ''}</div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="loadMgrOrderDraft('${jsq(d.id)}')" class="px-2.5 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-bold text-[11px]">המשך עריכה</button>
+                <button type="button" onclick="deleteMgrOrderDraft('${jsq(d.id)}')" class="px-2 py-1.5 rounded-lg bg-rose-600/20 text-rose-400 font-bold text-[11px]">✕</button>
+              </div>
+            </div>`;
+          }).join("")}
+        </div>`;
+    }
+
+    async function openMgrOrderApproveModal() {
+      const isMid = mgrOrderBuilder.entryType === "ספירת ביניים";
+      if (!isMid && !mgrOrderBuilder.vendor) return showSellerToast("בחר ספק להזמנה", "error");
+      markMgrBuilderDirty();
+      const lines = collectMgrActiveOrderLines();
+      if (!lines.length) return showSellerToast(isMid ? "הזן שארית לפחות למוצר אחד לפני שמירת הספירה" : "סמן כמות לפחות למוצר אחד לפני אישור ההזמנה", "error");
+      const dateStr = formatBuilderDateDMY(mgrOrderBuilder.isoDate);
+      const totalPieces = lines.reduce((a, l) => a + l.orderedQty, 0);
+      const totalEx = Math.round(lines.reduce((a, l) => a + l.orderedQty * l.unitPrice, 0) * 100) / 100;
+      const totalInc = Math.round(totalEx * (1 + VAT_RATE) * 100) / 100;
+
+      const summaryHtml = `
+        <div class="p-3 rounded-xl bg-[#051321] border border-[#1b3a5c] space-y-1">
+          ${!isMid ? `<div class="flex justify-between"><span>ספק:</span><strong class="text-orange-400">${esc(mgrOrderBuilder.vendor)}</strong></div>` : ""}
+          <div class="flex justify-between"><span>סוג ותאריך:</span><strong>${esc(mgrOrderBuilder.entryType)} • ${esc(dateStr)}</strong></div>
+          ${mgrOrderBuilder.note ? `<div class="flex justify-between"><span>הערה:</span><span>${esc(mgrOrderBuilder.note)}</span></div>` : ""}
+        </div>
+        <div class="max-h-52 overflow-y-auto divide-y divide-[#1b3a5c] rounded-xl bg-[#051321] border border-[#1b3a5c] px-3">
+          ${lines.map(l => {
+            const cartonsEq = Math.round((l.orderedQty / l.packSize) * 100) / 100;
+            const lineInc = Math.round(l.orderedQty * l.unitPrice * (1 + VAT_RATE) * 100) / 100;
+            return `<div class="py-2 flex items-center justify-between gap-2">
+              <div><strong>${esc(l.itemName)}</strong><div class="text-[10px] text-slate-400">${isMid ? `שארית נספרה: ${l.remainingQty} יח׳` : `${l.mode === 'units' ? l.orderedQty + ' יח׳' : cartonsEq + ' קרטון (' + l.orderedQty + ' יח׳)'}`}</div></div>
+              <div class="font-bold text-emerald-400 tabular-nums">${!isMid && lineInc ? lineInc.toLocaleString() + ' ₪' : ''}</div>
+            </div>`;
+          }).join("")}
+        </div>
+        ${!isMid ? `<div class="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/40 flex justify-between items-center font-extrabold">
+          <span>סה״כ להזמנה (${totalPieces} יח׳):</span>
+          <span class="text-emerald-400 text-sm tabular-nums">${totalInc.toLocaleString()} ₪ כולל מע״מ</span>
+        </div>` : ""}`;
+
+      const ok = await openUiDialog({
+        title: isMid ? "אישור שמירת ספירת מלאי" : `אישור הזמנה מ-${mgrOrderBuilder.vendor}`,
+        bodyHtml: summaryHtml,
+        tone: "success",
+        iconName: isMid ? "clipboard" : "box",
+        buttons: [
+          { label: "חזור לעריכה", value: false, cls: "btn-secondary" },
+          { label: isMid ? "אשר ושמור ספירה" : "אשר ושלח הזמנה", value: true, primary: true, cls: "px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black shadow-lg" }
+        ]
+      });
+      if (!ok) return;
+      await commitMgrSupplierOrderBatch(lines, dateStr);
+    }
+
+    let _submittingSupBatch = false;
+    async function commitMgrSupplierOrderBatch(lines, dateStr) {
+      if (_submittingSupBatch) return;
+      _submittingSupBatch = true;
+      try {
+        const orderId = "ORD" + Date.now();
+        const usedDraftId = mgrOrderBuilder.draftId || "";
+        const entryType = mgrOrderBuilder.entryType || "הזמנה";
+        const supplier = entryType === "ספירת ביניים" ? "ספירת מלאי כללית" : mgrOrderBuilder.vendor;
+        const note = (mgrOrderBuilder.note || "").trim();
+        const createdRows = lines.map((l, idx) => ({
+          id: "SO" + Date.now() + "_" + idx,
+          orderId,
+          date: dateStr,
+          supplier,
+          category: l.category,
+          itemName: l.itemName,
+          packSize: l.packSize,
+          unitPrice: l.unitPrice,
+          packPrice: l.packPrice,
+          entryType,
+          orderedQty: l.orderedQty,
+          remainingQty: l.remainingQty,
+          reportedBy: "מנהל",
+          note
+        }));
+
+        state.supplierOrders.push(...createdRows);
+        safeSet("friends_supplier_orders", JSON.stringify(state.supplierOrders));
+        if (usedDraftId) {
+          state.supplierOrderDrafts = (state.supplierOrderDrafts || []).filter(d => d.id !== usedDraftId);
+          safeSet("friends_supplier_order_drafts", JSON.stringify(state.supplierOrderDrafts));
+        }
+        resetMgrOrderBuilderState();
+        renderMgrSupplierModule();
+
+        await sendToGas({
+          action: "addSupplierOrderBatch",
+          year: state.year,
+          orderId,
+          draftId: usedDraftId,
+          date: dateStr,
+          supplier,
+          entryType,
+          reportedBy: "מנהל",
+          note,
+          items: createdRows
+        });
+        showSellerToast(`ההזמנה מ-"${supplier}" (${createdRows.length} מוצרים) אושרה ונשמרה ✓`);
+      } finally {
+        _submittingSupBatch = false;
       }
     }
 
-    function onSupEntryTypeChange() {
-      const isMid = document.getElementById("supEntryType").value === "ספירת ביניים";
-      document.getElementById("supOrderedCartonsWrap").classList.toggle("hidden", isMid);
-      syncLooseCartonVisibility();
-      recalcMgrSupplierOrderPreview();
+    // Group flat supplierOrders rows into logical Orders, then group by Supplier
+    function groupSupplierOrderRecords(rows) {
+      const groupsMap = new Map();
+      (rows || []).forEach(r => {
+        const key = r.orderId
+          ? `ID__${r.orderId}`
+          : `LEGACY__${r.date || ''}__${r.supplier || ''}__${r.entryType || 'הזמנה'}__${r.note || ''}`;
+        if (!groupsMap.has(key)) {
+          groupsMap.set(key, {
+            groupKey: key,
+            orderId: r.orderId || "",
+            date: r.date || "",
+            supplier: r.supplier || "ללא ספק",
+            entryType: r.entryType || "הזמנה",
+            reportedBy: r.reportedBy || "",
+            note: r.note || "",
+            items: []
+          });
+        }
+        groupsMap.get(key).items.push(r);
+      });
+      const orders = [...groupsMap.values()].map(g => {
+        const totalPieces = g.items.reduce((a, i) => a + (Number(i.orderedQty) || 0), 0);
+        const totalEx = Math.round(g.items.reduce((a, i) => a + (Number(i.orderedQty) || 0) * (Number(i.unitPrice) || 0), 0) * 100) / 100;
+        const totalInc = Math.round(totalEx * (1 + VAT_RATE) * 100) / 100;
+        return Object.assign(g, { totalPieces, totalEx, totalInc });
+      });
+      orders.sort((a, b) => (parseDMY(b.date)?.getTime() || 0) - (parseDMY(a.date)?.getTime() || 0));
+      return orders;
     }
 
-    function onSupProductOrVendorChange(syncSearchFromSelect) {
-      const sel = document.getElementById("supItemNameSelect");
-      const prod = sel?.value || document.getElementById("supItemSearchInput")?.value.trim() || "";
-      if (syncSearchFromSelect && sel?.value) {
-        const sInp = document.getElementById("supItemSearchInput");
-        if (sInp) sInp.value = sel.value;
+    function setMgrHistoryView(v) {
+      mgrHistoryView = v;
+      document.getElementById("mgrHistViewBtn-vendor")?.classList.toggle("active", v === "vendor");
+      document.getElementById("mgrHistViewBtn-orders")?.classList.toggle("active", v === "orders");
+      renderMgrSupplierModule();
+    }
+
+    function toggleMgrVendorHistoryAccordion(vendor) {
+      mgrExpandedVendors[vendor] = !mgrExpandedVendors[vendor];
+      renderMgrSupplierModule();
+    }
+
+    let _mgrGroupedOrdersCache = [];
+    function openMgrOrderDetailsModal(groupKey) {
+      const ord = _mgrGroupedOrdersCache.find(o => o.groupKey === groupKey);
+      if (!ord) return;
+      const modal = document.getElementById("orderDetailsModal");
+      document.getElementById("orderDetailsModalTitle").textContent = `${ord.entryType === 'ספירת ביניים' ? 'ספירת מלאי' : 'הזמנה'} — ${ord.supplier}`;
+      document.getElementById("orderDetailsModalSub").textContent = `תאריך: ${ord.date}${ord.reportedBy ? ' • דווח ע״י: ' + ord.reportedBy : ''}${ord.orderId ? ' • מס׳ ' + ord.orderId.slice(-6) : ''}${ord.note ? ' • ' + ord.note : ''}`;
+      document.getElementById("orderDetailsModalBody").innerHTML = `
+        <div class="overflow-x-auto rounded-xl border border-[#1b3a5c] bg-[#051321]">
+          <table class="w-full text-xs text-right">
+            <thead><tr class="border-b border-[#23476e] text-slate-400"><th class="py-2 px-2.5">מוצר</th><th class="px-2">כמות שהוזמנה</th><th class="px-2">שארית</th><th class="px-2">מחיר יח׳ / קרטון</th><th class="px-2">סה״כ (כולל מע״מ)</th><th class="px-2"></th></tr></thead>
+            <tbody class="divide-y divide-[#1b3a5c]">
+              ${ord.items.map(it => {
+                const pack = Math.max(1, Number(it.packSize) || 1);
+                const qty = Number(it.orderedQty) || 0;
+                const cartons = Math.round((qty / pack) * 100) / 100;
+                const uP = Number(it.unitPrice) || 0;
+                const pP = Number(it.packPrice) || Math.round(uP * pack * 100) / 100;
+                const rowInc = Math.round(qty * uP * (1 + VAT_RATE) * 100) / 100;
+                return `<tr>
+                  <td class="py-2 px-2.5 font-bold text-white">${esc(it.itemName)} <span class="text-[10px] text-slate-400">(${pack}/קרטון)</span></td>
+                  <td class="px-2 font-extrabold text-emerald-400 tabular-nums">${ord.entryType === 'ספירת ביניים' ? '-' : `${qty} יח׳ (${cartons} קרטון)`}</td>
+                  <td class="px-2 text-amber-300 font-bold tabular-nums">${it.remainingQty || 0}</td>
+                  <td class="px-2 tabular-nums">${uP ? `${uP} ₪ / ${pP} ₪` : '-'}</td>
+                  <td class="px-2 font-bold text-sky-300 tabular-nums">${rowInc ? rowInc.toLocaleString() + ' ₪' : '-'}</td>
+                  <td class="px-2 text-left"><button type="button" onclick="deleteMgrSupplierEntry('${jsq(it.id)}','${jsq(groupKey)}')" class="px-2 py-0.5 rounded bg-rose-600/20 text-rose-400 font-bold">✕</button></td>
+                </tr>`;
+              }).join("")}
+            </tbody>
+          </table>
+        </div>`;
+      document.getElementById("orderDetailsModalFooter").innerHTML = `
+        <div class="text-xs font-extrabold tabular-nums">${ord.entryType === 'ספירת ביניים' ? `${ord.items.length} מוצרים נספרו` : `סה״כ: <span class="text-emerald-400">${ord.totalInc.toLocaleString()} ₪ כולל מע״מ</span> <span class="text-slate-400">(${ord.totalEx.toLocaleString()} ₪ לפני • ${ord.totalPieces} יח׳)</span>`}</div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="duplicateMgrOrderToBuilder('${jsq(groupKey)}')" class="px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs">שכפל להזמנה חדשה</button>
+          <button type="button" onclick="deleteMgrWholeOrder('${jsq(groupKey)}')" class="px-3 py-1.5 rounded-xl bg-rose-600/20 border border-rose-500/40 text-rose-300 font-bold text-xs">מחק הזמנה</button>
+          <button type="button" onclick="closeOrderDetailsModal()" class="btn-secondary !py-1.5">סגור</button>
+        </div>`;
+      modal.classList.remove("hidden");
+    }
+    function closeOrderDetailsModal() { document.getElementById("orderDetailsModal")?.classList.add("hidden"); }
+
+    async function duplicateMgrOrderToBuilder(groupKey) {
+      const ord = _mgrGroupedOrdersCache.find(o => o.groupKey === groupKey);
+      if (!ord) return;
+      closeOrderDetailsModal();
+      mgrOrderBuilder = { draftId: "", vendor: ord.supplier, entryType: "הזמנה", isoDate: _initBiz.isoDate, note: "", items: {}, dirty: true };
+      ensureVendorItemsSeeded(ord.supplier);
+      ord.items.forEach(it => {
+        const pack = Math.max(1, Number(it.packSize) || 1);
+        const qtyPieces = Number(it.orderedQty) || 0;
+        const exactCartons = qtyPieces % pack === 0;
+        mgrOrderBuilder.items[it.itemName] = {
+          mode: exactCartons ? "cartons" : "units",
+          qty: exactCartons ? (qtyPieces / pack) : qtyPieces,
+          remainingQty: "",
+          unitPrice: Number(it.unitPrice) || 0,
+          packSize: pack,
+          category: it.category || "חטיף",
+          allowPartial: true
+        };
+      });
+      const vSel = document.getElementById("supVendorSelect"); if (vSel) vSel.value = ord.supplier;
+      const sod = document.getElementById("supOrderDateInput"); if (sod) sod.value = _initBiz.isoDate;
+      persistMgrWorkingOrder();
+      renderMgrSupplierModule();
+      showSellerToast(`ההזמנה של "${ord.supplier}" שוכפלה לטופס — בדוק כמויות ואשר ✓`);
+    }
+
+    async function deleteMgrWholeOrder(groupKey) {
+      const ord = _mgrGroupedOrdersCache.find(o => o.groupKey === groupKey);
+      if (!ord) return;
+      const ok = await uiConfirm(`למחוק את כל ההזמנה מתאריך ${ord.date} של "${ord.supplier}" (${ord.items.length} מוצרים)?`, { title: "מחיקת הזמנה שלמה", tone: "danger", confirmText: "מחק הזמנה" });
+      if (!ok) return;
+      const idsSet = new Set(ord.items.map(i => i.id));
+      state.supplierOrders = (state.supplierOrders || []).filter(x => !idsSet.has(x.id));
+      safeSet("friends_supplier_orders", JSON.stringify(state.supplierOrders));
+      closeOrderDetailsModal();
+      renderMgrSupplierModule();
+      if (ord.orderId) {
+        await sendToGas({ action: "deleteSupplierOrder", year: state.year, orderId: ord.orderId });
+      } else {
+        for (const it of ord.items) await sendToGas({ action: "deleteSupplierOrder", year: state.year, id: it.id });
       }
-      const vend = document.getElementById("supVendorSelect")?.value || "";
-
-      const prodEntries = (state.supplierCatalog || []).filter(c => c.itemName === prod);
-      const exactEntry = prodEntries.find(c => c.supplier === vend) || prodEntries[0];
-      const orderEntry = (state.supplierOrders || []).find(o => o.itemName === prod && (!vend || o.supplier === vend)) || (state.supplierOrders || []).find(o => o.itemName === prod);
-
-      const packVal = exactEntry?.packSize || orderEntry?.packSize || "";
-      const subP = Math.max(1, Number(exactEntry?.subPackQty) || 1);
-      const rawUnit = exactEntry?.unitPriceExVat || exactEntry?.unitPrice || orderEntry?.unitPrice || "";
-      const unitVal = rawUnit ? Math.round((Number(rawUnit) / subP) * 100) / 100 : "";
-
-      const packInp = document.getElementById("supPackSizeInput");
-      const unitInp = document.getElementById("supUnitPriceInput");
-      if (packInp && packVal) packInp.value = packVal;
-      if (unitInp && unitVal) unitInp.value = unitVal;
-
-      syncLooseCartonVisibility();
-      recalcMgrSupplierOrderPreview();
+      showSellerToast("ההזמנה נמחקה ✓");
     }
 
-    function recalcMgrSupplierOrderPreview() {
-      const type = document.getElementById("supEntryType")?.value || "";
-      const prevEl = document.getElementById("supOrderCalcPreview");
-      if (!prevEl || type !== "הזמנה") { if (prevEl) prevEl.textContent = ""; return; }
-      const packSize = Math.max(1, Number(document.getElementById("supPackSizeInput")?.value) || 0);
-      const unitPrice = Math.max(0, Number(document.getElementById("supUnitPriceInput")?.value) || 0);
-      const cartons = Math.max(0, parseInt(document.getElementById("supOrderedCartonsInput")?.value || "0", 10) || 0);
-      const looseWrapHidden = document.getElementById("supOrderedLooseWrap")?.classList.contains("hidden");
-      const loose = looseWrapHidden ? 0 : Math.max(0, parseInt(document.getElementById("supOrderedLooseInput")?.value || "0", 10) || 0);
-      const totalPieces = cartons * packSize + loose;
-      const totalCost = Math.round(totalPieces * unitPrice * 100) / 100;
-      const packPrice = Math.round(packSize * unitPrice * 100) / 100;
-      prevEl.textContent = totalPieces > 0
-        ? `סה״כ: ${totalPieces} יח׳ (${cartons} קרטון${loose ? ` + ${loose} יח׳` : ''}) • קרטון: ${packPrice.toLocaleString()} ₪ • עלות: ${totalCost.toLocaleString()} ₪`
-        : "";
+    async function deleteMgrSupplierEntry(id, reopenGroupKey) {
+      const ok = await uiConfirm("למחוק שורת מוצר זו מההזמנה?", { title: "מחיקת פריט מהזמנה", tone: "danger", confirmText: "מחק פריט" });
+      if (!ok) return;
+      state.supplierOrders = state.supplierOrders.filter(x => x.id !== id);
+      safeSet("friends_supplier_orders", JSON.stringify(state.supplierOrders));
+      renderMgrSupplierModule();
+      if (reopenGroupKey) {
+        const still = _mgrGroupedOrdersCache.find(o => o.groupKey === reopenGroupKey);
+        if (still) openMgrOrderDetailsModal(reopenGroupKey); else closeOrderDetailsModal();
+      }
+      await sendToGas({ action: "deleteSupplierOrder", year: state.year, id });
+      showSellerToast("הפריט נמחק ✓");
     }
 
     function computeSupplierAnalytics() {
@@ -2063,11 +3012,10 @@
         if (c.note) byProd[c.itemName].note = c.note;
         if (c.supplier) {
           vendorsSet.add(c.supplier);
-          const subP = Math.max(1, Number(c.subPackQty) || 1);
           const rawEx = Number(c.unitPriceExVat ?? c.unitPrice ?? 0) || 0;
-          const unitEx = rawEx > 0 ? Math.round((rawEx / subP) * 100) / 100 : 0;
+          const unitEx = rawEx > 0 ? Math.round(rawEx * 100) / 100 : 0;
           const unitInc = Number(c.unitPriceIncVat) > 0
-            ? Math.round((Number(c.unitPriceIncVat) / subP) * 100) / 100
+            ? Math.round(Number(c.unitPriceIncVat) * 100) / 100
             : Math.round(unitEx * (1 + VAT_RATE) * 100) / 100;
           byProd[c.itemName].vendorSpecs[c.supplier] = {
             unitPriceExVat: unitEx, unitPriceIncVat: unitInc, vatMode: c.vatMode || "לפני מע\"מ", allowPartial: Boolean(c.allowPartial)
@@ -2079,14 +3027,15 @@
         const prod = String(o.itemName || "").trim();
         if (!prod) return;
         const vend = String(o.supplier || "").trim();
-        if (vend) vendorsSet.add(vend);
+        const isRealVend = vend && o.entryType !== "ספירת ביניים" && vend !== "ספירת מלאי כללית" && !_mgrDeletedVendors.includes(vend);
+        if (isRealVend) vendorsSet.add(vend);
         if (!byProd[prod]) {
           byProd[prod] = { itemName: prod, category: o.category || "חטיף", subPackQty: 1, packSize: Number(o.packSize) || 1, note: "", events: [], vendorSpecs: {} };
         }
         if (o.category) byProd[prod].category = o.category;
         if (Number(o.packSize) > 0 && !byProd[prod].packSize) byProd[prod].packSize = Number(o.packSize);
         const uPrice = Number(o.unitPrice) || (Number(o.packSize) > 0 && Number(o.packPrice) > 0 ? Number(o.packPrice) / Number(o.packSize) : 0);
-        if (vend && uPrice > 0 && !byProd[prod].vendorSpecs[vend]) {
+        if (isRealVend && uPrice > 0 && !byProd[prod].vendorSpecs[vend]) {
           const ex = Math.round(uPrice * 100) / 100;
           const inc = Math.round(ex * (1 + VAT_RATE) * 100) / 100;
           byProd[prod].vendorSpecs[vend] = { unitPriceExVat: ex, unitPriceIncVat: inc, vatMode: "לפני מע\"מ", allowPartial: false };
@@ -2158,23 +3107,37 @@
       return { summaries, allProducts: Object.keys(byProd), allVendors: [...vendorsSet] };
     }
 
+    function renderMgrOrderCardHtml(ord, showVendorBadge) {
+      const preview = ord.items.slice(0, 3).map(i => i.itemName).join("، ") + (ord.items.length > 3 ? ` +${ord.items.length - 3}` : "");
+      return `<div onclick="openMgrOrderDetailsModal('${jsq(ord.groupKey)}')" class="p-3 rounded-xl bg-[#051321] hover:bg-[#0a1e33] border border-[#1b3a5c] hover:border-sky-500/50 cursor-pointer flex flex-wrap items-center justify-between gap-2 transition">
+        <div class="space-y-0.5">
+          <div class="flex flex-wrap items-center gap-1.5 text-xs">
+            <strong class="text-white tabular-nums">${esc(ord.date)}</strong>
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold ${ord.entryType === 'ספירת ביניים' ? 'bg-sky-500/20 text-sky-300' : 'bg-emerald-500/20 text-emerald-300'}">${esc(ord.entryType)}</span>
+            ${showVendorBadge ? `<span class="px-2 py-0.5 rounded bg-orange-500/15 text-orange-300 text-[10px] font-extrabold">${esc(ord.supplier)}</span>` : ''}
+            <span class="text-[11px] text-slate-400">• ${ord.items.length} מוצרים</span>
+          </div>
+          <div class="text-[11px] text-slate-300 truncate max-w-md">${esc(preview)}</div>
+        </div>
+        <div class="flex items-center gap-2">
+          <div class="text-left tabular-nums">
+            ${ord.entryType === 'ספירת ביניים' ? '<span class="text-xs font-bold text-sky-300">ספירה</span>' : `<div class="text-xs font-black text-emerald-400">${ord.totalInc ? ord.totalInc.toLocaleString() + ' ₪' : ord.totalPieces + ' יח׳'}</div><div class="text-[10px] text-slate-400">${ord.totalPieces} יח׳</div>`}
+          </div>
+          <span class="px-2.5 py-1 rounded-lg bg-sky-500/15 text-sky-300 text-[11px] font-bold">פרטים ←</span>
+        </div>
+      </div>`;
+    }
+
     function renderMgrSupplierModule() {
       const { summaries, allProducts, allVendors } = computeSupplierAnalytics();
       const qText = (document.getElementById("mgrSupSearchInput")?.value || "").trim();
       const qNorm = normalizeSearchStr(qText);
 
-      const itemSel = document.getElementById("supItemNameSelect");
-      if (itemSel) {
-        const prev = itemSel.value;
-        const visibleProds = qNorm ? allProducts.filter(p => normalizeSearchStr(p).includes(qNorm)) : allProducts;
-        itemSel.innerHTML = `<option value="">-- בחר מוצר --</option>` + visibleProds.map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join("");
-        if (visibleProds.includes(prev)) itemSel.value = prev;
-        else if (visibleProds.length === 1 && qNorm) itemSel.value = visibleProds[0];
-        else itemSel.value = "";
-      }
-
       const vendSel = document.getElementById("supVendorSelect");
-      if (vendSel) { const prev = vendSel.value; vendSel.innerHTML = `<option value="">-- בחר ספק --</option>` + allVendors.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join(""); vendSel.value = allVendors.includes(prev) ? prev : ""; }
+      if (vendSel) {
+        vendSel.innerHTML = `<option value="">-- בחר ספק --</option>` + allVendors.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join("");
+        vendSel.value = allVendors.includes(mgrOrderBuilder.vendor) ? mgrOrderBuilder.vendor : "";
+      }
       const newPV = document.getElementById("newMgrProdVendor");
       if (newPV) { const prev = newPV.value; newPV.innerHTML = `<option value="">-- בחר ספק --</option>` + allVendors.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join(""); newPV.value = allVendors.includes(prev) ? prev : ""; }
       const qpProd = document.getElementById("quickPriceProdSel");
@@ -2188,7 +3151,15 @@
       if (vendFlt) { const prev = vendFlt.value; vendFlt.innerHTML = `<option value="">כל הספקים</option>` + allVendors.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join(""); vendFlt.value = allVendors.includes(prev) ? prev : ""; }
 
       const vChips = document.getElementById("mgrVendorsChips");
-      if (vChips) vChips.innerHTML = allVendors.length ? allVendors.map(v => `<span class="px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30 font-bold">${esc(v)}</span>`).join("") : '<span class="text-slate-400">טרם נוספו ספקים</span>';
+      if (vChips) {
+        vChips.innerHTML = allVendors.length
+          ? allVendors.map(v => `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-sky-500/15 text-sky-200 border border-sky-500/30 font-bold">
+              <span>${esc(v)}</span>
+              <button type="button" title="ערוך שם ספק" onclick="promptEditMgrVendor('${jsq(v)}')" class="px-1 rounded hover:bg-sky-500/30 text-sky-300">✎</button>
+              <button type="button" title="מחק ספק" onclick="promptDeleteMgrVendor('${jsq(v)}')" class="px-1 rounded hover:bg-rose-500/30 text-rose-400 font-black">✕</button>
+            </span>`).join("")
+          : '<span class="text-slate-400">טרם נוספו ספקים</span>';
+      }
 
       const catF = document.getElementById("mgrSupGlobalCatFilter")?.value || "הכל";
       const pF = prodFlt?.value || "";
@@ -2206,34 +3177,55 @@
       const alertBox = document.getElementById("mgrSupLowStockAlerts");
       if (alertBox) {
         alertBox.innerHTML = alerts.length
-          ? `<div class="font-black text-amber-300">⚠️ התראות הזמנה — מוצרים שמתקרבים לסיום (סף: ${state.supplierAlertDays} ימים):</div>` +
-            `<div class="flex flex-wrap gap-2">${alerts.map(a => `<span class="px-2.5 py-1 rounded-lg bg-rose-500/20 border border-rose-500/50 text-rose-200 font-bold">${esc(a.itemName)} • ייגמר בעוד ${a.daysLeft} ימים (להזמין עד ${a.nextOrderDate}) • מומלץ: ${a.recCartons} קרטון</span>`).join("")}</div>`
-          : '<div class="text-emerald-400 font-bold">✓ אין מוצרים שמתקרבים לסף ההתראה כרגע</div>';
+          ? `<div class="font-black text-amber-300 inline-flex items-center gap-1.5">${uiIcon("alert", "w-4 h-4")}<span>התראות הזמנה — מוצרים שמתקרבים לסיום (סף: ${state.supplierAlertDays} ימים):</span></div>` +
+            `<div class="flex flex-wrap gap-2">${alerts.map(a => `<span class="px-2.5 py-1 rounded-lg bg-rose-500/20 border border-rose-500/50 text-rose-300 font-bold">${esc(a.itemName)} • ייגמר בעוד ${a.daysLeft} ימים (להזמין עד ${a.nextOrderDate}) • מומלץ: ${a.recCartons} קרטון</span>`).join("")}</div>`
+          : `<div class="text-emerald-400 font-bold inline-flex items-center gap-1.5">${uiIcon("check", "w-4 h-4")}<span>אין מוצרים שמתקרבים לסף ההתראה כרגע</span></div>`;
       }
 
-      const histRows = [...(state.supplierOrders || [])].reverse().filter(o => {
+      renderMgrSavedDraftsBar();
+      renderMgrOrderBuilderRows();
+
+      const histRows = (state.supplierOrders || []).filter(o => {
         if (catF !== "הכל" && (o.category || "חטיף") !== catF) return false;
-        if (qNorm && !normalizeSearchStr(o.itemName || "").includes(qNorm)) return false;
+        if (qNorm && !normalizeSearchStr(o.itemName || "").includes(qNorm) && !normalizeSearchStr(o.supplier || "").includes(qNorm)) return false;
         if (pF && o.itemName !== pF) return false;
         if (vF && o.supplier !== vF) return false;
         return true;
       });
-      document.getElementById("mgrSupplierHistoryBody").innerHTML = histRows.length
-        ? histRows.map(o => {
-            const uPrice = Number(o.unitPrice) || 0;
-            const pPrice = Number(o.packPrice) || Math.round(uPrice * (Number(o.packSize) || 1) * 100) / 100;
-            return `<tr>
-              <td class="py-2 px-2 font-bold">${o.date}</td>
-              <td class="px-2"><span class="px-2 py-0.5 rounded text-[10px] font-bold ${o.entryType === 'ספירת ביניים' ? 'bg-sky-500/20 text-sky-300' : 'bg-emerald-500/20 text-emerald-300'}">${o.entryType || 'הזמנה'}</span></td>
-              <td class="px-2">${esc(o.supplier || '-')}</td>
-              <td class="px-2 font-bold">${esc(o.itemName)} <span class="text-[10px] text-slate-400">(${o.category || 'חטיף'} • ${o.packSize || 1}/קרטון)</span></td>
-              <td class="px-2 text-emerald-400 font-bold tabular-nums">${o.entryType === 'ספירת ביניים' ? '-' : (o.orderedQty || 0)}</td>
-              <td class="px-2 text-amber-300 font-bold tabular-nums">${o.remainingQty || 0}</td>
-              <td class="px-2 tabular-nums">${uPrice ? uPrice + ' ₪/יח׳ (' + pPrice + ' ₪/קרטון)' : '-'}</td>
-              <td class="px-2 text-left"><button type="button" onclick="deleteMgrSupplierEntry('${o.id}')" class="text-rose-400 font-bold">✕</button></td>
-            </tr>`;
-          }).join("")
-        : '<tr><td colspan="8" class="py-4 text-center text-slate-400">אין רשומות</td></tr>';
+      const groupedOrders = groupSupplierOrderRecords(histRows);
+      _mgrGroupedOrdersCache = groupedOrders;
+      const histBox = document.getElementById("mgrSupplierHistoryGrouped");
+      if (histBox) {
+        if (!groupedOrders.length) {
+          histBox.innerHTML = `<div class="py-6 text-center text-xs text-slate-400">אין הזמנות מתועדות בסינון הנוכחי</div>`;
+        } else if (mgrHistoryView === "orders") {
+          histBox.innerHTML = `<div class="space-y-2">${groupedOrders.map(o => renderMgrOrderCardHtml(o, true)).join("")}</div>`;
+        } else {
+          const byVendor = {};
+          groupedOrders.forEach(o => {
+            const vn = o.entryType === "ספירת ביניים" ? "ספירות מלאי (אמצע שבוע)" : (o.supplier || "ללא ספק");
+            if (!byVendor[vn]) byVendor[vn] = [];
+            byVendor[vn].push(o);
+          });
+          const vKeys = Object.keys(byVendor);
+          histBox.innerHTML = vKeys.map((vn, idx) => {
+            const list = byVendor[vn];
+            const totalSpend = Math.round(list.reduce((a, o) => a + (o.totalInc || 0), 0));
+            const isOpen = mgrExpandedVendors[vn] !== undefined ? mgrExpandedVendors[vn] : (idx === 0 || vKeys.length <= 3);
+            return `<div class="rounded-xl border border-[#23476e] bg-[#051321] overflow-hidden">
+              <button type="button" onclick="toggleMgrVendorHistoryAccordion('${jsq(vn)}')" class="w-full p-3 flex items-center justify-between gap-2 text-right hover:bg-[#0c2238] transition">
+                <div class="flex items-center gap-2">
+                  <span class="text-orange-400 text-xs font-black">${isOpen ? '▼' : '◀'}</span>
+                  <strong class="text-sm text-white">${esc(vn)}</strong>
+                  <span class="px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 text-[11px] font-bold">${list.length} ${vn.startsWith('ספירות') ? 'ספירות' : 'הזמנות'}</span>
+                </div>
+                <div class="text-xs font-extrabold text-emerald-400 tabular-nums">${totalSpend ? `סה״כ: ${totalSpend.toLocaleString()} ₪` : `אחרונה: ${esc(list[0].date)}`}</div>
+              </button>
+              ${isOpen ? `<div class="p-2.5 pt-0 space-y-2 border-t border-[#1b3a5c]">${list.map(o => renderMgrOrderCardHtml(o, false)).join("")}</div>` : ''}
+            </div>`;
+          }).join("");
+        }
+      }
 
       const catBody = document.getElementById("mgrCatalogTableBody");
       if (catBody) {
@@ -2261,7 +3253,7 @@
                 <td class="px-2">${vHtml}</td>
                 <td class="px-2 text-slate-300">${esc(s.note || '-')}</td>
                 <td class="px-2 whitespace-nowrap">
-                  <button type="button" onclick="startEditMgrCatalogEntry('${jsq(s.itemName)}','${jsq(firstVend)}')" class="px-2 py-0.5 rounded bg-sky-600/20 text-sky-300 font-bold ml-1">✎ ערוך</button>
+                  <button type="button" onclick="startEditMgrCatalogEntry('${jsq(s.itemName)}','${jsq(firstVend)}')" class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-sky-600/20 text-sky-300 font-bold ml-1">${uiIcon("edit", "w-3 h-3")}<span>ערוך</span></button>
                   <button type="button" onclick="deleteMgrCatalogEntry('${jsq(s.itemName)}','')" class="px-2 py-0.5 rounded bg-rose-600/20 text-rose-400 font-bold">✕</button>
                 </td>
               </tr>`;
@@ -2274,16 +3266,16 @@
         const recs = [];
         filteredSummaries.forEach(s => {
           Object.entries(s.trendBadges || {}).forEach(([vn, pct]) => {
-            if (pct > 0) recs.push(`📈 <strong>${esc(s.itemName)}</strong> (${esc(vn)}): המחיר עלה ב-<strong>+${pct}%</strong> בעדכון האחרון — מומלץ לבדוק ספק חלופי.`);
-            else if (pct < 0) recs.push(`📉 <strong>${esc(s.itemName)}</strong> (${esc(vn)}): המחיר ירד ב-<strong>${pct}%</strong> בעדכון האחרון.`);
+            if (pct > 0) recs.push(`<span class="inline-flex items-center gap-1.5 text-rose-400">${uiIcon("trendUp", "w-4 h-4")}</span> <strong>${esc(s.itemName)}</strong> (${esc(vn)}): המחיר עלה ב-<strong>+${pct}%</strong> בעדכון האחרון — מומלץ לבדוק ספק חלופי.`);
+            else if (pct < 0) recs.push(`<span class="inline-flex items-center gap-1.5 text-emerald-400">${uiIcon("trendDown", "w-4 h-4")}</span> <strong>${esc(s.itemName)}</strong> (${esc(vn)}): המחיר ירד ב-<strong>${pct}%</strong> בעדכון האחרון.`);
           });
           if (s.monthlySavings > 0) {
-            recs.push(`💰 <strong>${esc(s.itemName)}</strong>: הזמנה מהספק הזול (<strong>${s.cheapestVendor}</strong> ב-${s.cheapestUnitPriceIncVat} ₪ כולל מע״מ/יח׳) חוסכת כ-<strong>${s.monthlySavings.toLocaleString()} ₪</strong> לחודש.`);
+            recs.push(`<span class="inline-flex items-center gap-1.5 text-emerald-400">${uiIcon("tag", "w-4 h-4")}</span> <strong>${esc(s.itemName)}</strong>: הזמנה מהספק הזול (<strong>${esc(s.cheapestVendor)}</strong> ב-${s.cheapestUnitPriceIncVat} ₪ כולל מע״מ/יח׳) חוסכת כ-<strong>${s.monthlySavings.toLocaleString()} ₪</strong> לחודש.`);
           }
           if (s.daysLeft !== null && s.daysLeft > 50) {
-            recs.push(`⏸️ <strong>${esc(s.itemName)}</strong>: מלאי משוער (${s.estStockToday} יח׳) שמספיק לכ-${s.daysLeft} ימים — מומלץ לדלג על הזמנה השבוע.`);
+            recs.push(`<span class="inline-flex items-center gap-1.5 text-sky-400">${uiIcon("pause", "w-4 h-4")}</span> <strong>${esc(s.itemName)}</strong>: מלאי משוער (${s.estStockToday} יח׳) שמספיק לכ-${s.daysLeft} ימים — מומלץ לדלג על הזמנה השבוע.`);
           } else if (s.recCartons > 0) {
-            recs.push(`📦 <strong>${esc(s.itemName)}</strong>: מומלץ להזמין <strong>${s.recCartons} קרטון</strong> (${s.recPieces} יח׳) עד תאריך <strong>${s.nextOrderDate}</strong>.`);
+            recs.push(`<span class="inline-flex items-center gap-1.5 text-orange-400">${uiIcon("box", "w-4 h-4")}</span> <strong>${esc(s.itemName)}</strong>: מומלץ להזמין <strong>${s.recCartons} קרטון</strong> (${s.recPieces} יח׳) עד תאריך <strong>${s.nextOrderDate}</strong>.`);
           }
         });
         recBox.innerHTML = recs.length ? recs.slice(0, 8).map(r => `<div class="p-2.5 rounded-xl bg-[#051321] border border-[#1b3a5c]">${r}</div>`).join("") : '<div class="text-slate-400">ככל שייצטברו יותר נתונים, המערכת תציג המלצות מותאמות.</div>';
@@ -2320,7 +3312,6 @@
           planFoot.innerHTML = `<span>עלות משוערת (כולל מע״מ): <strong class="text-emerald-400">${totalSimCost.toLocaleString()} ₪</strong></span><span>טווח כיסוי מקסימלי: <strong class="text-sky-300">${maxSimDays ? maxSimDays + ' ימים' : '-'}</strong></span>`;
         }
       }
-      syncLooseCartonVisibility();
     }
 
     function onMgrSimCartonChange(prodName, val) {
@@ -2333,67 +3324,6 @@
       summaries.forEach(s => { state.plannerSimCartons[s.itemName] = s.recCartons; });
       renderMgrSupplierModule();
       showSellerToast("המתכנן מולא לפי המלצת המערכת ✓");
-    }
-
-    async function saveMgrSupplierEntry() {
-      const isoDate = document.getElementById("supOrderDateInput")?.value || "";
-      const entryType = document.getElementById("supEntryType")?.value || "";
-      const itemName = (document.getElementById("supItemNameSelect")?.value || document.getElementById("supItemSearchInput")?.value || "").trim();
-      const supplier = document.getElementById("supVendorSelect")?.value || "";
-      const packSize = Math.max(1, Number(document.getElementById("supPackSizeInput")?.value) || 1);
-      const unitPrice = Math.max(0, Number(document.getElementById("supUnitPriceInput")?.value) || 0);
-      const cartons = Math.max(0, parseInt(document.getElementById("supOrderedCartonsInput")?.value || "0", 10) || 0);
-      const looseWrapHidden = document.getElementById("supOrderedLooseWrap")?.classList.contains("hidden");
-      const loose = looseWrapHidden ? 0 : Math.max(0, parseInt(document.getElementById("supOrderedLooseInput")?.value || "0", 10) || 0);
-      const remainingQty = Math.max(0, Number(document.getElementById("supRemainingQtyInput")?.value) || 0);
-      const note = document.getElementById("supNoteInput")?.value.trim() || "";
-
-      if (!entryType || !itemName || !supplier) return showSellerToast("יש לבחור פעולה, מוצר וספק", "error");
-
-      const catEntry = (state.supplierCatalog || []).find(c => c.itemName === itemName);
-      const category = catEntry?.category || "חטיף";
-      const orderedQty = entryType === "ספירת ביניים" ? 0 : (cartons * packSize + loose);
-      const packPrice = Math.round(unitPrice * packSize * 100) / 100;
-
-      let dateStr = getBusinessDateObj(state.businessDayCutoffHour).dateStr;
-      if (isoDate && /^\d{4}-\d{2}-\d{2}$/.test(isoDate)) {
-        const [yy, mm, dd] = isoDate.split("-");
-        dateStr = `${dd}/${mm}/${yy}`;
-      }
-
-      const newRec = {
-        id: "SO" + Date.now(), date: dateStr, supplier, category, itemName,
-        packSize, unitPrice, packPrice, entryType, orderedQty, remainingQty, reportedBy: "מנהל", note
-      };
-
-      state.supplierOrders.push(newRec);
-      safeSet("friends_supplier_orders", JSON.stringify(state.supplierOrders));
-
-      document.getElementById("supEntryType").value = "";
-      document.getElementById("supItemSearchInput").value = "";
-      document.getElementById("supItemNameSelect").value = "";
-      document.getElementById("supVendorSelect").value = "";
-      document.getElementById("supPackSizeInput").value = "";
-      document.getElementById("supUnitPriceInput").value = "";
-      document.getElementById("supOrderedCartonsInput").value = "";
-      document.getElementById("supOrderedLooseInput").value = "";
-      document.getElementById("supOrderedLooseWrap").classList.add("hidden");
-      document.getElementById("supRemainingQtyInput").value = "";
-      document.getElementById("supNoteInput").value = "";
-      document.getElementById("supOrderRuleBadge").textContent = "";
-      document.getElementById("supOrderCalcPreview").textContent = "";
-
-      renderMgrSupplierModule();
-      await sendToGas({ action: "addSupplierOrder", year: state.year, ...newRec });
-      showSellerToast("הרשומה נשמרה ✓");
-    }
-
-    async function deleteMgrSupplierEntry(id) {
-      if (!confirm("למחוק את הרשומה?")) return;
-      state.supplierOrders = state.supplierOrders.filter(x => x.id !== id);
-      safeSet("friends_supplier_orders", JSON.stringify(state.supplierOrders));
-      renderMgrSupplierModule();
-      await sendToGas({ action: "deleteSupplierOrder", year: state.year, id });
     }
 
     function renderSellerTeamChat() {
@@ -2683,10 +3613,14 @@
     }
 
     async function deleteWeeklyTemplateRule(id) {
+      const rule = state.weeklyTemplate.find(x => x.id === id);
+      const ok = await uiConfirm(`למחוק את הכלל הקבוע${rule ? ' (' + DAYS_HE[rule.dayIdx] + ' — ' + rule.sellerName + ')' : ''}?`, { title: "מחיקת משמרת קבועה", tone: "danger", confirmText: "מחק כלל" });
+      if (!ok) return;
       state.weeklyTemplate = state.weeklyTemplate.filter(x => x.id !== id);
       safeSet("friends_weekly_template", JSON.stringify(state.weeklyTemplate));
       renderSchedulePane();
       await sendToGas({ action: "saveWeeklyTemplate", template: state.weeklyTemplate });
+      showSellerToast("הכלל הקבוע נמחק ✓");
     }
 
     async function applyWeeklyTemplateToMonth() {
@@ -2727,7 +3661,8 @@
     }
 
     async function deleteShift(id) {
-      if (!confirm("למחוק את המשמרת?")) return;
+      const ok = await uiConfirm("למחוק את המשמרת שנבחרה?", { title: "מחיקת משמרת", tone: "danger", confirmText: "מחק משמרת" });
+      if (!ok) return;
       state.schedule = state.schedule.filter(s => s.id !== id);
       safeSet("friends_schedule", JSON.stringify(state.schedule));
       renderSchedulePane();
@@ -2835,7 +3770,7 @@
       if (notice) {
         notice.classList.toggle("hidden", !isClosed);
         if (isClosed) {
-          notice.textContent = `🔒 סוף יום לתאריך זה כבר בוצע${closedBy ? ` ע״י ${closedBy}` : ""} — לא ניתן לבצע סגירה כפולה על אותו יום`;
+          notice.innerHTML = `${uiIcon("lock", "w-3.5 h-3.5")}<span>סוף יום לתאריך זה כבר בוצע${closedBy ? ` ע״י ${esc(closedBy)}` : ""} — לא ניתן לבצע סגירה כפולה על אותו יום</span>`;
         }
       }
       fields.forEach(id => {
@@ -2868,7 +3803,7 @@
         const thresh = Math.max(0, Number(state.discrepancyWarningThreshold) || 0);
         if (Math.abs(diff) > thresh) {
           warnBanner.classList.remove("hidden");
-          warnBanner.textContent = `⚠️ אזהרה: ההפרש בקופה (${diff > 0 ? '+' : ''}${diff.toLocaleString()} ₪) חוצה את הסף המוגדר (${thresh.toLocaleString()} ₪). ודא שהספירה נכונה לפני השליחה.`;
+          warnBanner.innerHTML = `<span class="inline-flex items-start gap-1.5">${uiIcon("alert", "w-4 h-4 mt-0.5")}<span>אזהרה: ההפרש בקופה (${diff > 0 ? '+' : ''}${diff.toLocaleString()} ₪) חוצה את הסף המוגדר (${thresh.toLocaleString()} ₪). ודא שהספירה נכונה לפני השליחה.</span></span>`;
         } else {
           warnBanner.classList.add("hidden");
         }
@@ -3176,18 +4111,55 @@
 
     function onMonthChange() { const m = document.getElementById("sellerMonthPartSelect")?.value, y = document.getElementById("sellerYearPartSelect")?.value; if (m && y) syncMonthFromSelect(`${m} ${y}`); }
     let _toastTimer = null;
-    function showSellerToast(msg, type) { const el=document.getElementById("sellerToast"); el.textContent=msg; el.className="fixed bottom-5 left-1/2 -translate-x-1/2 z-[1000] px-4 py-2.5 rounded-full text-xs font-bold shadow-xl border backdrop-blur-md "+(type==="error"?"bg-rose-600/95 text-white border-rose-400/50":"bg-emerald-600/95 text-white border-emerald-400/50"); clearTimeout(_toastTimer); _toastTimer=setTimeout(()=>el.classList.add("hidden"),3200); }
+    function showSellerToast(msg, type) {
+      const el = document.getElementById("sellerToast");
+      if (!el) return;
+      el.textContent = msg;
+      const palette = type === "error"
+        ? "bg-rose-600/95 text-white border-rose-400/60"
+        : (type === "warn" ? "bg-amber-600/95 text-white border-amber-400/60" : "bg-emerald-600/95 text-white border-emerald-400/60");
+      el.className = "fixed left-1/2 -translate-x-1/2 z-[1200] px-4 py-2.5 rounded-2xl text-xs font-extrabold shadow-2xl border backdrop-blur-md toast-modern " + palette;
+      clearTimeout(_toastTimer);
+      _toastTimer = setTimeout(() => el.classList.add("hidden"), 3400);
+    }
     function setDataLoading(on, lbl) { document.getElementById("dataLoaderText").textContent=lbl||"טוען..."; document.getElementById("topLoadingBar").classList.toggle("active",!!on); document.getElementById("dataLoaderPill").classList.toggle("active",!!on); }
+
+    function hasUnsavedSellerPageWork() {
+      // 1. הזמנה פעילה בספקים שטרם נשמרה כטיוטה בענן / אושרה
+      if (mgrOrderBuilder && mgrOrderBuilder.dirty && hasActiveMgrOrderLines()) return true;
+      // 2. סגירת קופה פתוחה שטרם נשלחה (תמונות בזיכרון שאינן נשמרות בריענון, או סכומים שהוזנו על יום פתוח)
+      const curRow = state.dailyRows[Number(document.getElementById("sellerDaySelect")?.value || 0)];
+      if (!isDayAlreadyClosed(curRow)) {
+        if (state.receiptPhotoBase64 || state.envelopePhotoBase64) return true;
+        const hasCash = (document.getElementById("inpReceiptCash")?.value || "").trim() !== "";
+        const hasCred = (document.getElementById("inpReceiptCredit")?.value || "").trim() !== "";
+        const hasEnv  = (document.getElementById("inpEnvelopeActual")?.value || "").trim() !== "";
+        if (hasCash || hasCred || hasEnv) return true;
+      }
+      // 3. טפסי הוספת מוצר / תקלה / חוסר / הודעה באמצע הקלדה
+      const nonEmptyIds = ["newMgrProdName", "faultScreenDescInput", "faultSnookerDescInput", "shortItemInput", "sellerChatInput", "mgrChatInput", "msgModalText", "qCustomerName"];
+      if (nonEmptyIds.some(id => (document.getElementById(id)?.value || "").trim() !== "")) return true;
+      if (state.faultScreenPhotoBase64 || state.faultSnookerPhotoBase64 || state.shortagePhotoBase64) return true;
+      return false;
+    }
+
     (function(){ var K="friends-color-scheme", m=window.matchMedia?window.matchMedia("(prefers-color-scheme: dark)"):null; function ap(s){ var r=s||(m&&m.matches?"dark":"light"); document.documentElement.dataset.theme=r; document.documentElement.style.colorScheme=s||""; var b=document.getElementById("themeToggleBtn"); if(b) b.textContent=r==="dark"?"בהיר":"כהה"; } window.toggleColorScheme=function(){ var t=(document.documentElement.dataset.theme||"dark")==="dark"?"light":"dark"; try{localStorage.setItem(K,t);}catch(e){} ap(t); }; document.addEventListener("DOMContentLoaded",function(){ ap(localStorage.getItem(K)); }); })();
     window.addEventListener("DOMContentLoaded", () => {
       const opsFlt = document.getElementById("mgrOpsStatusFilter");
       if (opsFlt) opsFlt.addEventListener("change", () => { opsFlt.dataset.userTouched = "1"; });
       const cyc = document.getElementById("mgrCycleDaysInput");
       if (cyc) cyc.addEventListener("change", () => { cyc.dataset.userTouched = "1"; });
-      document.addEventListener("click", (ev) => {
-        const drop = document.getElementById("supProductDropdownList");
-        const sInp = document.getElementById("supItemSearchInput");
-        if (drop && !drop.contains(ev.target) && ev.target !== sInp) drop.classList.add("hidden");
+      document.addEventListener("keydown", (ev) => {
+        if (ev.key === "Escape") {
+          if (!document.getElementById("uiDialogModal")?.classList.contains("hidden")) { resolveUiDialog(null); return; }
+          closeOrderDetailsModal(); closeMessageModal(); closePinModal(); closeMgrSettingsModal(); closeEodModal();
+        }
+      });
+      window.addEventListener("beforeunload", (ev) => {
+        if (hasUnsavedSellerPageWork()) {
+          ev.preventDefault();
+          ev.returnValue = "";
+        }
       });
       initApp();
     });
