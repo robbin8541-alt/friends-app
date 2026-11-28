@@ -918,6 +918,9 @@
   <div id="ownerToast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 bg-emerald-600 text-white font-bold text-xs px-4 py-2.5 rounded-full shadow-2xl z-50"></div>
   <script>
     const _memStore = {};
+    function safeJSON(raw, fallback) { try { const v = JSON.parse(raw); return (v === null || v === undefined) ? fallback : v; } catch (e) { return fallback; } }
+    function esc(v) { return String(v === undefined || v === null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
+    function jsq(v) { return esc(String(v === undefined || v === null ? "" : v).replace(/\\/g, "\\\\").replace(/'/g, "\\'").replace(/\n/g, " ")); }
     function safeGet(k, defVal = null) { try { const v = window.localStorage.getItem(k); return v !== null ? v : defVal; } catch (e) { return _memStore[k] !== undefined ? _memStore[k] : defVal; } }
     function safeSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) { _memStore[k] = String(v); } }
 
@@ -926,7 +929,7 @@
     const VAT_RATE = 0.18;
 
     let allShifts = [], allBankDeposits = [], allExpenses = [], allQueues = [], allShortages = [], allFaults = [], allSchedule = [], allEmployeeHours = [], allEquipment = [], allSupplierOrders = [], allTeamChat = [];
-    let supplierCatalog = JSON.parse(safeGet("friends_owner_sup_catalog") || '[]'), supplierVendors = JSON.parse(safeGet("friends_owner_sup_vendors") || '[]'), priceHistory = JSON.parse(safeGet("friends_owner_price_history") || '[]');
+    let supplierCatalog = safeJSON(safeGet("friends_owner_sup_catalog"), JSON.parse('[]')), supplierVendors = safeJSON(safeGet("friends_owner_sup_vendors"), JSON.parse('[]')), priceHistory = safeJSON(safeGet("friends_owner_price_history"), JSON.parse('[]'));
     let ownPlannerSimCartons = {}, editingOwnCatalogKey = "";
     let dayStatuses = {}, staffContacts = {}, staffCategories = {}, staffList = [], sellersList = ["ארי קארפ","אלחנן נהרי","יצחק קארו","יוסף שמואל"];
     let managerTasks = [], schDirectory = [], scholarships = [], hoursDraftRows = [];
@@ -1604,9 +1607,9 @@
       const { allProducts } = computeOwnerSupplierAnalytics();
       const q = normOwnerSearch(query);
       const matches = allProducts.filter(p => !q || normOwnerSearch(p).includes(q));
-      let html = matches.map(p => `<button type="button" onclick="pickOwnSupplierOrderProduct('${p.replace(/'/g, "\\'")}')" class="w-full text-right px-3 py-2 hover:bg-orange-500/20 font-bold text-white flex justify-between items-center"><span>${p}</span><span class="text-[10px] text-orange-400">בחר</span></button>`).join('');
+      let html = matches.map(p => `<button type="button" onclick="pickOwnSupplierOrderProduct('${jsq(p)}')" class="w-full text-right px-3 py-2 hover:bg-orange-500/20 font-bold text-white flex justify-between items-center"><span>${p}</span><span class="text-[10px] text-orange-400">בחר</span></button>`).join('');
       if (q && !allProducts.some(p => normOwnerSearch(p) === q)) {
-        html += `<button type="button" onclick="pickOwnSupplierOrderProduct('${String(query || '').trim().replace(/'/g, "\\'")}')" class="w-full text-right px-3 py-2 bg-emerald-600/20 hover:bg-emerald-600/30 font-extrabold text-emerald-300">+ השתמש בשם המוקלד: "${String(query || '').trim()}"</button>`;
+        html += `<button type="button" onclick="pickOwnSupplierOrderProduct('${jsq(String(query || '').trim())}')" class="w-full text-right px-3 py-2 bg-emerald-600/20 hover:bg-emerald-600/30 font-extrabold text-emerald-300">+ השתמש בשם המוקלד: "${String(query || '').trim()}"</button>`;
       }
       drop.innerHTML = html || '<div class="px-3 py-2 text-slate-400">אין מוצרים תואמים</div>';
     }
@@ -1932,8 +1935,8 @@
               <td>${priceHtml}</td>
               <td class="text-slate-300">${s.note || '-'}</td>
               <td class="whitespace-nowrap">
-                <button type="button" onclick="startEditOwnCatalogEntry('${s.itemName.replace(/'/g, "\\'")}','${firstVend.replace(/'/g, "\\'")}')" class="px-2 py-0.5 rounded bg-sky-600/20 text-sky-300 font-bold ml-1">✎ ערוך</button>
-                <button type="button" onclick="deleteOwnCatalogEntry('${s.itemName.replace(/'/g, "\\'")}')" class="px-2 py-0.5 rounded bg-rose-600/20 text-rose-400 font-bold">✕</button>
+                <button type="button" onclick="startEditOwnCatalogEntry('${jsq(s.itemName)}','${jsq(firstVend)}')" class="px-2 py-0.5 rounded bg-sky-600/20 text-sky-300 font-bold ml-1">✎ ערוך</button>
+                <button type="button" onclick="deleteOwnCatalogEntry('${jsq(s.itemName)}')" class="px-2 py-0.5 rounded bg-rose-600/20 text-rose-400 font-bold">✕</button>
               </td>
             </tr>`;
           }).join('')
@@ -1996,7 +1999,7 @@
                 <td class="tabular-nums">${s.estStockToday} יח׳</td>
                 <td class="font-bold ${s.lowStockAlert ? 'text-rose-400' : 'text-slate-300'} tabular-nums">${s.daysLeft !== null ? `${s.daysLeft} ימים (${s.nextOrderDate})` : '-'}</td>
                 <td class="font-bold text-orange-400 tabular-nums">${s.recCartons} קרטון (${s.recPieces} יח׳)</td>
-                <td><input type="number" min="0" step="${s.anyPartial ? '0.5' : '1'}" value="${simC}" onchange="onOwnSimCartonChange('${s.itemName.replace(/'/g, "\\'")}', this.value)" class="input-dark !w-20 !min-h-[32px] text-center font-black text-xs" /></td>
+                <td><input type="number" min="0" step="${s.anyPartial ? '0.5' : '1'}" value="${simC}" onchange="onOwnSimCartonChange('${jsq(s.itemName)}', this.value)" class="input-dark !w-20 !min-h-[32px] text-center font-black text-xs" /></td>
                 <td class="font-bold text-sky-400 tabular-nums">${simD !== null ? `${simD} ימים (עד ${endStr})` : '-'}</td>
                 <td class="font-bold tabular-nums">${cost ? cost.toLocaleString() + ' ₪' : '-'}</td>
               </tr>`;

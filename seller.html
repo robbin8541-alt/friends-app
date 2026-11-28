@@ -990,6 +990,13 @@
     const _memStore = {};
     function safeGet(k, defVal) { try { const v = window.localStorage.getItem(k); return v !== null ? v : defVal; } catch (e) { return _memStore[k] !== undefined ? _memStore[k] : defVal; } }
     function safeSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) { _memStore[k] = String(v); } }
+    // JSON.parse שלא קורס כשהנתונים ב-localStorage פגומים
+    function safeJSON(raw, fallback) { try { const v = JSON.parse(raw); return (v === null || v === undefined) ? fallback : v; } catch (e) { return fallback; } }
+    // הגנה מהזרקת HTML / שבירת מאפיינים משמות שהוזנו ע"י משתמשים
+    function esc(v) { return String(v === undefined || v === null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
+    // מחרוזת בטוחה לשימוש בתוך onclick="fn('...')"
+    function jsq(v) { return esc(String(v === undefined || v === null ? "" : v).replace(/\\/g, "\\\\").replace(/'/g, "\\'").replace(/\n/g, " ")); }
+    function numOr(v, def) { const n = Number(v); return (v === null || v === undefined || v === "" || !isFinite(n)) ? def : n; }
 
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxaJ9beaP0gQRIxn-qnZORY784iChTuofT3vMZUgHC6TFd0V9Dzjpf7dCjvsoStlGVJnA/exec";
     const DAYS_HE = ["יום ראשון", "יום שני", "יום שלישי", "יום רביעי", "יום חמישי", "יום שישי", "מוצ\"ש"];
@@ -998,7 +1005,7 @@
     const VAT_RATE = 0.18;
 
     function getBusinessDateObj(cutoffOverride) {
-      const cutoff = cutoffOverride !== undefined ? Number(cutoffOverride) : (Number(safeGet("friends_cutoff_hour", "8")) || 8);
+      const cutoff = cutoffOverride !== undefined ? Number(cutoffOverride) : numOr(safeGet("friends_cutoff_hour", "8"), 8);
       const now = new Date();
       const biz = new Date(now.getTime());
       if (now.getHours() < cutoff) biz.setDate(biz.getDate() - 1);
@@ -1022,29 +1029,29 @@
       mode: "seller", year: _initBiz.year, activeTab: _initBiz.monthTab, queueFilter: "all",
       managerPin: safeGet("friends_manager_pin", "1111"),
       managerPhone: safeGet("friends_manager_phone", "972503265609"),
-      openingFloat: Number(safeGet("friends_opening_float", "500")) || 500,
+      openingFloat: numOr(safeGet("friends_opening_float", "500"), 500),
       discrepancyWarningEnabled: safeGet("friends_disc_warn_enabled", "true") !== "false",
       discrepancyWarningThreshold: Number(safeGet("friends_disc_warn_threshold", "20")) || 0,
       supplierAlertDays: Number(safeGet("friends_sup_alert_days", "5")) || 5,
       supplierOrderCycleDays: Number(safeGet("friends_sup_cycle_days", "30")) || 30,
-      businessDayCutoffHour: Number(safeGet("friends_cutoff_hour", "8")) || 8,
-      sellers: JSON.parse(safeGet("friends_sellers") || '["ארי קארפ","אלחנן נהרי","יצחק קארו","יוסף שמואל"]'),
-      staffList: JSON.parse(safeGet("friends_staff_list") || '[]'),
-      staffCategories: JSON.parse(safeGet("friends_staff_categories") || '{}'),
-      staffContacts: JSON.parse(safeGet("friends_staff_contacts") || '{"ארי קארפ":"0503265609"}'),
-      equipment: JSON.parse(safeGet("friends_equipment") || '[]'),
-      supplierOrders: JSON.parse(safeGet("friends_supplier_orders") || '[]'),
-      supplierCatalog: JSON.parse(safeGet("friends_supplier_catalog") || '[]'),
-      supplierVendors: JSON.parse(safeGet("friends_supplier_vendors") || '[]'),
-      priceHistory: JSON.parse(safeGet("friends_price_history") || '[]'),
+      businessDayCutoffHour: numOr(safeGet("friends_cutoff_hour", "8"), 8),
+      sellers: safeJSON(safeGet("friends_sellers"), JSON.parse('["ארי קארפ","אלחנן נהרי","יצחק קארו","יוסף שמואל"]')),
+      staffList: safeJSON(safeGet("friends_staff_list"), JSON.parse('[]')),
+      staffCategories: safeJSON(safeGet("friends_staff_categories"), JSON.parse('{}')),
+      staffContacts: safeJSON(safeGet("friends_staff_contacts"), JSON.parse('{"ארי קארפ":"0503265609"}')),
+      equipment: safeJSON(safeGet("friends_equipment"), JSON.parse('[]')),
+      supplierOrders: safeJSON(safeGet("friends_supplier_orders"), JSON.parse('[]')),
+      supplierCatalog: safeJSON(safeGet("friends_supplier_catalog"), JSON.parse('[]')),
+      supplierVendors: safeJSON(safeGet("friends_supplier_vendors"), JSON.parse('[]')),
+      priceHistory: safeJSON(safeGet("friends_price_history"), JSON.parse('[]')),
       plannerSimCartons: {},
-      teamChat: JSON.parse(safeGet("friends_team_chat") || '[]'),
-      dailyRows: [], faults: JSON.parse(safeGet("friends_faults") || "[]"),
-      shortages: JSON.parse(safeGet("friends_shortages") || "[]"),
-      schedule: JSON.parse(safeGet("friends_schedule") || "[]"),
-      weeklyTemplate: JSON.parse(safeGet("friends_weekly_template") || "[]"),
-      queues: JSON.parse(safeGet("friends_queues") || "[]"),
-      managerTasks: JSON.parse(safeGet("friends_manager_tasks") || "[]"),
+      teamChat: safeJSON(safeGet("friends_team_chat"), JSON.parse('[]')),
+      dailyRows: [], faults: safeJSON(safeGet("friends_faults"), JSON.parse("[]")),
+      shortages: safeJSON(safeGet("friends_shortages"), JSON.parse("[]")),
+      schedule: safeJSON(safeGet("friends_schedule"), JSON.parse("[]")),
+      weeklyTemplate: safeJSON(safeGet("friends_weekly_template"), JSON.parse("[]")),
+      queues: safeJSON(safeGet("friends_queues"), JSON.parse("[]")),
+      managerTasks: safeJSON(safeGet("friends_manager_tasks"), JSON.parse("[]")),
       guides: [],
       receiptPhotoBase64: "", envelopePhotoBase64: "", faultScreenPhotoBase64: "", faultSnookerPhotoBase64: "", shortagePhotoBase64: ""
     };
@@ -1168,14 +1175,14 @@
     }
 
     function renderSellersDropdown() {
-      const sellerHtml = `<option value="">-- בחר מוכר --</option>` + state.sellers.map(s => `<option value="${s}">${s}</option>`).join("") + `<option value="__custom__">+ הוסף מוכר חדש...</option>`;
+      const sellerHtml = `<option value="">-- בחר מוכר --</option>` + state.sellers.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join("") + `<option value="__custom__">+ הוסף מוכר חדש...</option>`;
       const sellerSel = document.getElementById("sellerNameSelect");
       const prevSeller = sellerSel.value;
       sellerSel.innerHTML = sellerHtml;
       if (prevSeller && (state.sellers.includes(prevSeller) || prevSeller === "__custom__")) sellerSel.value = prevSeller;
       else sellerSel.value = "";
 
-      const repHtml = `<option value="">-- בחר מוכר --</option>` + state.sellers.map(s => `<option value="${s}">${s}</option>`).join("");
+      const repHtml = `<option value="">-- בחר מוכר --</option>` + state.sellers.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join("");
       ["faultScreenReporterSelect", "faultSnookerReporterSelect", "qSellerSelect", "msgModalSeller", "shortReporterSelect", "tplSeller", "schedSeller", "sellerChatSenderSel"].forEach(id => {
         const el = document.getElementById(id);
         if (el) {
@@ -1189,7 +1196,7 @@
       if (chatRecSel) {
         const prevR = chatRecSel.value;
         const targets = ["כולם", "מנהל", "בעלים", ...getAllStaffNames()];
-        chatRecSel.innerHTML = targets.map(t => `<option value="${t}">${t}</option>`).join("");
+        chatRecSel.innerHTML = targets.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join("");
         chatRecSel.value = targets.includes(prevR) ? prevR : "כולם";
       }
 
@@ -1197,7 +1204,7 @@
       if (mgrChatRecSel) {
         const prevMR = mgrChatRecSel.value;
         const mTargets = ["כולם", "בעלים", ...getAllStaffNames()];
-        mgrChatRecSel.innerHTML = mTargets.map(t => `<option value="${t}">${t}</option>`).join("");
+        mgrChatRecSel.innerHTML = mTargets.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join("");
         mgrChatRecSel.value = mTargets.includes(prevMR) ? prevMR : "כולם";
       }
 
@@ -1205,12 +1212,12 @@
       if (envSellerFilter) {
         const prevF = envSellerFilter.value;
         const allNames = [...new Set([...state.sellers, ...state.dailyRows.map(r => r.sellerName).filter(Boolean)])];
-        envSellerFilter.innerHTML = `<option value="">כל המוכרים</option>` + allNames.map(n => `<option value="${n}">${n}</option>`).join("");
+        envSellerFilter.innerHTML = `<option value="">כל המוכרים</option>` + allNames.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join("");
         envSellerFilter.value = allNames.includes(prevF) ? prevF : "";
       }
 
       const dl = document.getElementById("allStaffDatalist");
-      if (dl) dl.innerHTML = getAllStaffNames().map(n => `<option value="${n}"></option>`).join("");
+      if (dl) dl.innerHTML = getAllStaffNames().map(n => `<option value="${esc(n)}"></option>`).join("");
     }
 
     function onSellerNameChange() { document.getElementById("customSellerInput").classList.toggle("hidden", document.getElementById("sellerNameSelect").value !== "__custom__"); }
@@ -1427,7 +1434,7 @@
     }
 
     function recalcCoinsAndBills() {
-      const floatTarget = Number(state.openingFloat) || 500;
+      const floatTarget = numOr(state.openingFloat, 500);
       const targetCents = Math.round(floatTarget * 100);
       document.getElementById("calcFloatTitle").textContent = floatTarget.toLocaleString() + " ₪";
       document.getElementById("calcFloatLabel").textContent = floatTarget.toLocaleString() + " ₪";
@@ -1544,11 +1551,11 @@
           if (data.managerPin) state.managerPin = String(data.managerPin);
           if (data.systemSettings) {
             if (data.systemSettings.openingFloat !== undefined) {
-              state.openingFloat = Number(data.systemSettings.openingFloat) || 500;
+              state.openingFloat = numOr(data.systemSettings.openingFloat, 500);
               safeSet("friends_opening_float", String(state.openingFloat));
             }
             if (data.systemSettings.businessDayCutoffHour !== undefined) {
-              state.businessDayCutoffHour = Number(data.systemSettings.businessDayCutoffHour);
+              state.businessDayCutoffHour = numOr(data.systemSettings.businessDayCutoffHour, 8);
               safeSet("friends_cutoff_hour", String(state.businessDayCutoffHour));
             }
             if (data.systemSettings.discrepancyWarningEnabled !== undefined) {
@@ -1575,7 +1582,10 @@
           renderAll();
           restoreEodDraft();
         }
-      } catch (e) {} finally { setDataLoading(false); }
+      } catch (e) {
+        const st = document.getElementById("statusSubtitle");
+        if (st) st.textContent = "⚠️ לא מחובר — מוצגים נתונים מקומיים";
+      } finally { setDataLoading(false); }
     }
 
     function buildDemoDaysIfEmpty() {
@@ -1781,7 +1791,7 @@
       const itemName = String(document.getElementById("newMgrProdName")?.value || "").trim();
       const category = document.getElementById("newMgrProdCat")?.value || "";
       const subPackQty = Math.max(1, Number(document.getElementById("newMgrProdSubPack")?.value) || 1);
-      const packCount = Math.max(1, Number(document.getElementById("newMgrProdPackCount")?.value) || 0);
+      const packCount = Math.max(0, Math.round(Number(document.getElementById("newMgrProdPackCount")?.value) || 0));
       const supplier = document.getElementById("newMgrProdVendor")?.value || "";
       const rawPrice = Math.max(0, Number(document.getElementById("newMgrProdPrice")?.value) || 0);
       const vatMode = document.getElementById("newMgrProdVatMode")?.value || "לפני מע\"מ";
@@ -1889,6 +1899,7 @@
     }
 
     async function deleteMgrCatalogEntry(itemName, vendorName) {
+      if (!confirm(`למחוק את "${itemName}" מהקטלוג?`)) return;
       const removed = state.supplierCatalog.filter(c => c.itemName === itemName && (!vendorName || c.supplier === vendorName));
       state.supplierCatalog = state.supplierCatalog.filter(c => !(c.itemName === itemName && (!vendorName || c.supplier === vendorName)));
       safeSet("friends_supplier_catalog", JSON.stringify(state.supplierCatalog));
@@ -1910,9 +1921,9 @@
       const { allProducts } = computeSupplierAnalytics();
       const q = normalizeSearchStr(query);
       const matches = allProducts.filter(p => !q || normalizeSearchStr(p).includes(q));
-      let html = matches.map(p => `<button type="button" onclick="pickSupplierOrderProduct('${p.replace(/'/g, "\\'")}')" class="w-full text-right px-3 py-2 hover:bg-orange-500/20 font-bold text-white flex justify-between items-center"><span>${p}</span><span class="text-[10px] text-orange-400">בחר</span></button>`).join("");
+      let html = matches.map(p => `<button type="button" onclick="pickSupplierOrderProduct('${jsq(p)}')" class="w-full text-right px-3 py-2 hover:bg-orange-500/20 font-bold text-white flex justify-between items-center"><span>${esc(p)}</span><span class="text-[10px] text-orange-400">בחר</span></button>`).join("");
       if (q && !allProducts.some(p => normalizeSearchStr(p) === q)) {
-        html += `<button type="button" onclick="pickSupplierOrderProduct('${String(query || '').trim().replace(/'/g, "\\'")}')" class="w-full text-right px-3 py-2 bg-emerald-600/20 hover:bg-emerald-600/30 font-extrabold text-emerald-300">+ השתמש בשם המוקלד: "${String(query || '').trim()}"</button>`;
+        html += `<button type="button" onclick="pickSupplierOrderProduct('${jsq(String(query || '').trim())}')" class="w-full text-right px-3 py-2 bg-emerald-600/20 hover:bg-emerald-600/30 font-extrabold text-emerald-300">+ השתמש בשם המוקלד: "${esc(String(query || '').trim())}"</button>`;
       }
       drop.innerHTML = html || '<div class="px-3 py-2 text-slate-400">אין מוצרים תואמים</div>';
     }
@@ -1923,13 +1934,13 @@
       const { allProducts } = computeSupplierAnalytics();
       const q = normalizeSearchStr(query);
       if (!q) {
-        sel.innerHTML = `<option value="">-- בחר מוצר --</option>` + allProducts.map(p => `<option value="${p}">${p}</option>`).join("");
+        sel.innerHTML = `<option value="">-- בחר מוצר --</option>` + allProducts.map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join("");
         sel.value = "";
         return "";
       }
       const matches = allProducts.filter(p => normalizeSearchStr(p).includes(q));
       const exact = matches.find(p => normalizeSearchStr(p) === q);
-      sel.innerHTML = `<option value="">-- בחר מוצר (${matches.length} תואמים) --</option>` + matches.map(p => `<option value="${p}">${p}</option>`).join("");
+      sel.innerHTML = `<option value="">-- בחר מוצר (${matches.length} תואמים) --</option>` + matches.map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join("");
       if (exact) { sel.value = exact; return exact; }
       if (matches.length === 1) { sel.value = matches[0]; return matches[0]; }
       sel.value = "";
@@ -2156,28 +2167,28 @@
       if (itemSel) {
         const prev = itemSel.value;
         const visibleProds = qNorm ? allProducts.filter(p => normalizeSearchStr(p).includes(qNorm)) : allProducts;
-        itemSel.innerHTML = `<option value="">-- בחר מוצר --</option>` + visibleProds.map(p => `<option value="${p}">${p}</option>`).join("");
+        itemSel.innerHTML = `<option value="">-- בחר מוצר --</option>` + visibleProds.map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join("");
         if (visibleProds.includes(prev)) itemSel.value = prev;
         else if (visibleProds.length === 1 && qNorm) itemSel.value = visibleProds[0];
         else itemSel.value = "";
       }
 
       const vendSel = document.getElementById("supVendorSelect");
-      if (vendSel) { const prev = vendSel.value; vendSel.innerHTML = `<option value="">-- בחר ספק --</option>` + allVendors.map(v => `<option value="${v}">${v}</option>`).join(""); vendSel.value = allVendors.includes(prev) ? prev : ""; }
+      if (vendSel) { const prev = vendSel.value; vendSel.innerHTML = `<option value="">-- בחר ספק --</option>` + allVendors.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join(""); vendSel.value = allVendors.includes(prev) ? prev : ""; }
       const newPV = document.getElementById("newMgrProdVendor");
-      if (newPV) { const prev = newPV.value; newPV.innerHTML = `<option value="">-- בחר ספק --</option>` + allVendors.map(v => `<option value="${v}">${v}</option>`).join(""); newPV.value = allVendors.includes(prev) ? prev : ""; }
+      if (newPV) { const prev = newPV.value; newPV.innerHTML = `<option value="">-- בחר ספק --</option>` + allVendors.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join(""); newPV.value = allVendors.includes(prev) ? prev : ""; }
       const qpProd = document.getElementById("quickPriceProdSel");
-      if (qpProd) { const prev = qpProd.value; qpProd.innerHTML = `<option value="">-- בחר מוצר --</option>` + allProducts.map(p => `<option value="${p}">${p}</option>`).join(""); qpProd.value = allProducts.includes(prev) ? prev : ""; }
+      if (qpProd) { const prev = qpProd.value; qpProd.innerHTML = `<option value="">-- בחר מוצר --</option>` + allProducts.map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join(""); qpProd.value = allProducts.includes(prev) ? prev : ""; }
       const qpVend = document.getElementById("quickPriceVendSel");
-      if (qpVend) { const prev = qpVend.value; qpVend.innerHTML = `<option value="">-- בחר ספק --</option>` + allVendors.map(v => `<option value="${v}">${v}</option>`).join(""); qpVend.value = allVendors.includes(prev) ? prev : ""; }
+      if (qpVend) { const prev = qpVend.value; qpVend.innerHTML = `<option value="">-- בחר ספק --</option>` + allVendors.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join(""); qpVend.value = allVendors.includes(prev) ? prev : ""; }
 
       const prodFlt = document.getElementById("mgrSupProductFilter");
-      if (prodFlt) { const prev = prodFlt.value; prodFlt.innerHTML = `<option value="">כל המוצרים</option>` + allProducts.map(p => `<option value="${p}">${p}</option>`).join(""); prodFlt.value = allProducts.includes(prev) ? prev : ""; }
+      if (prodFlt) { const prev = prodFlt.value; prodFlt.innerHTML = `<option value="">כל המוצרים</option>` + allProducts.map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join(""); prodFlt.value = allProducts.includes(prev) ? prev : ""; }
       const vendFlt = document.getElementById("mgrSupVendorFilter");
-      if (vendFlt) { const prev = vendFlt.value; vendFlt.innerHTML = `<option value="">כל הספקים</option>` + allVendors.map(v => `<option value="${v}">${v}</option>`).join(""); vendFlt.value = allVendors.includes(prev) ? prev : ""; }
+      if (vendFlt) { const prev = vendFlt.value; vendFlt.innerHTML = `<option value="">כל הספקים</option>` + allVendors.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join(""); vendFlt.value = allVendors.includes(prev) ? prev : ""; }
 
       const vChips = document.getElementById("mgrVendorsChips");
-      if (vChips) vChips.innerHTML = allVendors.length ? allVendors.map(v => `<span class="px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30 font-bold">${v}</span>`).join("") : '<span class="text-slate-400">טרם נוספו ספקים</span>';
+      if (vChips) vChips.innerHTML = allVendors.length ? allVendors.map(v => `<span class="px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30 font-bold">${esc(v)}</span>`).join("") : '<span class="text-slate-400">טרם נוספו ספקים</span>';
 
       const catF = document.getElementById("mgrSupGlobalCatFilter")?.value || "הכל";
       const pF = prodFlt?.value || "";
@@ -2196,7 +2207,7 @@
       if (alertBox) {
         alertBox.innerHTML = alerts.length
           ? `<div class="font-black text-amber-300">⚠️ התראות הזמנה — מוצרים שמתקרבים לסיום (סף: ${state.supplierAlertDays} ימים):</div>` +
-            `<div class="flex flex-wrap gap-2">${alerts.map(a => `<span class="px-2.5 py-1 rounded-lg bg-rose-500/20 border border-rose-500/50 text-rose-200 font-bold">${a.itemName} • ייגמר בעוד ${a.daysLeft} ימים (להזמין עד ${a.nextOrderDate}) • מומלץ: ${a.recCartons} קרטון</span>`).join("")}</div>`
+            `<div class="flex flex-wrap gap-2">${alerts.map(a => `<span class="px-2.5 py-1 rounded-lg bg-rose-500/20 border border-rose-500/50 text-rose-200 font-bold">${esc(a.itemName)} • ייגמר בעוד ${a.daysLeft} ימים (להזמין עד ${a.nextOrderDate}) • מומלץ: ${a.recCartons} קרטון</span>`).join("")}</div>`
           : '<div class="text-emerald-400 font-bold">✓ אין מוצרים שמתקרבים לסף ההתראה כרגע</div>';
       }
 
@@ -2214,8 +2225,8 @@
             return `<tr>
               <td class="py-2 px-2 font-bold">${o.date}</td>
               <td class="px-2"><span class="px-2 py-0.5 rounded text-[10px] font-bold ${o.entryType === 'ספירת ביניים' ? 'bg-sky-500/20 text-sky-300' : 'bg-emerald-500/20 text-emerald-300'}">${o.entryType || 'הזמנה'}</span></td>
-              <td class="px-2">${o.supplier || '-'}</td>
-              <td class="px-2 font-bold">${o.itemName} <span class="text-[10px] text-slate-400">(${o.category || 'חטיף'} • ${o.packSize || 1}/קרטון)</span></td>
+              <td class="px-2">${esc(o.supplier || '-')}</td>
+              <td class="px-2 font-bold">${esc(o.itemName)} <span class="text-[10px] text-slate-400">(${o.category || 'חטיף'} • ${o.packSize || 1}/קרטון)</span></td>
               <td class="px-2 text-emerald-400 font-bold tabular-nums">${o.entryType === 'ספירת ביניים' ? '-' : (o.orderedQty || 0)}</td>
               <td class="px-2 text-amber-300 font-bold tabular-nums">${o.remainingQty || 0}</td>
               <td class="px-2 tabular-nums">${uPrice ? uPrice + ' ₪/יח׳ (' + pPrice + ' ₪/קרטון)' : '-'}</td>
@@ -2238,20 +2249,20 @@
                       ? `<span class="mr-1 px-1.5 py-0.5 rounded text-[10px] font-black ${trPct > 0 ? 'bg-rose-500/20 text-rose-400' : 'bg-emerald-500/20 text-emerald-400'}">${trPct > 0 ? '▲ +' : '▼ '}${trPct}%</span>`
                       : '';
                     const packInc = Math.round(sp.unitPriceIncVat * s.packSize * 100) / 100;
-                    return `<div class="${isBest ? 'text-emerald-400 font-black' : 'text-slate-300'}">${vn}: ${sp.unitPriceExVat} ₪ לפני מע״מ | <strong>${sp.unitPriceIncVat} ₪ כולל מע״מ</strong>/יח׳ (${packInc} ₪/קרטון)${trHtml}${isBest ? ' ★ זול' : ''}</div>`;
+                    return `<div class="${isBest ? 'text-emerald-400 font-black' : 'text-slate-300'}">${esc(vn)}: ${sp.unitPriceExVat} ₪ לפני מע״מ | <strong>${sp.unitPriceIncVat} ₪ כולל מע״מ</strong>/יח׳ (${packInc} ₪/קרטון)${trHtml}${isBest ? ' ★ זול' : ''}</div>`;
                   }).join("")
                 : '<span class="text-slate-400">לא הוזן מחיר</span>';
 
               const firstVend = vEntries.length ? vEntries[0][0] : "";
               return `<tr>
-                <td class="py-2 px-2 font-bold text-white">${s.itemName}</td>
+                <td class="py-2 px-2 font-bold text-white">${esc(s.itemName)}</td>
                 <td class="px-2">${s.category}</td>
                 <td class="px-2 tabular-nums">תת-כמות: <strong>${s.subPackQty}</strong><br/><span class="text-slate-400">קרטון: ${s.packSize} יח׳</span></td>
                 <td class="px-2">${vHtml}</td>
-                <td class="px-2 text-slate-300">${s.note || '-'}</td>
+                <td class="px-2 text-slate-300">${esc(s.note || '-')}</td>
                 <td class="px-2 whitespace-nowrap">
-                  <button type="button" onclick="startEditMgrCatalogEntry('${s.itemName.replace(/'/g, "\\'")}','${firstVend.replace(/'/g, "\\'")}')" class="px-2 py-0.5 rounded bg-sky-600/20 text-sky-300 font-bold ml-1">✎ ערוך</button>
-                  <button type="button" onclick="deleteMgrCatalogEntry('${s.itemName.replace(/'/g, "\\'")}','')" class="px-2 py-0.5 rounded bg-rose-600/20 text-rose-400 font-bold">✕</button>
+                  <button type="button" onclick="startEditMgrCatalogEntry('${jsq(s.itemName)}','${jsq(firstVend)}')" class="px-2 py-0.5 rounded bg-sky-600/20 text-sky-300 font-bold ml-1">✎ ערוך</button>
+                  <button type="button" onclick="deleteMgrCatalogEntry('${jsq(s.itemName)}','')" class="px-2 py-0.5 rounded bg-rose-600/20 text-rose-400 font-bold">✕</button>
                 </td>
               </tr>`;
             }).join("")
@@ -2263,16 +2274,16 @@
         const recs = [];
         filteredSummaries.forEach(s => {
           Object.entries(s.trendBadges || {}).forEach(([vn, pct]) => {
-            if (pct > 0) recs.push(`📈 <strong>${s.itemName}</strong> (${vn}): המחיר עלה ב-<strong>+${pct}%</strong> בעדכון האחרון — מומלץ לבדוק ספק חלופי.`);
-            else if (pct < 0) recs.push(`📉 <strong>${s.itemName}</strong> (${vn}): המחיר ירד ב-<strong>${pct}%</strong> בעדכון האחרון.`);
+            if (pct > 0) recs.push(`📈 <strong>${esc(s.itemName)}</strong> (${esc(vn)}): המחיר עלה ב-<strong>+${pct}%</strong> בעדכון האחרון — מומלץ לבדוק ספק חלופי.`);
+            else if (pct < 0) recs.push(`📉 <strong>${esc(s.itemName)}</strong> (${esc(vn)}): המחיר ירד ב-<strong>${pct}%</strong> בעדכון האחרון.`);
           });
           if (s.monthlySavings > 0) {
-            recs.push(`💰 <strong>${s.itemName}</strong>: הזמנה מהספק הזול (<strong>${s.cheapestVendor}</strong> ב-${s.cheapestUnitPriceIncVat} ₪ כולל מע״מ/יח׳) חוסכת כ-<strong>${s.monthlySavings.toLocaleString()} ₪</strong> לחודש.`);
+            recs.push(`💰 <strong>${esc(s.itemName)}</strong>: הזמנה מהספק הזול (<strong>${s.cheapestVendor}</strong> ב-${s.cheapestUnitPriceIncVat} ₪ כולל מע״מ/יח׳) חוסכת כ-<strong>${s.monthlySavings.toLocaleString()} ₪</strong> לחודש.`);
           }
           if (s.daysLeft !== null && s.daysLeft > 50) {
-            recs.push(`⏸️ <strong>${s.itemName}</strong>: מלאי משוער (${s.estStockToday} יח׳) שמספיק לכ-${s.daysLeft} ימים — מומלץ לדלג על הזמנה השבוע.`);
+            recs.push(`⏸️ <strong>${esc(s.itemName)}</strong>: מלאי משוער (${s.estStockToday} יח׳) שמספיק לכ-${s.daysLeft} ימים — מומלץ לדלג על הזמנה השבוע.`);
           } else if (s.recCartons > 0) {
-            recs.push(`📦 <strong>${s.itemName}</strong>: מומלץ להזמין <strong>${s.recCartons} קרטון</strong> (${s.recPieces} יח׳) עד תאריך <strong>${s.nextOrderDate}</strong>.`);
+            recs.push(`📦 <strong>${esc(s.itemName)}</strong>: מומלץ להזמין <strong>${s.recCartons} קרטון</strong> (${s.recPieces} יח׳) עד תאריך <strong>${s.nextOrderDate}</strong>.`);
           }
         });
         recBox.innerHTML = recs.length ? recs.slice(0, 8).map(r => `<div class="p-2.5 rounded-xl bg-[#051321] border border-[#1b3a5c]">${r}</div>`).join("") : '<div class="text-slate-400">ככל שייצטברו יותר נתונים, המערכת תציג המלצות מותאמות.</div>';
@@ -2294,11 +2305,11 @@
               const endDtStr = simDays ? formatDMYFromDate(new Date(todayMid.getTime() + simDays * 86400000)) : "-";
 
               return `<tr>
-                <td class="py-2 px-2 font-bold">${s.itemName}</td>
+                <td class="py-2 px-2 font-bold">${esc(s.itemName)}</td>
                 <td class="px-2 tabular-nums">${s.estStockToday} יח׳</td>
                 <td class="px-2 font-bold ${s.lowStockAlert ? 'text-rose-400' : 'text-slate-200'} tabular-nums">${s.daysLeft !== null ? `${s.daysLeft} ימים (${s.nextOrderDate})` : '-'}</td>
                 <td class="px-2 font-bold text-emerald-400 tabular-nums">${s.recCartons} קרטון (${s.recPieces} יח׳)</td>
-                <td class="px-2"><input type="number" min="0" step="${s.anyPartial ? '0.5' : '1'}" value="${simCartons}" onchange="onMgrSimCartonChange('${s.itemName.replace(/'/g, "\\'")}', this.value)" class="input-dark !w-20 !min-h-[32px] text-center font-black text-xs" /></td>
+                <td class="px-2"><input type="number" min="0" step="${s.anyPartial ? '0.5' : '1'}" value="${simCartons}" onchange="onMgrSimCartonChange('${jsq(s.itemName)}', this.value)" class="input-dark !w-20 !min-h-[32px] text-center font-black text-xs" /></td>
                 <td class="px-2 font-bold text-sky-300 tabular-nums">${simDays !== null ? `${simDays} ימים (עד ${endDtStr})` : '-'}</td>
                 <td class="px-2 font-bold tabular-nums">${cost ? cost.toLocaleString() + ' ₪' : '-'}</td>
               </tr>`;
@@ -2378,6 +2389,7 @@
     }
 
     async function deleteMgrSupplierEntry(id) {
+      if (!confirm("למחוק את הרשומה?")) return;
       state.supplierOrders = state.supplierOrders.filter(x => x.id !== id);
       safeSet("friends_supplier_orders", JSON.stringify(state.supplierOrders));
       renderMgrSupplierModule();
@@ -2397,10 +2409,10 @@
       box.innerHTML = msgs.length ? msgs.map(m => `
         <div class="p-3 rounded-xl bg-[#07192b] border border-[#1b3a5c] text-xs space-y-1">
           <div class="flex items-center justify-between text-[11px]">
-            <div><strong class="text-orange-400">${m.sender || 'צוות'}</strong> <span class="text-slate-400">(${m.senderRole || ''})</span> ← <span class="text-sky-300 font-bold">${m.recipient || 'כולם'}</span></div>
+            <div><strong class="text-orange-400">${esc(m.sender || 'צוות')}</strong> <span class="text-slate-400">(${esc(m.senderRole || '')})</span> ← <span class="text-sky-300 font-bold">${esc(m.recipient || 'כולם')}</span></div>
             <span class="text-slate-400">${m.timestamp || ''}</span>
           </div>
-          <div class="text-slate-100 whitespace-pre-line">${m.message}</div>
+          <div class="text-slate-100 whitespace-pre-line">${esc(m.message)}</div>
         </div>`).join("") : '<div class="p-3 rounded-xl bg-[#07192b] text-xs text-slate-400">אין הודעות בצ׳אט</div>';
     }
 
@@ -2409,7 +2421,7 @@
       const recipient = document.getElementById("sellerChatRecipientSel")?.value || "כולם";
       const message = document.getElementById("sellerChatInput")?.value.trim() || "";
       if (!sender) return showSellerToast("בחר קודם את שם המוכר השולח", "error");
-      if (!message) return;
+      if (!message) return showSellerToast("כתוב הודעה", "error");
       const rec = { id: "MSG" + Date.now(), timestamp: new Date().toLocaleString("he-IL"), sender, senderRole: "מוכר", recipient, message };
       state.teamChat.push(rec);
       safeSet("friends_team_chat", JSON.stringify(state.teamChat));
@@ -2426,17 +2438,17 @@
       box.innerHTML = msgs.length ? msgs.map(m => `
         <div class="p-3 rounded-xl bg-[#051321] border border-[#1b3a5c] space-y-1">
           <div class="flex items-center justify-between text-[11px]">
-            <div><strong class="text-emerald-400">${m.sender || 'מנהל'}</strong> ← <span class="text-sky-300 font-bold">${m.recipient || 'כולם'}</span></div>
+            <div><strong class="text-emerald-400">${esc(m.sender || 'מנהל')}</strong> ← <span class="text-sky-300 font-bold">${esc(m.recipient || 'כולם')}</span></div>
             <span class="text-slate-400">${m.timestamp || ''}</span>
           </div>
-          <div class="text-slate-100">${m.message}</div>
+          <div class="text-slate-100">${esc(m.message)}</div>
         </div>`).join("") : '<div class="text-slate-400">אין הודעות בצ׳אט</div>';
     }
 
     async function sendMgrTeamMessage() {
       const recipient = document.getElementById("mgrChatRecipientSel")?.value || "כולם";
       const message = document.getElementById("mgrChatInput")?.value.trim() || "";
-      if (!message) return;
+      if (!message) return showSellerToast("כתוב הודעה", "error");
       const rec = { id: "MSG" + Date.now(), timestamp: new Date().toLocaleString("he-IL"), sender: "מנהל מתחם", senderRole: "מנהל", recipient, message };
       state.teamChat.push(rec);
       safeSet("friends_team_chat", JSON.stringify(state.teamChat));
@@ -2459,7 +2471,7 @@
       const statusMap = {};
       state.dailyRows.forEach(r => { statusMap[String(r.date).trim()] = String(r.status || ""); });
 
-      const monthShifts = state.schedule.filter(s => String(s.date).includes("/" + mNum + "/") && sellersSet.has(s.sellerName));
+      const monthShifts = state.schedule.filter(s => String(s.date).endsWith("/" + mNum + "/" + yr) && sellersSet.has(s.sellerName));
       const byDate = {};
       let totalPlannedHours = 0;
       const hrsByEmp = {};
@@ -2499,7 +2511,7 @@
             <div class="space-y-0.5 mt-1">
               ${dayItems.map(s => `
                 <div class="text-[10px] leading-tight bg-[#051321]/80 px-1 py-0.5 rounded flex items-center justify-between gap-1">
-                  <span class="truncate font-bold text-emerald-300">${s.sellerName.split(' ')[0]} ${s.startTime}</span>
+                  <span class="truncate font-bold text-emerald-300">${esc(String(s.sellerName||"").split(' ')[0])} ${esc(s.startTime)}</span>
                   <button type="button" onclick="event.stopPropagation();deleteShift('${s.id}')" class="text-rose-400 font-bold">✕</button>
                 </div>`).join("")}
             </div>
@@ -2511,12 +2523,12 @@
       document.getElementById("schedTotalHoursKpi").textContent = Math.round(totalPlannedHours * 10) / 10 + " שע׳";
 
       document.getElementById("weeklyTemplateList").innerHTML = state.weeklyTemplate.length
-        ? state.weeklyTemplate.map(r => `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#051321] border border-sky-500/40"><strong>${DAYS_HE[r.dayIdx]}</strong>: ${r.sellerName} (${r.startTime}–${r.endTime}) <button type="button" onclick="deleteWeeklyTemplateRule('${r.id}')" class="text-rose-400 font-bold">✕</button></span>`).join("")
+        ? state.weeklyTemplate.map(r => `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#051321] border border-sky-500/40"><strong>${DAYS_HE[r.dayIdx]}</strong>: ${esc(r.sellerName)} (${r.startTime}–${r.endTime}) <button type="button" onclick="deleteWeeklyTemplateRule('${r.id}')" class="text-rose-400 font-bold">✕</button></span>`).join("")
         : '<span class="text-slate-400">אין כללי משמרת קבועה</span>';
 
       const empEntries = Object.entries(hrsByEmp).sort((a, b) => b[1] - a[1]);
       document.getElementById("schedHoursByEmployeeBox").innerHTML = `<div class="font-extrabold text-white mb-1">שעות מתוכננות החודש לפי מוכר:</div>` + (empEntries.length
-        ? `<div class="flex flex-wrap gap-2">${empEntries.map(([n, h]) => `<span class="px-2.5 py-1 rounded-lg bg-[#051321] border border-[#23476e]"><strong>${n}</strong>: <span class="text-emerald-400 font-black tabular-nums">${Math.round(h*10)/10} שע׳</span></span>`).join("")}</div>`
+        ? `<div class="flex flex-wrap gap-2">${empEntries.map(([n, h]) => `<span class="px-2.5 py-1 rounded-lg bg-[#051321] border border-[#23476e]"><strong>${esc(n)}</strong>: <span class="text-emerald-400 font-black tabular-nums">${Math.round(h*10)/10} שע׳</span></span>`).join("")}</div>`
         : '<span class="text-slate-400">עדיין לא שובצו משמרות החודש</span>');
     }
 
@@ -2537,11 +2549,11 @@
             const waPhone = phone.startsWith("0") ? "972" + phone.slice(1) : phone;
             const waMsg = encodeURIComponent(`היי ${name}, חסר לנו מוכר ב-Friends בתאריך ${dateStr}. תוכל לעבוד?`);
             return `<div class="flex items-center justify-between p-2.5 rounded-xl bg-[#051321] border border-[#23476e]">
-              <div><strong class="text-white">${name}</strong><div class="text-[11px] text-slate-400">${phone || 'לא הוזן טלפון'}</div></div>
+              <div><strong class="text-white">${esc(name)}</strong><div class="text-[11px] text-slate-400">${esc(phone) || 'לא הוזן טלפון'}</div></div>
               <div class="flex items-center gap-1.5">
                 ${phone ? `<a href="tel:${phone}" class="px-2.5 py-1 rounded-lg bg-sky-600/20 border border-sky-500/40 text-sky-300 font-bold">חייג</a>` : ''}
                 ${waPhone ? `<a href="https://wa.me/${waPhone}?text=${waMsg}" target="_blank" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold">וואטסאפ</a>` : ''}
-                <button type="button" onclick="document.getElementById('schedSeller').value='${name}';document.getElementById('schedStart').focus();" class="px-2 py-1 rounded-lg bg-orange-600 text-white font-bold">שבץ</button>
+                <button type="button" onclick="document.getElementById('schedSeller').value='${jsq(name)}';document.getElementById('schedStart').focus();" class="px-2 py-1 rounded-lg bg-orange-600 text-white font-bold">שבץ</button>
               </div>
             </div>`;
           }).join("");
@@ -2569,14 +2581,14 @@
         const wa = clean.startsWith("0") ? "972" + clean.slice(1) : clean;
         return `<div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-[#051321] border border-[#1b3a5c]">
           <div>
-            <strong class="text-white">${name}</strong>
+            <strong class="text-white">${esc(name)}</strong>
             <span class="mr-2 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-sky-500/15 text-sky-300 border border-sky-500/30">${cat}</span>
-            <span class="text-slate-400 mr-2">${ph || 'ללא מספר'}</span>
+            <span class="text-slate-400 mr-2">${esc(ph) || 'ללא מספר'}</span>
           </div>
           <div class="flex items-center gap-1.5">
             ${clean ? `<a href="tel:${clean}" class="px-2.5 py-1 rounded-lg bg-sky-600/20 text-sky-300 font-bold">חייג</a>` : ''}
             ${wa ? `<a href="https://wa.me/${wa}" target="_blank" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold">וואטסאפ</a>` : ''}
-            <button type="button" onclick="document.getElementById('newStaffNameInput').value='${name}';document.getElementById('newStaffCategorySelect').value='${cat}';document.getElementById('newStaffPhoneInput').value='${ph}';" class="px-2 py-1 rounded-lg bg-slate-700 text-white font-bold">ערוך</button>
+            <button type="button" onclick="document.getElementById('newStaffNameInput').value='${jsq(name)}';document.getElementById('newStaffCategorySelect').value='${jsq(cat)}';document.getElementById('newStaffPhoneInput').value='${jsq(ph)}';" class="px-2 py-1 rounded-lg bg-slate-700 text-white font-bold">ערוך</button>
           </div>
         </div>`;
       }).join("") : '<div class="text-slate-400">אין עובדים בקטגוריה זו</div>';
@@ -2618,11 +2630,11 @@
         const isHeld = (eq.status || "אצל העובד") !== "הוחזר";
         return `<div class="p-3 rounded-xl bg-[#051321] border ${isHeld ? 'border-amber-500/40' : 'border-emerald-500/30'} flex flex-wrap items-center justify-between gap-2">
           <div>
-            <strong class="text-white">${eq.itemName}</strong>
-            <span class="mr-2 text-amber-300 font-bold">אצל: ${eq.holderName || '-'}</span>
+            <strong class="text-white">${esc(eq.itemName)}</strong>
+            <span class="mr-2 text-amber-300 font-bold">אצל: ${esc(eq.holderName || '-')}</span>
             <span class="mr-2 text-slate-400">נמסר: ${eq.handoverDate || '-'}</span>
             ${eq.returnDate ? `<span class="mr-2 text-emerald-400">הוחזר: ${eq.returnDate}</span>` : ''}
-            ${eq.note ? `<span class="mr-2 text-slate-400">• ${eq.note}</span>` : ''}
+            ${eq.note ? `<span class="mr-2 text-slate-400">• ${esc(eq.note)}</span>` : ''}
           </div>
           <div class="flex items-center gap-2">
             <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${isHeld ? 'bg-amber-500/20 text-amber-300' : 'bg-emerald-500/20 text-emerald-300'}">${isHeld ? 'אצל העובד' : 'הוחזר'}</span>
@@ -2662,6 +2674,7 @@
     async function addWeeklyTemplateRule() {
       const dayIdx = Number(document.getElementById("tplDayOfWeek").value), sellerName = document.getElementById("tplSeller").value, startTime = document.getElementById("tplStart").value, endTime = document.getElementById("tplEnd").value;
       if (!sellerName) return showSellerToast("בחר מוכר", "error");
+      if (state.weeklyTemplate.some(r => r.dayIdx === dayIdx && r.sellerName === sellerName && r.startTime === startTime)) return showSellerToast("הכלל הזה כבר קיים", "error");
       state.weeklyTemplate.push({ id: "WT" + Date.now(), dayIdx, sellerName, startTime, endTime });
       safeSet("friends_weekly_template", JSON.stringify(state.weeklyTemplate));
       renderSchedulePane();
@@ -2702,7 +2715,9 @@
     async function addSpecificShift() {
       const iso = document.getElementById("schedDate").value, sellerName = document.getElementById("schedSeller").value, startTime = document.getElementById("schedStart").value, endTime = document.getElementById("schedEnd").value, note = document.getElementById("schedNote").value.trim();
       if (!iso || !sellerName) return showSellerToast("בחר תאריך ומוכר", "error");
+      if (!startTime || !endTime) return showSellerToast("הזן שעת התחלה וסיום", "error");
       const [y, m, d] = iso.split("-"), dt = new Date(Number(y), Number(m)-1, Number(d)), dateStr = `${d}/${m}/${y}`;
+      if (state.schedule.some(s => s.date === dateStr && s.sellerName === sellerName && s.startTime === startTime)) return showSellerToast("המשמרת הזו כבר משובצת", "error");
       const item = { id: "SH" + Date.now(), date: dateStr, dayOfWeek: DAYS_HE[dt.getDay()], sellerName, startTime, endTime, shiftType: state.schedule.some(s => s.date === dateStr) ? "פיצול" : "ידני", note };
       state.schedule.push(item); safeSet("friends_schedule", JSON.stringify(state.schedule));
       document.getElementById("schedNote").value = "";
@@ -2712,6 +2727,7 @@
     }
 
     async function deleteShift(id) {
+      if (!confirm("למחוק את המשמרת?")) return;
       state.schedule = state.schedule.filter(s => s.id !== id);
       safeSet("friends_schedule", JSON.stringify(state.schedule));
       renderSchedulePane();
@@ -2730,8 +2746,8 @@
     }
 
     async function saveOpeningFloatFromManager() {
-      const val = Number(document.getElementById("mgrOpeningFloatInput").value) || 0;
-      const cutoff = Math.max(0, Math.min(12, Number(document.getElementById("mgrCutoffHourInput").value) || 8));
+      const val = Math.max(0, Number(document.getElementById("mgrOpeningFloatInput").value) || 0);
+      const cutoff = Math.max(0, Math.min(12, numOr(document.getElementById("mgrCutoffHourInput").value, 8)));
       state.openingFloat = val;
       state.businessDayCutoffHour = cutoff;
       safeSet("friends_opening_float", String(val));
@@ -2889,14 +2905,16 @@
       if (envStr === "") { el.textContent = "טרם הוזן"; el.className = "text-sm font-extrabold text-slate-400"; }
       else { const d = Number(envStr) - cashZ; el.textContent = `${d>0?'+':''}${d} ₪ ${d===0?'(מדויק ✓)':(d>0?'(עודף)':'(חוסר)')}`; el.className = "text-sm font-extrabold " + (d===0?"text-emerald-400":(d>0?"text-sky-400":"text-rose-400")); }
     }
+    let _submittingReport = false;
     async function submitSellerReport(sendWa) {
+      if (_submittingReport) return;
       const r = state.dailyRows[Number(document.getElementById("sellerDaySelect").value || 0)]; if (!r) return;
       if (isDayAlreadyClosed(r)) {
         applyClosedDayLockUI(true, r.sellerName);
         return showSellerToast("סוף יום לתאריך זה כבר בוצע — לא ניתן לבצע סגירה כפולה", "error");
       }
       let sellerName = document.getElementById("sellerNameSelect").value;
-      if (sellerName === "__custom__") { sellerName = document.getElementById("customSellerInput").value.trim(); if (!state.sellers.includes(sellerName)) { state.sellers.push(sellerName); safeSet("friends_sellers", JSON.stringify(state.sellers)); renderSellersDropdown(); } }
+      if (sellerName === "__custom__") { sellerName = document.getElementById("customSellerInput").value.trim(); if (!sellerName) return showSellerToast("חובה להזין שם מוכר", "error"); if (!state.sellers.includes(sellerName)) { state.sellers.push(sellerName); safeSet("friends_sellers", JSON.stringify(state.sellers)); renderSellersDropdown(); } }
       const envVal = document.getElementById("inpEnvelopeActual").value;
       const nextStatus = document.getElementById("sellerStatusSelect").value;
       const nextReceiptCash = Number(document.getElementById("inpReceiptCash").value)||0;
@@ -2906,7 +2924,10 @@
       const nextEnvelopeActual = envVal === "" ? nextReceiptCash : Number(envVal);
 
       const payload = { action: "saveSellerReport", year: state.year, monthTab: state.activeTab, rowNumber: r.rowNumber, date: r.date, status: nextStatus, receiptCash: nextReceiptCash, receiptCredit: nextReceiptCredit, extraIncome: nextExtraIncome, extraDetails: nextExtraDetails, envelopeActual: nextEnvelopeActual, sellerName: sellerName, receiptPhotoBase64: state.receiptPhotoBase64, envelopePhotoBase64: state.envelopePhotoBase64 };
-      const resp = await sendToGas(payload);
+      _submittingReport = true;
+      let resp;
+      try { resp = await sendToGas(payload); } finally { _submittingReport = false; }
+      if (resp && resp.ok === false && !resp.duplicate) return showSellerToast(resp.error || "השמירה נכשלה — נסה שוב", "error");
       if (resp && resp.ok === false && resp.duplicate) {
         r.sellerName = r.sellerName || sellerName;
         r.envelopeActual = nextEnvelopeActual;
@@ -2948,7 +2969,7 @@
     function renderShortages() {
       const open = state.shortages.filter(s => s.status !== "טופל");
       document.getElementById("badgeShortagesCount").textContent = open.length; document.getElementById("badgeShortagesCount").classList.toggle("hidden", !open.length);
-      const html = (s, mgr) => `<div class="p-3 rounded-xl bg-[#07192b] border border-amber-500/40 flex flex-wrap justify-between items-center gap-2 text-xs"><div><strong class="text-amber-300">[${s.category}]</strong> <strong>${s.item}</strong> <span class="text-slate-400">(${s.reporter||'-'})</span> <span class="text-[10px] text-slate-400">[${s.status||'פתוח'}]</span></div>${mgr?`<div class="flex gap-1.5"><button onclick="updateShortageStatus('${s.id}','הוזמן')" class="px-2 py-1 rounded-lg bg-sky-600/20 text-sky-300 font-bold">הוזמן</button><button onclick="updateShortageStatus('${s.id}','טופל')" class="px-2 py-1 rounded-lg bg-emerald-600 text-white font-bold">טופל ✓</button></div>`:''}</div>`;
+      const html = (s, mgr) => `<div class="p-3 rounded-xl bg-[#07192b] border border-amber-500/40 flex flex-wrap justify-between items-center gap-2 text-xs"><div><strong class="text-amber-300">[${esc(s.category)}]</strong> <strong>${esc(s.item)}</strong> <span class="text-slate-400">(${esc(s.reporter||'-')})</span> <span class="text-[10px] text-slate-400">[${s.status||'פתוח'}]</span></div>${mgr?`<div class="flex gap-1.5"><button onclick="updateShortageStatus('${s.id}','הוזמן')" class="px-2 py-1 rounded-lg bg-sky-600/20 text-sky-300 font-bold">הוזמן</button><button onclick="updateShortageStatus('${s.id}','טופל')" class="px-2 py-1 rounded-lg bg-emerald-600 text-white font-bold">טופל ✓</button></div>`:''}</div>`;
       document.getElementById("shortagesListSeller").innerHTML = open.length ? open.map(s => html(s, false)).join("") : '<div class="p-3 rounded-xl bg-[#07192b] text-xs text-emerald-400">אין חוסרים פתוחים ✓</div>';
 
       const statusFilter = document.getElementById("mgrOpsStatusFilter")?.value || "open";
@@ -2969,7 +2990,7 @@
 
     function renderAll() {
       const ds = document.getElementById("sellerDaySelect"), prev = ds.value;
-      ds.innerHTML = state.dailyRows.map((r, i) => `<option value="${i}">${r.date} — ${r.status}</option>`).join("");
+      ds.innerHTML = state.dailyRows.map((r, i) => `<option value="${i}">${esc(r.date)} — ${esc(r.status)}</option>`).join("");
       if (userPickedDay && prev !== "" && state.dailyRows[prev]) ds.value = prev;
       else {
         const biz = getBusinessDateObj(state.businessDayCutoffHour);
@@ -2992,7 +3013,7 @@
     function setQueueFilter(qf) { state.queueFilter = qf; ["All","Sony","Snooker"].forEach(k => document.getElementById("qBtn"+k).className = qf === (k==="All"?"all":(k==="Sony"?"סוני":"סנוקר")) ? "px-3 py-1.5 rounded-lg btn-friends" : "px-3 py-1.5 rounded-lg text-slate-300"); renderQueuesTab(); }
     async function addCustomerToQueue() {
       const category = document.getElementById("qCategorySelect").value, customerName = document.getElementById("qCustomerName").value.trim(), partyOrNote = document.getElementById("qPartyNote").value.trim(), seller = document.getElementById("qSellerSelect").value;
-      if (!customerName) return;
+      if (!customerName) return showSellerToast("הזן שם לקוח", "error");
       const biz = getBusinessDateObj(state.businessDayCutoffHour);
       const n = new Date(), item = { id:"Q"+Date.now(), date:biz.dateStr, dayOfWeek:DAYS_HE[biz.dateObj.getDay()], category, customerName, partyOrNote, startTime:n.toTimeString().slice(0,5), enteredTime:"", waitMinutes:0, completed:false, seller };
       state.queues.push(item); safeSet("friends_queues", JSON.stringify(state.queues)); document.getElementById("qCustomerName").value = ""; document.getElementById("qPartyNote").value = ""; renderQueuesTab();
@@ -3005,8 +3026,8 @@
     function renderQueuesTab() {
       const w = state.queues.filter(q => !q.completed && (state.queueFilter==="all"||q.category===state.queueFilter));
       const allW = state.queues.filter(q => !q.completed).length; document.getElementById("badgeQueueCount").textContent = allW; document.getElementById("badgeQueueCount").classList.toggle("hidden", !allW);
-      document.getElementById("activeQueueContainer").innerHTML = !w.length ? '<div class="p-3 rounded-xl bg-[#07192b] text-xs text-emerald-400 font-bold">אין ממתינים ✓</div>' : w.map((q,i)=>`<div class="p-3 rounded-xl bg-[#07192b] border border-[#f05323]/60 flex justify-between items-center text-xs"><div><strong>#${i+1} ${q.customerName}</strong> (${q.category}) • ${q.startTime}</div><label class="px-3 py-1 rounded-xl bg-emerald-600/20 text-emerald-300 font-bold cursor-pointer"><input type="checkbox" onchange="toggleQueueCompleted('${q.id}',this.checked)"/> נכנס (V)</label></div>`).join("");
-      document.getElementById("queueHistoryTableBody").innerHTML = state.queues.map(q=>`<tr><td class="py-2 px-2">${q.date}</td><td class="px-2">${q.category}</td><td class="px-2 font-bold">${q.customerName}</td><td class="px-2">${q.startTime}</td><td class="px-2">${q.enteredTime||'-'}</td><td class="px-2 text-amber-300">${q.completed?q.waitMinutes+' דק׳':'ממתין'}</td><td class="px-2 text-center"><input type="checkbox" ${q.completed?'checked':''} onchange="toggleQueueCompleted('${q.id}',this.checked)"/></td></tr>`).join("");
+      document.getElementById("activeQueueContainer").innerHTML = !w.length ? '<div class="p-3 rounded-xl bg-[#07192b] text-xs text-emerald-400 font-bold">אין ממתינים ✓</div>' : w.map((q,i)=>`<div class="p-3 rounded-xl bg-[#07192b] border border-[#f05323]/60 flex justify-between items-center text-xs"><div><strong>#${i+1} ${esc(q.customerName)}</strong> (${q.category}) • ${q.startTime}</div><label class="px-3 py-1 rounded-xl bg-emerald-600/20 text-emerald-300 font-bold cursor-pointer"><input type="checkbox" onchange="toggleQueueCompleted('${q.id}',this.checked)"/> נכנס (V)</label></div>`).join("");
+      document.getElementById("queueHistoryTableBody").innerHTML = state.queues.map(q=>`<tr><td class="py-2 px-2">${q.date}</td><td class="px-2">${q.category}</td><td class="px-2 font-bold">${esc(q.customerName)}</td><td class="px-2">${q.startTime}</td><td class="px-2">${q.enteredTime||'-'}</td><td class="px-2 text-amber-300">${q.completed?q.waitMinutes+' דק׳':'ממתין'}</td><td class="px-2 text-center"><input type="checkbox" ${q.completed?'checked':''} onchange="toggleQueueCompleted('${q.id}',this.checked)"/></td></tr>`).join("");
     }
 
     function isSnookerFault(f) { return f.unit && (f.unit.includes("סנוקר") || f.unit.includes("הודעה") || f.unit.includes("כללי")); }
@@ -3021,15 +3042,15 @@
       document.getElementById("snookerGrid").innerHTML = snH;
       document.getElementById("snookerFaultsListContainer").innerHTML = snk.length ? snk.map(renderFaultCardHtml).join("") : '<div class="p-3 rounded-xl bg-[#07192b] text-xs text-emerald-400">כל השולחנות תקינים ✓</div>';
     }
-    function renderFaultCardHtml(f) { return `<div class="p-3 rounded-xl bg-[#07192b] border border-rose-500/40 flex justify-between items-center gap-2 text-xs"><div><strong class="text-rose-400">${f.unit}</strong>: ${f.description||''} <span class="text-slate-400">(${f.reporter||'-'})</span> <span class="text-[10px] text-slate-400">[${f.status||'פתוח'}]</span></div>${f.status!=='תוקן'?`<button onclick="markFaultResolved('${f.id}')" class="px-3 py-1 rounded-lg bg-emerald-600/20 text-emerald-300 font-bold">תוקן ✓</button>`:''}</div>`; }
+    function renderFaultCardHtml(f) { return `<div class="p-3 rounded-xl bg-[#07192b] border border-rose-500/40 flex justify-between items-center gap-2 text-xs"><div><strong class="text-rose-400">${esc(f.unit)}</strong>: ${esc(f.description||'')} <span class="text-slate-400">(${esc(f.reporter||'-')})</span> <span class="text-[10px] text-slate-400">[${f.status||'פתוח'}]</span></div>${f.status!=='תוקן'?`<button onclick="markFaultResolved('${f.id}')" class="px-3 py-1 rounded-lg bg-emerald-600/20 text-emerald-300 font-bold">תוקן ✓</button>`:''}</div>`; }
     async function submitFault(k) {
       const isS = k==="screen", unit = document.getElementById(isS?"faultScreenUnitSelect":"faultSnookerUnitSelect").value, issueType = document.getElementById(isS?"faultScreenTypeSelect":"faultSnookerTypeSelect").value, reporter = document.getElementById(isS?"faultScreenReporterSelect":"faultSnookerReporterSelect").value, desc = document.getElementById(isS?"faultScreenDescInput":"faultSnookerDescInput").value.trim();
-      if (!desc) return; const nf = { id:"F"+Date.now(), timestamp:new Date().toLocaleString("he-IL"), unit, issueType, description:desc, reporter, status:"פתוח" };
+      if (!desc) return showSellerToast("תאר את התקלה", "error"); const nf = { id:"F"+Date.now(), timestamp:new Date().toLocaleString("he-IL"), unit, issueType, description:desc, reporter, status:"פתוח" };
       state.faults.unshift(nf); safeSet("friends_faults", JSON.stringify(state.faults)); document.getElementById(isS?"faultScreenDescInput":"faultSnookerDescInput").value = ""; renderAll();
       await sendToGas({ action:"addFault", year:state.year, ...nf, photoBase64:isS?state.faultScreenPhotoBase64:state.faultSnookerPhotoBase64 }); showSellerToast("דווח ✓");
     }
     async function markFaultResolved(id) { const f = state.faults.find(x=>x.id===id); if (f) f.status = "תוקן"; safeSet("friends_faults", JSON.stringify(state.faults)); renderAll(); await sendToGas({ action:"resolveFault", year:state.year, id, status:"תוקן" }); }
-    function renderGuides() { document.getElementById("guidesContainer").innerHTML = (state.guides||[]).map(g=>`<div class="p-4 rounded-xl bg-[#07192b] border border-[#1b3a5c] space-y-2"><span class="px-2 py-0.5 rounded bg-[#f05323]/20 text-[#ff764d] text-[11px] font-bold">${g.category}</span><h3 class="text-sm font-extrabold">${g.title}</h3><p class="text-xs text-slate-300 whitespace-pre-line">${g.steps}</p></div>`).join(""); }
+    function renderGuides() { document.getElementById("guidesContainer").innerHTML = (state.guides||[]).map(g=>`<div class="p-4 rounded-xl bg-[#07192b] border border-[#1b3a5c] space-y-2"><span class="px-2 py-0.5 rounded bg-[#f05323]/20 text-[#ff764d] text-[11px] font-bold">${esc(g.category)}</span><h3 class="text-sm font-extrabold">${esc(g.title)}</h3><p class="text-xs text-slate-300 whitespace-pre-line">${esc(g.steps)}</p></div>`).join(""); }
 
     function renderManagerFinanceTable() {
       const filterMode = document.getElementById("mgrEnvFilterSelect")?.value || "all";
@@ -3056,7 +3077,7 @@
         const d = !hasEnv ? "" : Math.round((envNum - (Number(r.receiptCash)||0)) * 100) / 100;
         return `<tr>
           <td class="py-2 px-2 font-bold">${r.date}</td>
-          <td class="px-2">${r.sellerName||'-'}</td>
+          <td class="px-2">${esc(r.sellerName||'-')}</td>
           <td class="px-2 text-emerald-400 font-extrabold tabular-nums">${hasEnv ? envNum.toLocaleString() + ' ₪' : '-'}</td>
           <td class="px-2 text-sky-400 font-bold tabular-nums">${credNum ? credNum.toLocaleString() + ' ₪' : '-'}</td>
           <td class="px-2 text-white font-black tabular-nums">${totalNum ? totalNum.toLocaleString() + ' ₪' : '-'}</td>
@@ -3078,7 +3099,7 @@
 
       const filteredTasks = (state.managerTasks || []).filter(t => matchStatus(t.status));
       document.getElementById("managerTasksCount").textContent = filteredTasks.length;
-      document.getElementById("managerTasksList").innerHTML = !filteredTasks.length ? '<div class="text-emerald-400 font-bold">אין משימות לתצוגה ✓</div>' : filteredTasks.map(t=>`<div class="p-3 rounded-xl bg-[#051321] border border-sky-500/40 flex justify-between items-center"><div><strong class="text-sky-300">${t.title}</strong> ${t.details||''} <span class="text-[10px] text-slate-400">[${t.status||'פתוח'}]</span></div>${t.status!=='טופל'?`<button onclick="markManagerTaskDone('${t.id}')" class="px-3 py-1 rounded-lg bg-emerald-600 text-white font-bold">טופל ✓</button>`:''}</div>`).join("");
+      document.getElementById("managerTasksList").innerHTML = !filteredTasks.length ? '<div class="text-emerald-400 font-bold">אין משימות לתצוגה ✓</div>' : filteredTasks.map(t=>`<div class="p-3 rounded-xl bg-[#051321] border border-sky-500/40 flex justify-between items-center"><div><strong class="text-sky-300">${esc(t.title)}</strong> ${esc(t.details||'')} <span class="text-[10px] text-slate-400">[${t.status||'פתוח'}]</span></div>${t.status!=='טופל'?`<button onclick="markManagerTaskDone('${t.id}')" class="px-3 py-1 rounded-lg bg-emerald-600 text-white font-bold">טופל ✓</button>`:''}</div>`).join("");
 
       const filteredFaults = state.faults.filter(f => matchStatus(f.status));
       document.getElementById("managerFaultsCount").textContent = filteredFaults.length;
@@ -3106,7 +3127,7 @@
     function closeMessageModal() { document.getElementById("messageModal").classList.add("hidden"); }
     async function sendGeneralMessage(wa) {
       const reporter = document.getElementById("msgModalSeller").value, target = document.getElementById("msgModalTarget").value, issueType = document.getElementById("msgModalTopic").value, description = document.getElementById("msgModalText").value.trim();
-      if (!description) return; document.getElementById("msgModalText").value = ""; closeMessageModal();
+      if (!description) return showSellerToast("כתוב הודעה", "error"); document.getElementById("msgModalText").value = ""; closeMessageModal();
       if (wa) sendWhatsAppMessage(`💬 *Friends*: ${description} (${reporter})`, target==="manager"?state.managerPhone:"");
       await sendToGas({ action:"addFault", year:state.year, unit:"הודעה", issueType, description, reporter, targetRole:target }); showSellerToast("נשלח ✓");
     }
@@ -3133,7 +3154,7 @@
     function closePinModal() { document.getElementById("pinModal").classList.add("hidden"); }
     function submitPinModal() {
       const p = document.getElementById("pinModalInput").value.trim();
-      if (p !== state.managerPin && p !== "1111") { document.getElementById("pinModalError").classList.remove("hidden"); return; }
+      if (p !== String(state.managerPin)) { document.getElementById("pinModalError").classList.remove("hidden"); return; }
       closePinModal();
       state.mode="manager";
       document.getElementById("btnModeSeller").className="px-3 py-1.5 rounded-lg text-slate-300";
@@ -3150,7 +3171,7 @@
     function closeMgrSettingsModal() { document.getElementById("mgrSettingsModal").classList.add("hidden"); }
     async function submitMgrSettingsModal() {
       if (_mgrSettingsMode==="url") { const v=document.getElementById("mgrGasUrlInput").value.trim(); if(!v.startsWith("https://")) return; safeSet("friends_gas_url",v); closeMgrSettingsModal(); fetchFromGas(); }
-      else { const o=document.getElementById("mgrOldPinInput").value.trim(), n=document.getElementById("mgrNewPinInput").value.trim(); if(o!==state.managerPin&&o!=="1111") return showSellerToast("קוד שגוי","error"); state.managerPin=n; safeSet("friends_manager_pin",n); await sendToGas({action:"changeManagerPin",oldPin:o,newPin:n}); closeMgrSettingsModal(); showSellerToast("קוד עודכן ✓"); }
+      else { const o=document.getElementById("mgrOldPinInput").value.trim(), n=document.getElementById("mgrNewPinInput").value.trim(); if(o!==String(state.managerPin)) return showSellerToast("קוד שגוי","error"); if(!/^\d{4,8}$/.test(n)) return showSellerToast("הקוד החדש חייב להכיל 4-8 ספרות","error"); state.managerPin=n; safeSet("friends_manager_pin",n); await sendToGas({action:"changeManagerPin",oldPin:o,newPin:n}); closeMgrSettingsModal(); showSellerToast("קוד עודכן ✓"); }
     }
 
     function onMonthChange() { const m = document.getElementById("sellerMonthPartSelect")?.value, y = document.getElementById("sellerYearPartSelect")?.value; if (m && y) syncMonthFromSelect(`${m} ${y}`); }
