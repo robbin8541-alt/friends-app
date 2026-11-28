@@ -101,6 +101,25 @@
     header { background: light-dark(rgba(255,255,255,0.8), rgba(6,22,38,0.8)) !important; backdrop-filter: blur(18px) saturate(180%) !important; }
     header > div:first-child { max-width: none !important; width: 100% !important; padding-inline: clamp(0.75rem, 1.5vw, 1.5rem) !important; }
 
+    @media (max-width: 1023px) {
+      #sellerSidebarNav {
+        position: fixed !important; bottom: 0; left: 0; right: 0; z-index: 45;
+        display: flex !important; overflow-x: auto; gap: 0.35rem !important;
+        padding: 0.4rem 0.45rem calc(0.45rem + env(safe-area-inset-bottom)) !important;
+        background: light-dark(rgba(255,255,255,0.94), rgba(6,22,38,0.94)) !important;
+        backdrop-filter: blur(18px) saturate(180%) !important;
+        border-top: 1px solid var(--border-subtle) !important;
+        box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.25);
+        scrollbar-width: none;
+      }
+      #sellerSidebarNav::-webkit-scrollbar { display: none; }
+      #sellerSidebarNav.hidden { display: none !important; }
+      #sellerSidebarNav > button {
+        flex: 0 0 auto; white-space: nowrap; padding: 0.5rem 0.72rem !important;
+        font-size: 0.72rem !important; border-radius: 12px !important; min-height: 40px;
+      }
+      body:not(.manager-mode) { padding-bottom: calc(5.4rem + env(safe-area-inset-bottom)) !important; }
+    }
     @media (min-width: 1024px) {
       #sellerSidebarNav { position: fixed !important; top: 82px; right: 0; bottom: 0; width: 252px; box-sizing: border-box; display: flex !important; flex-direction: column !important; gap: 0.5rem !important; padding: 1.15rem 0.9rem !important; background: var(--bg-header); border-left: 1px solid var(--border-subtle); overflow-y: auto; z-index: 25; }
       #sellerSidebarNav.hidden { display: none !important; }
@@ -109,10 +128,13 @@
       body.manager-mode main { margin-right: auto !important; margin-left: auto !important; max-width: 1120px !important; padding-inline: 1.5rem !important; }
     }
 
+    .card { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+    .grid > * { min-width: 0; }
+    .input-dark { box-sizing: border-box; max-width: 100%; min-width: 0; }
     @keyframes topBarSweep { 0% { transform: translateX(100%); } 100% { transform: translateX(-260%); } }
     @keyframes spinRing { to { transform: rotate(360deg); } }
-    @keyframes fadeSlideUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-    section:not(.hidden) { animation: fadeSlideUp 200ms ease both; }
+    @keyframes appViewIn { from { opacity: 0; transform: translateY(10px) scale(0.992); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    section:not(.hidden), .mgr-main-pane:not(.hidden), .mgr-se-pane:not(.hidden), [id^="mgrSupPane-"]:not(.hidden) { animation: appViewIn 220ms cubic-bezier(0.22, 1, 0.36, 1) both; }
     #topLoadingBar { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 9999; overflow: hidden; pointer-events: none; opacity: 0; transition: opacity 220ms ease; background: rgba(249,115,22,0.14); }
     #topLoadingBar.active { opacity: 1; }
     #topLoadingBar::after { content: ""; position: absolute; inset-block: 0; right: 0; width: 42%; border-radius: 999px; background: linear-gradient(90deg, transparent 0%, #f97316 45%, #fb923c 65%, transparent 100%); animation: topBarSweep 1.15s linear infinite; }
@@ -129,7 +151,8 @@
     .modal-sheet.wide { max-width: 44rem; }
     .sheet-grabber { width: 40px; height: 4px; border-radius: 999px; background: rgba(148, 163, 184, 0.35); margin: 0 auto 0.65rem; }
     @media (min-width: 640px) { .sheet-grabber { display: none; } }
-    .toast-modern { animation: toastSlideIn 200ms cubic-bezier(0.22, 1, 0.36, 1) both; bottom: calc(1.1rem + env(safe-area-inset-bottom)) !important; max-width: min(92vw, 440px); }
+    .toast-modern { animation: toastSlideIn 200ms cubic-bezier(0.22, 1, 0.36, 1) both; bottom: calc(4.75rem + env(safe-area-inset-bottom)) !important; max-width: min(92vw, 440px); }
+    @media (min-width: 1024px) { .toast-modern { bottom: 1.25rem !important; } }
     .qty-mode-btn { padding: 0.3rem 0.65rem; border-radius: 8px; font-size: 0.7rem; font-weight: 800; color: var(--text-muted); transition: all 150ms ease; cursor: pointer; }
     .qty-mode-btn.active { background: #f05323; color: #fff !important; box-shadow: 0 2px 8px rgba(240,83,35,0.35); }
     .ui-ico { width: 1em; height: 1em; display: inline-block; vertical-align: -0.15em; flex-shrink: 0; }
@@ -353,7 +376,7 @@
             <button onclick="setQueueFilter('סנוקר')" id="qBtnSnooker" class="px-3 py-1.5 rounded-lg text-slate-300">סנוקר</button>
           </div>
         </div>
-        <div class="p-4 rounded-xl bg-[#07192b] border border-[#23476e] grid grid-cols-1 sm:grid-cols-5 gap-3">
+        <div class="p-4 rounded-xl bg-[#07192b] border border-[#23476e] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
           <select id="qCategorySelect" class="input-dark text-xs font-extrabold"><option value="סוני">סוני</option><option value="סנוקר">סנוקר</option></select>
           <input id="qCustomerName" type="text" placeholder="שם הלקוח" class="input-dark text-xs font-bold" />
           <input id="qPartyNote" type="text" placeholder="שחקנים / העדפה" class="input-dark text-xs" />
@@ -560,7 +583,7 @@
 
             <div class="p-4 rounded-xl bg-[#07192b] border border-orange-500/40 space-y-2.5">
               <h3 class="text-xs font-extrabold text-orange-400">שיבוץ מוכר / פיצול יום לכמה מוכרים</h3>
-              <div class="grid grid-cols-2 sm:grid-cols-6 gap-2">
+              <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
                 <input id="schedDate" type="date" class="input-dark text-xs" />
                 <select id="schedSeller" class="input-dark text-xs font-bold"></select>
                 <input id="schedStart" type="time" value="19:00" class="input-dark text-xs font-bold" />
@@ -575,7 +598,7 @@
                 <h3 class="text-xs font-extrabold text-sky-400">משמרות קבועות לפי יום בשבוע (מוכרים)</h3>
                 <button type="button" onclick="applyWeeklyTemplateToMonth()" class="px-3 py-1.5 rounded-xl bg-sky-600 text-white font-bold text-xs">החל קבועים על כל החודש ✓</button>
               </div>
-              <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+              <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-5 gap-2">
                 <select id="tplDayOfWeek" class="input-dark text-xs font-bold"><option value="0">ראשון</option><option value="1">שני</option><option value="2">שלישי</option><option value="3">רביעי</option><option value="4">חמישי</option><option value="6">מוצ״ש</option></select>
                 <select id="tplSeller" class="input-dark text-xs font-bold"></select>
                 <input id="tplStart" type="time" value="19:00" class="input-dark text-xs font-bold" />
@@ -653,9 +676,10 @@
         <div id="mgrMainPane-suppliers" class="mgr-main-pane hidden space-y-4">
           <div class="p-3 rounded-xl bg-[#07192b] border border-[#1b3a5c] flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap items-center gap-1 bg-[#051321] p-1 rounded-xl border border-[#23476e]">
-              <button type="button" id="mgrSupTabBtn-order" onclick="switchMgrSupSubTab('order')" class="sub-pill active">1. הזמנה / עדכון מלאי</button>
-              <button type="button" id="mgrSupTabBtn-catalog" onclick="switchMgrSupSubTab('catalog')" class="sub-pill">2. מוצרים וספקים (והוספה)</button>
-              <button type="button" id="mgrSupTabBtn-planner" onclick="switchMgrSupSubTab('planner')" class="sub-pill">3. המלצות ומתכנן הזמנה</button>
+              <button type="button" id="mgrSupTabBtn-order" onclick="switchMgrSupSubTab('order')" class="sub-pill active">1. הזמנה / ספירה</button>
+              <button type="button" id="mgrSupTabBtn-history" onclick="switchMgrSupSubTab('history')" class="sub-pill">2. היסטוריית הזמנות</button>
+              <button type="button" id="mgrSupTabBtn-catalog" onclick="switchMgrSupSubTab('catalog')" class="sub-pill">3. מוצרים וספקים</button>
+              <button type="button" id="mgrSupTabBtn-planner" onclick="switchMgrSupSubTab('planner')" class="sub-pill">4. המלצות ומתכנן</button>
             </div>
             <div class="flex flex-wrap items-center gap-1.5">
               <input id="mgrSupSearchInput" type="text" oninput="renderMgrSupplierModule()" placeholder="חיפוש מוצר (חלק ממילה)..." class="input-dark !w-40 text-xs py-1 !min-h-[34px]" />
@@ -684,7 +708,7 @@
                 <span id="mgrDraftStatusBadge" class="hidden px-2.5 py-1 rounded-full bg-amber-500/20 border border-amber-500/50 text-amber-300 text-[11px] font-extrabold"></span>
               </div>
 
-              <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
                 <div>
                   <label class="block text-[10px] text-slate-400 font-bold mb-0.5">1. סוג פעולה</label>
                   <select id="supEntryType" onchange="onMgrBuilderTypeChange()" class="input-dark text-xs font-extrabold border-orange-500/50">
@@ -726,7 +750,7 @@
                   </div>
                 </div>
 
-                <div id="mgrBuilderItemsList" class="space-y-2 max-h-[52vh] overflow-y-auto pr-0.5"></div>
+                <div id="mgrBuilderItemsList" class="space-y-2 max-h-[50vh] overflow-y-auto pr-0.5"></div>
 
                 <div id="mgrBuilderSummaryBar" class="p-3.5 rounded-xl bg-[#051321] border border-orange-500/40 flex flex-wrap items-center justify-between gap-3">
                   <div id="mgrBuilderTotalsText" class="text-xs font-bold text-slate-200 tabular-nums">בחר ספק כדי להתחיל הזמנה</div>
@@ -738,7 +762,9 @@
                 </div>
               </div>
             </div>
+          </div>
 
+          <div id="mgrSupPane-history" class="hidden space-y-4">
             <div class="p-4 rounded-xl bg-[#07192b] border border-[#1b3a5c] space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
@@ -1332,6 +1358,7 @@
         document.getElementById("tabBtn" + cap).className = (t === tab) ? "py-2.5 px-3 rounded-xl btn-friends font-extrabold text-xs shadow" : "py-2.5 px-3 rounded-xl bg-[#0c2238] text-slate-200 font-extrabold text-xs border border-[#1b3a5c]";
       });
       if (tab === "chat") renderSellerTeamChat();
+      window.scrollTo({ top: 0, behavior: "instant" });
     }
 
     function switchClosingSubTab(sub) {
@@ -1707,6 +1734,7 @@
         document.getElementById("mgrMainPane-" + t).classList.toggle("hidden", t !== tab);
         document.getElementById("mgrMainBtn-" + t).classList.toggle("active", t === tab);
       });
+      window.scrollTo({ top: 0, behavior: "instant" });
       if (tab === "finance") renderManagerFinanceTable();
       if (tab === "staffEquip") renderSchedulePane();
       if (tab === "suppliers") renderMgrSupplierModule();
@@ -1723,6 +1751,7 @@
         document.getElementById("mgrSubPane-" + s).classList.toggle("hidden", s !== sub);
         document.getElementById("mgrSubBtn-" + s).classList.toggle("active", s === sub);
       });
+      window.scrollTo({ top: 0, behavior: "instant" });
       if (sub === "schedule") renderSchedulePane();
       if (sub === "staff") renderStaffPhonesList();
       if (sub === "equipment") renderEquipmentList();
@@ -1738,15 +1767,17 @@
       if (sub === "faults" && opsFlt && !opsFlt.dataset.userTouched) {
         opsFlt.value = "open";
       }
+      window.scrollTo({ top: 0, behavior: "instant" });
       renderMgrOpsPane();
     }
 
     function switchMgrSupSubTab(sub) {
       activeMgrSupSub = sub;
-      ["order", "catalog", "planner"].forEach(s => {
+      ["order", "history", "catalog", "planner"].forEach(s => {
         document.getElementById("mgrSupPane-" + s)?.classList.toggle("hidden", s !== sub);
         document.getElementById("mgrSupTabBtn-" + s)?.classList.toggle("active", s === sub);
       });
+      window.scrollTo({ top: 0, behavior: "instant" });
       renderMgrSupplierModule();
     }
 
@@ -2953,7 +2984,7 @@
       const vSel = document.getElementById("supVendorSelect"); if (vSel) vSel.value = ord.supplier;
       const sod = document.getElementById("supOrderDateInput"); if (sod) sod.value = _initBiz.isoDate;
       persistMgrWorkingOrder();
-      renderMgrSupplierModule();
+      switchMgrSupSubTab("order");
       showSellerToast(`ההזמנה של "${ord.supplier}" שוכפלה לטופס — בדוק כמויות ואשר ✓`);
     }
 

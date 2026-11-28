@@ -155,11 +155,11 @@
   </header>
 
   <nav id="ownerSidebarNav" class="max-w-5xl mx-auto flex overflow-x-auto no-scrollbar border-t border-[#1e3a5f] bg-[#0b192c] gap-1 p-1.5">
-    <button type="button" onclick="openOwnerTab('income')" id="otab-income" class="owner-tab active flex-1 py-2.5 px-3 text-xs whitespace-nowrap">1. הכנסות וגרפים</button>
-    <button type="button" onclick="openOwnerTab('staff')" id="otab-staff" class="owner-tab flex-1 py-2.5 px-3 text-xs whitespace-nowrap">2. עובדים וציוד</button>
-    <button type="button" onclick="openOwnerTab('ops')" id="otab-ops" class="owner-tab flex-1 py-2.5 px-3 text-xs whitespace-nowrap">3. תפעול ומשימות</button>
-    <button type="button" onclick="openOwnerTab('scholarships')" id="otab-scholarships" class="owner-tab flex-1 py-2.5 px-3 text-xs whitespace-nowrap">4. מלגות שערי עתיד</button>
-    <button type="button" onclick="openOwnerTab('settings')" id="otab-settings" class="owner-tab flex-1 py-2.5 px-3 text-xs whitespace-nowrap">5. הגדרות מערכת</button>
+    <button type="button" onclick="openOwnerTab('income')" id="otab-income" class="owner-tab active flex-1 py-2.5 px-3 text-xs whitespace-nowrap"><svg class="ui-ico w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><span>הכנסות</span></button>
+    <button type="button" onclick="openOwnerTab('staff')" id="otab-staff" class="owner-tab flex-1 py-2.5 px-3 text-xs whitespace-nowrap"><svg class="ui-ico w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>עובדים</span></button>
+    <button type="button" onclick="openOwnerTab('ops')" id="otab-ops" class="owner-tab flex-1 py-2.5 px-3 text-xs whitespace-nowrap"><svg class="ui-ico w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg><span>תפעול</span></button>
+    <button type="button" onclick="openOwnerTab('scholarships')" id="otab-scholarships" class="owner-tab flex-1 py-2.5 px-3 text-xs whitespace-nowrap"><svg class="ui-ico w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg><span>מלגות</span></button>
+    <button type="button" onclick="openOwnerTab('settings')" id="otab-settings" class="owner-tab flex-1 py-2.5 px-3 text-xs whitespace-nowrap"><svg class="ui-ico w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>הגדרות</span></button>
   </nav>
 
   <main class="max-w-5xl mx-auto p-3 space-y-4">
@@ -353,13 +353,13 @@
       <div id="incPane-expenses" class="hidden space-y-3">
         <div class="card p-4 space-y-3">
           <h2 class="text-base font-black text-white">רישום הוצאות</h2>
-          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
-            <input id="expDate" type="date" class="input-dark p-2 text-xs" />
-            <select id="expType" class="input-dark p-2 text-xs"><option value="הוצאה משתנה">הוצאה משתנה</option><option value="הוצאה קבועה">הוצאה קבועה</option></select>
-            <select id="expCat" class="input-dark p-2 text-xs"><option value="שכירות וארנונה">שכירות וארנונה</option><option value="חשמל ותקשורת">חשמל ותקשורת</option><option value="משכורות מוכרים">משכורות מוכרים</option><option value="ציוד סוני וסנוקר">ציוד סוני וסנוקר</option><option value="ניקיון ותחזוקה">ניקיון ותחזוקה</option><option value="אחר">אחר</option></select>
-            <select id="expPaymentMethod" class="input-dark p-2 text-xs"><option value="מזומן">מזומן</option><option value="אשראי">אשראי</option><option value="העברה בנקאית">העברה בנקאית</option></select>
-            <input id="expAmount" type="number" placeholder="סכום (₪)" class="input-dark p-2 text-xs" />
-            <input id="expNote" type="text" placeholder="פירוט הוצאה" class="input-dark p-2 text-xs" />
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-2.5">
+            <input id="expDate" type="date" class="input-dark w-full p-2 text-xs" />
+            <select id="expType" class="input-dark w-full p-2 text-xs"><option value="הוצאה משתנה">הוצאה משתנה</option><option value="הוצאה קבועה">הוצאה קבועה</option></select>
+            <select id="expCat" class="input-dark w-full p-2 text-xs"><option value="שכירות וארנונה">שכירות וארנונה</option><option value="חשמל ותקשורת">חשמל ותקשורת</option><option value="משכורות מוכרים">משכורות מוכרים</option><option value="ציוד סוני וסנוקר">ציוד סוני וסנוקר</option><option value="ניקיון ותחזוקה">ניקיון ותחזוקה</option><option value="אחר">אחר</option></select>
+            <select id="expPaymentMethod" class="input-dark w-full p-2 text-xs"><option value="מזומן">מזומן</option><option value="אשראי">אשראי</option><option value="העברה בנקאית">העברה בנקאית</option></select>
+            <input id="expAmount" type="number" placeholder="סכום (₪)" class="input-dark w-full p-2 text-xs" />
+            <input id="expNote" type="text" placeholder="פירוט הוצאה" class="input-dark w-full p-2 text-xs" />
           </div>
           <button type="button" onclick="saveExpense()" class="bg-orange-600 text-white font-bold px-4 py-2 rounded-xl text-xs">+ שמור הוצאה</button>
         </div>
@@ -573,9 +573,10 @@
       <div id="opsPane-suppliers" class="hidden space-y-4">
         <div class="card p-3 flex flex-wrap items-center justify-between gap-2">
           <div class="flex flex-wrap items-center gap-1 bg-[#091322] p-1 rounded-xl border border-[#26466d]">
-            <button type="button" id="ownSupTabBtn-order" onclick="switchOwnerSupSubTab('order')" class="seg-btn active !py-1 !px-2.5 !min-h-[30px]">1. הזמנה / עדכון מלאי</button>
-            <button type="button" id="ownSupTabBtn-catalog" onclick="switchOwnerSupSubTab('catalog')" class="seg-btn !py-1 !px-2.5 !min-h-[30px]">2. מוצרים וספקים (והוספה)</button>
-            <button type="button" id="ownSupTabBtn-planner" onclick="switchOwnerSupSubTab('planner')" class="seg-btn !py-1 !px-2.5 !min-h-[30px]">3. המלצות, מתכנן וגרפים</button>
+            <button type="button" id="ownSupTabBtn-order" onclick="switchOwnerSupSubTab('order')" class="seg-btn active !py-1 !px-2.5 !min-h-[30px]">1. הזמנה / ספירה</button>
+            <button type="button" id="ownSupTabBtn-history" onclick="switchOwnerSupSubTab('history')" class="seg-btn !py-1 !px-2.5 !min-h-[30px]">2. היסטוריית הזמנות</button>
+            <button type="button" id="ownSupTabBtn-catalog" onclick="switchOwnerSupSubTab('catalog')" class="seg-btn !py-1 !px-2.5 !min-h-[30px]">3. מוצרים וספקים</button>
+            <button type="button" id="ownSupTabBtn-planner" onclick="switchOwnerSupSubTab('planner')" class="seg-btn !py-1 !px-2.5 !min-h-[30px]">4. המלצות וגרפים</button>
           </div>
           <div class="flex flex-wrap items-center gap-1.5">
             <input id="ownSupSearchInput" type="text" oninput="renderOwnerSupplierModule()" placeholder="חיפוש מוצר (חלק ממילה)..." class="input-dark !w-36 px-2.5 py-1 text-xs !min-h-[34px]" />
@@ -606,23 +607,23 @@
               <span id="ownDraftStatusBadge" class="hidden px-2.5 py-1 rounded-full bg-amber-500/20 border border-amber-500/50 text-amber-300 text-[11px] font-extrabold"></span>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
               <div>
                 <label class="block text-[10px] text-slate-400 font-bold mb-0.5">1. סוג פעולה</label>
-                <select id="ownSupEntryType" onchange="onOwnBuilderTypeChange()" class="input-dark px-2.5 text-xs font-extrabold border-orange-500/50">
+                <select id="ownSupEntryType" onchange="onOwnBuilderTypeChange()" class="input-dark w-full px-2.5 text-xs font-extrabold border-orange-500/50">
                   <option value="הזמנה" selected>הזמנה מספק</option>
                   <option value="ספירת ביניים">ספירת מלאי באמצע שבוע</option>
                 </select>
               </div>
               <div id="ownSupVendorFieldWrap">
                 <label class="block text-[10px] text-slate-400 font-bold mb-0.5">2. בחר ספק להזמנה</label>
-                <select id="ownSupVendorSelect" onchange="onOwnBuilderVendorChange(this.value)" class="input-dark px-2.5 text-xs font-extrabold border-orange-500/50">
+                <select id="ownSupVendorSelect" onchange="onOwnBuilderVendorChange(this.value)" class="input-dark w-full px-2.5 text-xs font-extrabold border-orange-500/50">
                   <option value="">-- בחר ספק --</option>
                 </select>
               </div>
               <div id="ownSupMidCatFieldWrap" class="hidden">
                 <label class="block text-[10px] text-slate-400 font-bold mb-0.5">2. סינון קטגוריה (כל המוצרים)</label>
-                <select id="ownSupMidCatFilter" onchange="renderOwnOrderBuilderRows()" class="input-dark px-2.5 text-xs font-bold">
+                <select id="ownSupMidCatFilter" onchange="renderOwnOrderBuilderRows()" class="input-dark w-full px-2.5 text-xs font-bold">
                   <option value="הכל">כל הקטגוריות</option>
                   <option value="שתייה">שתייה</option>
                   <option value="חטיף">חטיף</option>
@@ -631,11 +632,11 @@
               </div>
               <div>
                 <label class="block text-[10px] text-slate-400 font-bold mb-0.5">תאריך</label>
-                <input id="ownSupOrderDateInput" type="date" onchange="markOwnBuilderDirty()" class="input-dark px-2.5 text-xs font-bold" />
+                <input id="ownSupOrderDateInput" type="date" onchange="markOwnBuilderDirty()" class="input-dark w-full px-2.5 text-xs font-bold" />
               </div>
               <div>
                 <label class="block text-[10px] text-slate-400 font-bold mb-0.5">הערה</label>
-                <input id="ownSupNoteInput" type="text" oninput="markOwnBuilderDirty()" placeholder="אספקה יום ג׳ / הערה..." class="input-dark px-2.5 text-xs" />
+                <input id="ownSupNoteInput" type="text" oninput="markOwnBuilderDirty()" placeholder="אספקה יום ג׳ / הערה..." class="input-dark w-full px-2.5 text-xs" />
               </div>
             </div>
 
@@ -648,7 +649,7 @@
                 </div>
               </div>
 
-              <div id="ownBuilderItemsList" class="space-y-2 max-h-[52vh] overflow-y-auto pr-0.5"></div>
+              <div id="ownBuilderItemsList" class="space-y-2 max-h-[50vh] overflow-y-auto pr-0.5"></div>
 
               <div class="p-3.5 rounded-xl bg-[#091322] border border-orange-500/40 flex flex-wrap items-center justify-between gap-3">
                 <div id="ownBuilderTotalsText" class="text-xs font-bold text-slate-200 tabular-nums">בחר ספק כדי להתחיל הזמנה</div>
@@ -660,7 +661,10 @@
               </div>
             </div>
           </div>
+        </div>
 
+        <!-- תת-טאב 2: היסטוריית הזמנות לפי ספק -->
+        <div id="ownSupPane-history" class="hidden space-y-4">
           <div class="card p-4 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
@@ -872,32 +876,60 @@
 
     <!-- 5. הגדרות מערכת -->
     <section id="osec-settings" class="owner-section hidden space-y-3">
-      <div class="card p-4 space-y-3 border-emerald-500/40">
-        <h2 class="text-base font-black text-emerald-400">הגדרות קופה, סף אזהרת הפרש, התראות ספקים ויעד חודשי</h2>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 text-xs">
-          <div class="bg-[#091322] p-3 rounded-xl border border-amber-500/50 space-y-2">
-            <label class="flex items-center gap-2 font-bold text-amber-300 cursor-pointer"><input id="sysDiscWarnToggle" type="checkbox" checked class="w-4 h-4 accent-amber-500" /><span>אזהרת הפרש קופה</span></label>
-            <div class="flex items-center gap-2"><span class="text-[11px] text-slate-400">סף:</span><input id="sysDiscWarnThresholdInput" type="number" value="20" min="0" class="input-dark !w-16 !min-h-[32px] text-center font-bold text-xs" /><span class="text-[11px] text-slate-400">₪</span></div>
-          </div>
-          <div class="bg-[#091322] p-3 rounded-xl border border-sky-500/50 space-y-1.5">
-            <label class="block font-bold text-sky-300">התראת ספק לפני סיום (ימים)</label>
-            <input id="sysSupAlertDaysInput" type="number" min="1" value="5" class="input-dark px-2 py-1 text-sm font-black text-center" />
-          </div>
-          <div class="bg-[#091322] p-3 rounded-xl border border-orange-500/50 space-y-1.5">
-            <label class="block font-bold text-orange-400">מחזור הזמנה ברירת מחדל (ימים)</label>
-            <input id="sysSupCycleDaysInput" type="number" min="1" value="30" class="input-dark px-2 py-1 text-sm font-black text-center" />
-          </div>
-          <div class="bg-[#091322] p-3 rounded-xl border border-[#26466d] space-y-1.5"><label class="block font-bold text-slate-300">יעד חודשי (₪)</label><input id="sysMonthlyTargetInput" type="number" value="75000" class="input-dark px-3 py-1.5 text-sm font-black text-center" /></div>
-          <div class="bg-[#091322] p-3 rounded-xl border border-[#26466d] space-y-1.5"><label class="block font-bold text-slate-300">קופה קטנה (₪)</label><input id="sysOpeningFloatInput" type="number" value="500" class="input-dark px-3 py-1.5 text-sm font-black text-center" /></div>
-          <div class="bg-[#091322] p-3 rounded-xl border border-rose-500/40 space-y-2">
-            <label class="flex items-center gap-2 font-bold text-rose-300 cursor-pointer"><input id="sysShortageAlertToggle" type="checkbox" checked class="w-4 h-4 accent-rose-500" /><span>התראת מייל חוסר</span></label>
-            <div class="flex items-center gap-2"><span class="text-[11px] text-slate-400">החלפה:</span><input id="sysCutoffHourInput" type="number" min="0" max="12" value="8" class="input-dark !w-14 !min-h-[30px] text-center font-bold text-xs" /><input id="sysShortageThresholdInput" type="number" value="0" min="0" class="hidden" /></div>
-          </div>
-        </div>
-        <button type="button" onclick="saveSystemSettingsFromOwner()" class="bg-emerald-600 text-white font-bold px-4 py-2 rounded-xl text-xs">שמור הגדרות מערכת ✓</button>
+      <div class="card p-2.5 flex flex-wrap items-center gap-1">
+        <button type="button" id="setSubBtn-general" onclick="switchSettingsSubTab('general')" class="seg-btn active">קופה והתראות</button>
+        <button type="button" id="setSubBtn-notify" onclick="switchSettingsSubTab('notify')" class="seg-btn">מייל ומנהל</button>
+        <button type="button" id="setSubBtn-years" onclick="switchSettingsSubTab('years')" class="seg-btn">ניהול שנים</button>
+        <button type="button" id="setSubBtn-guides" onclick="switchSettingsSubTab('guides')" class="seg-btn">מדריכים למוכרים</button>
       </div>
 
-      <div class="card p-4 space-y-3 border-sky-500/40">
+      <div id="setPane-general" class="card p-4 space-y-3 border-emerald-500/40">
+        <h2 class="text-base font-black text-emerald-400">הגדרות קופה, סף אזהרת הפרש, התראות ספקים ויעד חודשי</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 text-xs">
+          <div class="bg-[#091322] p-3 rounded-xl border border-amber-500/50 space-y-2 min-w-0">
+            <label class="flex items-center gap-2 font-bold text-amber-300 cursor-pointer"><input id="sysDiscWarnToggle" type="checkbox" checked class="w-4 h-4 accent-amber-500 shrink-0" /><span>אזהרת הפרש קופה</span></label>
+            <div class="flex items-center gap-2"><span class="text-[11px] text-slate-400 shrink-0">סף:</span><input id="sysDiscWarnThresholdInput" type="number" value="20" min="0" class="input-dark !w-20 !min-h-[34px] text-center font-bold text-xs" /><span class="text-[11px] text-slate-400">₪</span></div>
+          </div>
+          <div class="bg-[#091322] p-3 rounded-xl border border-sky-500/50 space-y-1.5 min-w-0">
+            <label class="block font-bold text-sky-300">התראת ספק לפני סיום (ימים)</label>
+            <input id="sysSupAlertDaysInput" type="number" min="1" value="5" class="input-dark w-full px-2 py-1 text-sm font-black text-center" />
+          </div>
+          <div class="bg-[#091322] p-3 rounded-xl border border-orange-500/50 space-y-1.5 min-w-0">
+            <label class="block font-bold text-orange-400">מחזור הזמנה ברירת מחדל (ימים)</label>
+            <input id="sysSupCycleDaysInput" type="number" min="1" value="30" class="input-dark w-full px-2 py-1 text-sm font-black text-center" />
+          </div>
+          <div class="bg-[#091322] p-3 rounded-xl border border-[#26466d] space-y-1.5 min-w-0">
+            <label class="block font-bold text-slate-300">יעד חודשי (₪)</label>
+            <input id="sysMonthlyTargetInput" type="number" value="75000" class="input-dark w-full px-3 py-1.5 text-sm font-black text-center" />
+          </div>
+          <div class="bg-[#091322] p-3 rounded-xl border border-[#26466d] space-y-1.5 min-w-0">
+            <label class="block font-bold text-slate-300">קופה קטנה (₪)</label>
+            <input id="sysOpeningFloatInput" type="number" value="500" class="input-dark w-full px-3 py-1.5 text-sm font-black text-center" />
+          </div>
+          <div class="bg-[#091322] p-3 rounded-xl border border-rose-500/40 space-y-2 min-w-0">
+            <label class="flex items-center gap-2 font-bold text-rose-300 cursor-pointer"><input id="sysShortageAlertToggle" type="checkbox" checked class="w-4 h-4 accent-rose-500 shrink-0" /><span>התראת מייל חוסר</span></label>
+            <div class="flex items-center gap-2"><span class="text-[11px] text-slate-400 shrink-0">החלפת יום (שעה):</span><input id="sysCutoffHourInput" type="number" min="0" max="12" value="8" class="input-dark !w-16 !min-h-[34px] text-center font-bold text-xs" /><input id="sysShortageThresholdInput" type="number" value="0" min="0" class="hidden" /></div>
+          </div>
+        </div>
+        <button type="button" onclick="saveSystemSettingsFromOwner()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-4 py-2 rounded-xl text-xs">שמור הגדרות מערכת ✓</button>
+      </div>
+
+      <div id="setPane-notify" class="hidden card p-4 space-y-3">
+        <h2 class="text-base font-black text-white">הגדרות מייל לבעלים ופרטי מנהל</h2>
+        <div class="bg-[#091322] p-3 rounded-xl border border-[#26466d] space-y-2">
+          <label class="flex items-center gap-2 text-xs font-bold cursor-pointer"><input id="emailNotifyToggle" type="checkbox" checked class="w-4 h-4 accent-orange-600" /><span>קבלת דוחות סוף יום למייל</span></label>
+          <input id="ownerEmailsInput" type="text" placeholder="כתובות מייל (מופרדות בפסיק)" class="input-dark w-full p-2 text-xs" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <input id="gasUrlOwnerInput" type="url" placeholder="קישור Apps Script (.../exec)" class="input-dark w-full p-2 text-xs sm:col-span-2" />
+          <input id="managerPhoneInput" type="tel" placeholder="נייד מנהל" class="input-dark w-full p-2 text-xs font-bold" />
+          <input id="managerEmailInput" type="email" placeholder="מייל מנהל" class="input-dark w-full p-2 text-xs" />
+          <input id="chatWebhookInput" type="url" placeholder="Webhook (לא חובה)" class="input-dark w-full p-2 text-xs" />
+          <button type="button" onclick="saveNotifySettings()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-4 py-2 rounded-xl text-xs">שמור ✓</button>
+        </div>
+      </div>
+
+      <div id="setPane-years" class="hidden card p-4 space-y-3 border-sky-500/40">
         <h2 class="text-base font-black text-sky-400">ניהול שנים (הקמת גיליון שנתי חדש)</h2>
         <div class="flex flex-wrap items-center gap-2 text-xs">
           <input id="newYearInput" type="number" min="2026" max="2040" placeholder="למשל 2028" class="input-dark !w-36 px-3 py-1.5 font-bold text-center" />
@@ -905,26 +937,11 @@
         </div>
       </div>
 
-      <div class="card p-4 space-y-3">
-        <h2 class="text-base font-black text-white">הגדרות מייל לבעלים ופרטי מנהל</h2>
-        <div class="bg-[#091322] p-3 rounded-xl border border-[#26466d] space-y-2">
-          <label class="flex items-center gap-2 text-xs font-bold cursor-pointer"><input id="emailNotifyToggle" type="checkbox" checked class="w-4 h-4 accent-orange-600" /><span>קבלת דוחות סוף יום למייל</span></label>
-          <input id="ownerEmailsInput" type="text" placeholder="כתובות מייל (מופרדות בפסיק)" class="input-dark w-full p-2 text-xs" />
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-          <input id="gasUrlOwnerInput" type="url" placeholder="קישור Apps Script (.../exec)" class="input-dark p-2 text-xs sm:col-span-2" />
-          <input id="managerPhoneInput" type="tel" placeholder="נייד מנהל" class="input-dark p-2 text-xs font-bold" />
-          <input id="managerEmailInput" type="email" placeholder="מייל מנהל" class="input-dark p-2 text-xs" />
-          <input id="chatWebhookInput" type="url" placeholder="Webhook (לא חובה)" class="input-dark p-2 text-xs" />
-          <button type="button" onclick="saveNotifySettings()" class="bg-emerald-600 text-white font-bold px-4 py-2 rounded-xl text-xs">שמור ✓</button>
-        </div>
-      </div>
-
-      <div class="card p-4 space-y-3">
+      <div id="setPane-guides" class="hidden card p-4 space-y-3">
         <h2 class="text-base font-black text-white">מדריך חדש למוכרים</h2>
         <input id="newGuideTitle" type="text" placeholder="כותרת" class="input-dark w-full p-2.5 text-xs" />
         <textarea id="newGuideSteps" rows="3" placeholder="שלבי הפתרון..." class="input-dark w-full p-2.5 text-xs"></textarea>
-        <button type="button" onclick="addNewGuide()" class="bg-orange-600 text-white font-bold px-4 py-2 rounded-xl text-xs">+ פרסם</button>
+        <button type="button" onclick="addNewGuide()" class="bg-orange-600 hover:bg-orange-500 text-white font-bold px-4 py-2 rounded-xl text-xs">+ פרסם</button>
       </div>
     </section>
   </main>
@@ -1133,9 +1150,17 @@
       document.querySelectorAll('.owner-tab').forEach(b => b.classList.remove('active'));
       document.getElementById('osec-' + tabName)?.classList.remove('hidden');
       document.getElementById('otab-' + tabName)?.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'instant' });
       if (tabName === 'income') renderAnalyticsTab();
       if (tabName === 'staff') { renderOwnerScheduleCalendar(); renderHoursDashboard(); renderOwnerStaffPhonesList(); renderOwnerEquipmentList(); }
       if (tabName === 'ops') renderOwnerOpsAll();
+    }
+    function switchSettingsSubTab(sub) {
+      ['general', 'notify', 'years', 'guides'].forEach(k => {
+        document.getElementById('setPane-' + k)?.classList.toggle('hidden', k !== sub);
+        document.getElementById('setSubBtn-' + k)?.classList.toggle('active', k === sub);
+      });
+      window.scrollTo({ top: 0, behavior: 'instant' });
     }
     function switchIncomeSubTab(sub) {
       ['daily', 'goals', 'charts', 'accuracy', 'expenses'].forEach(k => {
@@ -1143,6 +1168,7 @@
         document.getElementById('incSubBtn-' + k).classList.toggle('active', k === sub);
       });
       document.getElementById('analyticsScopeWrap').classList.toggle('hidden', sub === 'daily' || sub === 'expenses');
+      window.scrollTo({ top: 0, behavior: 'instant' });
       if (sub === 'expenses') renderExpensesTable();
       else renderAnalyticsTab();
     }
@@ -1151,6 +1177,7 @@
         document.getElementById('staffPane-' + k).classList.toggle('hidden', k !== sub);
         document.getElementById('staffSubBtn-' + k).classList.toggle('active', k === sub);
       });
+      window.scrollTo({ top: 0, behavior: 'instant' });
       if (sub === 'calendar') renderOwnerScheduleCalendar();
       if (sub === 'ocr') renderHoursDashboard();
       if (sub === 'directory') renderOwnerStaffPhonesList();
@@ -1161,14 +1188,16 @@
         document.getElementById('opsPane-' + k).classList.toggle('hidden', k !== sub);
         document.getElementById('opsSubBtn-' + k).classList.toggle('active', k === sub);
       });
+      window.scrollTo({ top: 0, behavior: 'instant' });
       renderOwnerOpsAll();
     }
     function switchOwnerSupSubTab(sub) {
       activeOwnerSupSub = sub;
-      ['order', 'catalog', 'planner'].forEach(s => {
+      ['order', 'history', 'catalog', 'planner'].forEach(s => {
         document.getElementById('ownSupPane-' + s)?.classList.toggle('hidden', s !== sub);
         document.getElementById('ownSupTabBtn-' + s)?.classList.toggle('active', s === sub);
       });
+      window.scrollTo({ top: 0, behavior: 'instant' });
       renderOwnerSupplierModule();
     }
 
@@ -2493,7 +2522,7 @@
       });
       const vSel = document.getElementById('ownSupVendorSelect'); if (vSel) vSel.value = ord.supplier;
       const sod = document.getElementById('ownSupOrderDateInput'); if (sod) sod.value = defIso;
-      persistOwnWorkingOrder(); renderOwnerSupplierModule();
+      persistOwnWorkingOrder(); switchOwnerSupSubTab('order');
       showOwnerToast(`ההזמנה של "${ord.supplier}" שוכפלה לטופס — בדוק כמויות ואשר ✓`);
     }
     async function deleteOwnWholeOrder(groupKey) {
