@@ -131,6 +131,10 @@
     .card { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
     .grid > * { min-width: 0; }
     .input-dark { box-sizing: border-box; max-width: 100%; min-width: 0; }
+    table, th, td { overflow-wrap: normal; word-break: normal; }
+    .overflow-x-auto { -webkit-overflow-scrolling: touch; }
+    .overflow-x-auto > table th { white-space: nowrap; }
+    .overflow-x-auto > table td { white-space: nowrap; }
     @keyframes topBarSweep { 0% { transform: translateX(100%); } 100% { transform: translateX(-260%); } }
     @keyframes spinRing { to { transform: rotate(360deg); } }
     @keyframes appViewIn { from { opacity: 0; transform: translateY(10px) scale(0.992); } to { opacity: 1; transform: translateY(0) scale(1); } }
@@ -862,9 +866,10 @@
               </div>
             </div>
 
-            <div class="p-4 rounded-xl bg-[#07192b] border border-[#1b3a5c] space-y-2">
+            <div class="p-4 rounded-xl bg-[#07192b] border border-[#1b3a5c] space-y-2.5">
               <h3 class="text-xs font-extrabold text-white">רשימת כל המוצרים, ספקים, השוואת מחירים ומגמות</h3>
-              <div class="overflow-x-auto">
+              <div id="mgrCatalogMobileCards" class="md:hidden space-y-2.5"></div>
+              <div class="hidden md:block overflow-x-auto">
                 <table class="w-full text-xs text-right">
                   <thead><tr class="border-b border-[#23476e] text-slate-300"><th class="py-2 px-2">מוצר</th><th class="px-2">קטגוריה</th><th class="px-2">תת-כמות / קרטון</th><th class="px-2">ספקים ומחירים (כולל/לפני מע״מ)</th><th class="px-2">הערות</th><th class="px-2">פעולות</th></tr></thead>
                   <tbody id="mgrCatalogTableBody" class="divide-y divide-[#1b3a5c]"></tbody>
@@ -893,7 +898,8 @@
                 </div>
               </div>
 
-              <div class="overflow-x-auto">
+              <div id="mgrPlannerMobileCards" class="md:hidden space-y-2.5"></div>
+              <div class="hidden md:block overflow-x-auto">
                 <table class="w-full text-xs text-right">
                   <thead><tr class="border-b border-[#23476e] text-slate-300"><th class="py-2 px-2">מוצר</th><th class="px-2">מלאי משוער</th><th class="px-2">ייגמר בעוד</th><th class="px-2">המלצה למחזור</th><th class="px-2">קרטונים לבדיקה</th><th class="px-2">יספיק ל...</th><th class="px-2">עלות (ספק זול)</th></tr></thead>
                   <tbody id="mgrPlannerTableBody" class="divide-y divide-[#1b3a5c]"></tbody>
@@ -3259,38 +3265,57 @@
       }
 
       const catBody = document.getElementById("mgrCatalogTableBody");
-      if (catBody) {
-        catBody.innerHTML = filteredSummaries.length
-          ? filteredSummaries.map(s => {
-              const vEntries = Object.entries(s.vendorSpecs).filter(([, sp]) => sp.unitPriceIncVat > 0);
-              const minInc = vEntries.length ? Math.min(...vEntries.map(([, sp]) => sp.unitPriceIncVat)) : 0;
-              const vHtml = vEntries.length
-                ? vEntries.map(([vn, sp]) => {
-                    const isBest = sp.unitPriceIncVat === minInc && vEntries.length > 1;
-                    const trPct = s.trendBadges[vn];
-                    const trHtml = trPct !== undefined && trPct !== 0
-                      ? `<span class="mr-1 px-1.5 py-0.5 rounded text-[10px] font-black ${trPct > 0 ? 'bg-rose-500/20 text-rose-400' : 'bg-emerald-500/20 text-emerald-400'}">${trPct > 0 ? '▲ +' : '▼ '}${trPct}%</span>`
-                      : '';
-                    const packInc = Math.round(sp.unitPriceIncVat * s.packSize * 100) / 100;
-                    return `<div class="${isBest ? 'text-emerald-400 font-black' : 'text-slate-300'}">${esc(vn)}: ${sp.unitPriceExVat} ₪ לפני מע״מ | <strong>${sp.unitPriceIncVat} ₪ כולל מע״מ</strong>/יח׳ (${packInc} ₪/קרטון)${trHtml}${isBest ? ' ★ זול' : ''}</div>`;
-                  }).join("")
-                : '<span class="text-slate-400">לא הוזן מחיר</span>';
-
-              const firstVend = vEntries.length ? vEntries[0][0] : "";
-              return `<tr>
-                <td class="py-2 px-2 font-bold text-white">${esc(s.itemName)}</td>
-                <td class="px-2">${s.category}</td>
-                <td class="px-2 tabular-nums">תת-כמות: <strong>${s.subPackQty}</strong><br/><span class="text-slate-400">קרטון: ${s.packSize} יח׳</span></td>
-                <td class="px-2">${vHtml}</td>
-                <td class="px-2 text-slate-300">${esc(s.note || '-')}</td>
-                <td class="px-2 whitespace-nowrap">
-                  <button type="button" onclick="startEditMgrCatalogEntry('${jsq(s.itemName)}','${jsq(firstVend)}')" class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-sky-600/20 text-sky-300 font-bold ml-1">${uiIcon("edit", "w-3 h-3")}<span>ערוך</span></button>
-                  <button type="button" onclick="deleteMgrCatalogEntry('${jsq(s.itemName)}','')" class="px-2 py-0.5 rounded bg-rose-600/20 text-rose-400 font-bold">✕</button>
-                </td>
-              </tr>`;
+      const catMob = document.getElementById("mgrCatalogMobileCards");
+      const catRowsHtml = [];
+      const catCardsHtml = [];
+      filteredSummaries.forEach(s => {
+        const vEntries = Object.entries(s.vendorSpecs).filter(([, sp]) => sp.unitPriceIncVat > 0);
+        const minInc = vEntries.length ? Math.min(...vEntries.map(([, sp]) => sp.unitPriceIncVat)) : 0;
+        const vHtml = vEntries.length
+          ? vEntries.map(([vn, sp]) => {
+              const isBest = sp.unitPriceIncVat === minInc && vEntries.length > 1;
+              const trPct = s.trendBadges[vn];
+              const trHtml = trPct !== undefined && trPct !== 0
+                ? `<span class="mr-1 px-1.5 py-0.5 rounded text-[10px] font-black ${trPct > 0 ? 'bg-rose-500/20 text-rose-400' : 'bg-emerald-500/20 text-emerald-400'}">${trPct > 0 ? '▲ +' : '▼ '}${trPct}%</span>`
+                : '';
+              const packInc = Math.round(sp.unitPriceIncVat * s.packSize * 100) / 100;
+              return `<div class="${isBest ? 'text-emerald-400 font-black' : 'text-slate-300'}">${esc(vn)}: ${sp.unitPriceExVat} ₪ לפני מע״מ | <strong>${sp.unitPriceIncVat} ₪ כולל מע״מ</strong>/יח׳ (${packInc} ₪/קרטון)${trHtml}${isBest ? ' ★ זול' : ''}</div>`;
             }).join("")
-          : '<tr><td colspan="6" class="py-4 text-center text-slate-400">אין מוצרים התואמים לסינון</td></tr>';
-      }
+          : '<span class="text-slate-400">לא הוזן מחיר</span>';
+
+        const firstVend = vEntries.length ? vEntries[0][0] : "";
+        catRowsHtml.push(`<tr>
+          <td class="py-2 px-2 font-bold text-white">${esc(s.itemName)}</td>
+          <td class="px-2">${esc(s.category)}</td>
+          <td class="px-2 tabular-nums">תת-כמות: <strong>${s.subPackQty}</strong><br/><span class="text-slate-400">קרטון: ${s.packSize} יח׳</span></td>
+          <td class="px-2">${vHtml}</td>
+          <td class="px-2 text-slate-300">${esc(s.note || '-')}</td>
+          <td class="px-2 whitespace-nowrap">
+            <button type="button" onclick="startEditMgrCatalogEntry('${jsq(s.itemName)}','${jsq(firstVend)}')" class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-sky-600/20 text-sky-300 font-bold ml-1">${uiIcon("edit", "w-3 h-3")}<span>ערוך</span></button>
+            <button type="button" onclick="deleteMgrCatalogEntry('${jsq(s.itemName)}','')" class="px-2 py-0.5 rounded bg-rose-600/20 text-rose-400 font-bold">✕</button>
+          </td>
+        </tr>`);
+        catCardsHtml.push(`<div class="p-3 rounded-xl bg-[#051321] border border-[#23476e] space-y-2 text-xs">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <div class="font-extrabold text-white text-sm">${esc(s.itemName)}</div>
+              <div class="flex flex-wrap items-center gap-1.5 mt-1 text-[11px] text-slate-400">
+                <span class="px-2 py-0.5 rounded-full bg-[#0c2238] border border-[#23476e] text-slate-200 font-bold">${esc(s.category)}</span>
+                <span class="tabular-nums">תת-כמות: <strong class="text-slate-200">${s.subPackQty}</strong></span>
+                <span class="tabular-nums">• קרטון: <strong class="text-slate-200">${s.packSize} יח׳</strong></span>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="startEditMgrCatalogEntry('${jsq(s.itemName)}','${jsq(firstVend)}')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-sky-600/20 text-sky-300 font-bold">${uiIcon("edit", "w-3.5 h-3.5")}<span>ערוך</span></button>
+              <button type="button" onclick="deleteMgrCatalogEntry('${jsq(s.itemName)}','')" class="px-2.5 py-1 rounded-lg bg-rose-600/20 text-rose-400 font-bold">✕</button>
+            </div>
+          </div>
+          <div class="pt-1.5 border-t border-[#1b3a5c] space-y-1 text-[11px] leading-relaxed">${vHtml}</div>
+          ${s.note ? `<div class="text-[11px] text-slate-400 pt-1 border-t border-[#1b3a5c]">הערה: ${esc(s.note)}</div>` : ''}
+        </div>`);
+      });
+      if (catBody) catBody.innerHTML = catRowsHtml.length ? catRowsHtml.join("") : '<tr><td colspan="6" class="py-4 text-center text-slate-400">אין מוצרים התואמים לסינון</td></tr>';
+      if (catMob) catMob.innerHTML = catCardsHtml.length ? catCardsHtml.join("") : '<div class="py-4 text-center text-xs text-slate-400">אין מוצרים התואמים לסינון</div>';
 
       const recBox = document.getElementById("mgrSystemRecommendationsBox");
       if (recBox) {
@@ -3313,31 +3338,50 @@
       }
 
       const planBody = document.getElementById("mgrPlannerTableBody");
+      const planMob = document.getElementById("mgrPlannerMobileCards");
       const planFoot = document.getElementById("mgrPlannerSummaryFooter");
-      if (planBody) {
+      if (planBody || planMob) {
         const now = new Date(), todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate());
         let totalSimCost = 0, maxSimDays = 0;
-        planBody.innerHTML = filteredSummaries.length
-          ? filteredSummaries.map(s => {
-              const simCartons = state.plannerSimCartons[s.itemName] !== undefined ? Number(state.plannerSimCartons[s.itemName]) : s.recCartons;
-              const addedPieces = simCartons * s.packSize;
-              const simDays = s.dailyRate > 0 ? Math.round((s.estStockToday + addedPieces) / s.dailyRate) : null;
-              if (simDays && simDays > maxSimDays) maxSimDays = simDays;
-              const cost = Math.round(addedPieces * (s.cheapestUnitPriceIncVat || 0));
-              totalSimCost += cost;
-              const endDtStr = simDays ? formatDMYFromDate(new Date(todayMid.getTime() + simDays * 86400000)) : "-";
+        const planRowsHtml = [], planCardsHtml = [];
+        filteredSummaries.forEach(s => {
+          const simCartons = state.plannerSimCartons[s.itemName] !== undefined ? Number(state.plannerSimCartons[s.itemName]) : s.recCartons;
+          const addedPieces = simCartons * s.packSize;
+          const simDays = s.dailyRate > 0 ? Math.round((s.estStockToday + addedPieces) / s.dailyRate) : null;
+          if (simDays && simDays > maxSimDays) maxSimDays = simDays;
+          const cost = Math.round(addedPieces * (s.cheapestUnitPriceIncVat || 0));
+          totalSimCost += cost;
+          const endDtStr = simDays ? formatDMYFromDate(new Date(todayMid.getTime() + simDays * 86400000)) : "-";
 
-              return `<tr>
-                <td class="py-2 px-2 font-bold">${esc(s.itemName)}</td>
-                <td class="px-2 tabular-nums">${s.estStockToday} יח׳</td>
-                <td class="px-2 font-bold ${s.lowStockAlert ? 'text-rose-400' : 'text-slate-200'} tabular-nums">${s.daysLeft !== null ? `${s.daysLeft} ימים (${s.nextOrderDate})` : '-'}</td>
-                <td class="px-2 font-bold text-emerald-400 tabular-nums">${s.recCartons} קרטון (${s.recPieces} יח׳)</td>
-                <td class="px-2"><input type="number" min="0" step="${s.anyPartial ? '0.5' : '1'}" value="${simCartons}" onchange="onMgrSimCartonChange('${jsq(s.itemName)}', this.value)" class="input-dark !w-20 !min-h-[32px] text-center font-black text-xs" /></td>
-                <td class="px-2 font-bold text-sky-300 tabular-nums">${simDays !== null ? `${simDays} ימים (עד ${endDtStr})` : '-'}</td>
-                <td class="px-2 font-bold tabular-nums">${cost ? cost.toLocaleString() + ' ₪' : '-'}</td>
-              </tr>`;
-            }).join("")
-          : '<tr><td colspan="7" class="py-4 text-center text-slate-400">אין מוצרים לתכנון</td></tr>';
+          planRowsHtml.push(`<tr>
+            <td class="py-2 px-2 font-bold">${esc(s.itemName)}</td>
+            <td class="px-2 tabular-nums">${s.estStockToday} יח׳</td>
+            <td class="px-2 font-bold ${s.lowStockAlert ? 'text-rose-400' : 'text-slate-200'} tabular-nums">${s.daysLeft !== null ? `${s.daysLeft} ימים (${s.nextOrderDate})` : '-'}</td>
+            <td class="px-2 font-bold text-emerald-400 tabular-nums">${s.recCartons} קרטון (${s.recPieces} יח׳)</td>
+            <td class="px-2"><input type="number" min="0" step="${s.anyPartial ? '0.5' : '1'}" value="${simCartons}" onchange="onMgrSimCartonChange('${jsq(s.itemName)}', this.value)" class="input-dark !w-20 !min-h-[32px] text-center font-black text-xs" /></td>
+            <td class="px-2 font-bold text-sky-300 tabular-nums">${simDays !== null ? `${simDays} ימים (עד ${endDtStr})` : '-'}</td>
+            <td class="px-2 font-bold tabular-nums">${cost ? cost.toLocaleString() + ' ₪' : '-'}</td>
+          </tr>`);
+          planCardsHtml.push(`<div class="p-3 rounded-xl bg-[#051321] border border-[#23476e] space-y-2 text-xs">
+            <div class="flex items-start justify-between gap-2">
+              <strong class="text-white text-sm">${esc(s.itemName)}</strong>
+              <span class="font-bold text-emerald-400 tabular-nums">${s.recCartons} קרטון מומלץ</span>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5 text-[11px] text-slate-300 tabular-nums">
+              <div>מלאי משוער: <strong>${s.estStockToday} יח׳</strong></div>
+              <div class="${s.lowStockAlert ? 'text-rose-400 font-bold' : ''}">סיום: ${s.daysLeft !== null ? `${s.daysLeft} ימים (${s.nextOrderDate})` : '-'}</div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-[#1b3a5c]">
+              <label class="flex items-center gap-2 text-[11px] font-bold"><span>קרטונים לבדיקה:</span><input type="number" min="0" step="${s.anyPartial ? '0.5' : '1'}" value="${simCartons}" onchange="onMgrSimCartonChange('${jsq(s.itemName)}', this.value)" class="input-dark !w-20 !min-h-[32px] text-center font-black text-xs" /></label>
+              <div class="text-left text-[11px] tabular-nums">
+                <div class="font-bold text-sky-300">${simDays !== null ? `יספיק ל-${simDays} ימים (עד ${endDtStr})` : '-'}</div>
+                <div class="font-extrabold text-emerald-400">${cost ? cost.toLocaleString() + ' ₪' : '-'}</div>
+              </div>
+            </div>
+          </div>`);
+        });
+        if (planBody) planBody.innerHTML = planRowsHtml.length ? planRowsHtml.join("") : '<tr><td colspan="7" class="py-4 text-center text-slate-400">אין מוצרים לתכנון</td></tr>';
+        if (planMob) planMob.innerHTML = planCardsHtml.length ? planCardsHtml.join("") : '<div class="py-4 text-center text-xs text-slate-400">אין מוצרים לתכנון</div>';
 
         if (planFoot) {
           planFoot.innerHTML = `<span>עלות משוערת (כולל מע״מ): <strong class="text-emerald-400">${totalSimCost.toLocaleString()} ₪</strong></span><span>טווח כיסוי מקסימלי: <strong class="text-sky-300">${maxSimDays ? maxSimDays + ' ימים' : '-'}</strong></span>`;
