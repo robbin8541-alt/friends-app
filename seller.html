@@ -94,41 +94,44 @@
       & .modal-sheet { background: #ffffff !important; border-color: #cbd5e1 !important; box-shadow: 0 20px 50px rgba(15, 23, 42, 0.22) !important; }
       & .sheet-grabber { background: rgba(100, 116, 139, 0.4) !important; }
       & .qty-mode-btn:not(.active) { color: #475569 !important; }
-      & #sellerSidebarNav > button:not(.btn-friends), & #mgrSidebarNav > button:not(.active) { background-color: #ffffff !important; color: #0f172a !important; border-color: #cbd5e1 !important; }
+      & .app-nav-tab { color: #334155 !important; }
+      & .app-nav-tab:hover:not(.active) { background: rgba(15, 23, 42, 0.05) !important; }
+      & .app-nav-tab.active { color: #c2410c !important; background: rgba(249, 115, 22, 0.1) !important; box-shadow: inset 0 0 0 1px rgba(234, 88, 12, 0.3) !important; }
       & #eodDiscrepancyWarningBanner { background-color: #fef2f2 !important; border-color: #dc2626 !important; color: #991b1b !important; }
     }
 
     header { background: light-dark(rgba(255,255,255,0.8), rgba(6,22,38,0.8)) !important; backdrop-filter: blur(18px) saturate(180%) !important; }
     header > div:first-child { max-width: none !important; width: 100% !important; padding-inline: clamp(0.75rem, 1.5vw, 1.5rem) !important; }
 
+    .app-nav-tab { transition: all 0.2s; color: #94a3b8; background: transparent; border: none; border-radius: 10px; min-height: 40px; display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; font-weight: 600; cursor: pointer; }
+    .app-nav-tab:hover:not(.active) { background: rgba(148, 163, 184, 0.08); color: #e2e8f0; }
+    .app-nav-tab.active { color: #ffffff !important; font-weight: 800; background: rgba(249, 115, 22, 0.14); box-shadow: inset 0 0 0 1px rgba(249, 115, 22, 0.35); }
     body:not(.manager-mode) #mgrSidebarNav { display: none !important; }
     @media (max-width: 1023px) {
       #sellerSidebarNav, body.manager-mode #mgrSidebarNav {
         position: fixed !important; bottom: 0; left: 0; right: 0; z-index: 45;
-        display: flex !important; overflow-x: auto; gap: 0.35rem !important;
-        padding: 0.4rem 0.45rem calc(0.45rem + env(safe-area-inset-bottom)) !important;
-        background: light-dark(rgba(255,255,255,0.94), rgba(6,22,38,0.94)) !important;
+        display: flex !important; overflow-x: auto; gap: 0.2rem !important;
+        padding: 0.35rem 0.4rem calc(0.4rem + env(safe-area-inset-bottom)) !important;
+        background: light-dark(rgba(255,255,255,0.92), rgba(6,22,38,0.92)) !important;
         backdrop-filter: blur(18px) saturate(180%) !important;
         border-top: 1px solid var(--border-subtle) !important;
-        box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.25);
+        box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.22);
         scrollbar-width: none;
+        justify-content: space-around;
       }
       #sellerSidebarNav::-webkit-scrollbar, body.manager-mode #mgrSidebarNav::-webkit-scrollbar { display: none; }
       #sellerSidebarNav.hidden { display: none !important; }
-      #sellerSidebarNav > button, body.manager-mode #mgrSidebarNav > button {
-        flex: 0 0 auto; white-space: nowrap; padding: 0.5rem 0.72rem !important;
-        font-size: 0.72rem !important; border-radius: 12px !important; min-height: 40px;
-        display: inline-flex; align-items: center; gap: 0.35rem;
+      #sellerSidebarNav .app-nav-tab, body.manager-mode #mgrSidebarNav .app-nav-tab {
+        flex: 1 0 auto; flex-direction: column; gap: 0.15rem; padding: 0.38rem 0.45rem !important;
+        font-size: 0.65rem !important; line-height: 1.15; min-height: 46px; border-radius: 12px; white-space: nowrap;
       }
-      body { padding-bottom: calc(5.4rem + env(safe-area-inset-bottom)) !important; }
+      body { padding-bottom: calc(5.2rem + env(safe-area-inset-bottom)) !important; }
     }
     @media (min-width: 1024px) {
-      #sellerSidebarNav, body.manager-mode #mgrSidebarNav { position: fixed !important; top: 82px; right: 0; bottom: 0; width: 252px; box-sizing: border-box; display: flex !important; flex-direction: column !important; gap: 0.5rem !important; padding: 1.15rem 0.9rem !important; background: var(--bg-header); border-left: 1px solid var(--border-subtle); overflow-y: auto; z-index: 25; }
+      #sellerSidebarNav, body.manager-mode #mgrSidebarNav { position: fixed !important; top: 82px; right: 0; bottom: 0; width: 244px; box-sizing: border-box; display: flex !important; flex-direction: column !important; gap: 0.45rem !important; padding: 1.1rem 0.85rem !important; background: var(--bg-header); border-left: 1px solid var(--border-subtle); overflow-y: auto; z-index: 35; }
       #sellerSidebarNav.hidden { display: none !important; }
-      #sellerSidebarNav > button, body.manager-mode #mgrSidebarNav > button { width: 100%; display: flex !important; align-items: center; justify-content: flex-start !important; text-align: right; padding: 0.75rem 0.95rem !important; font-size: 0.85rem !important; gap: 0.55rem; border-radius: 0.75rem !important; }
-      body.manager-mode #mgrSidebarNav > button:not(.active) { background-color: #0c2238; color: #e2e8f0; border: 1px solid #1b3a5c; font-weight: 800; }
-      body.manager-mode #mgrSidebarNav > button.active { background: linear-gradient(135deg, #f05323 0%, #d9380a 100%); color: #ffffff !important; box-shadow: 0 2px 10px rgba(240, 83, 35, 0.35); font-weight: 800; }
-      main { margin-right: 252px !important; margin-left: auto !important; max-width: min(1100px, calc(100% - 252px)) !important; padding-inline: 1.5rem !important; }
+      #sellerSidebarNav .app-nav-tab, body.manager-mode #mgrSidebarNav .app-nav-tab { flex: 0 0 auto !important; width: 100%; justify-content: flex-start !important; text-align: right; padding: 0.7rem 0.95rem !important; font-size: 0.84rem !important; gap: 0.55rem; }
+      main { margin-right: 244px !important; margin-left: auto !important; max-width: min(1120px, calc(100% - 244px)) !important; padding-inline: 1.5rem !important; }
     }
 
     .card { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
@@ -191,23 +194,23 @@
   </header>
 
   <main class="max-w-5xl mx-auto px-4 pt-4 space-y-5">
-    <div id="sellerSidebarNav" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-7 gap-2">
-      <button onclick="showSellerTab('closing')" id="tabBtnClosing" class="py-2.5 px-3 rounded-xl btn-friends font-extrabold text-xs shadow">סגירת קופה (Z)</button>
-      <button onclick="showSellerTab('shortages')" id="tabBtnShortages" class="py-2.5 px-3 rounded-xl bg-[#0c2238] text-slate-200 font-extrabold text-xs border border-[#1b3a5c]">חוסרים במלאי <span id="badgeShortagesCount" class="hidden mr-1 px-1.5 rounded-full bg-amber-500 text-white text-[10px]">0</span></button>
-      <button onclick="showSellerTab('queues')" id="tabBtnQueues" class="py-2.5 px-3 rounded-xl bg-[#0c2238] text-slate-200 font-extrabold text-xs border border-[#1b3a5c]">תורים <span id="badgeQueueCount" class="hidden mr-1 px-1.5 rounded-full bg-[#f05323] text-white text-[10px]">0</span></button>
-      <button onclick="showSellerTab('screens')" id="tabBtnScreens" class="py-2.5 px-3 rounded-xl bg-[#0c2238] text-slate-200 font-extrabold text-xs border border-[#1b3a5c]">24 מסכים <span id="badgeScreensCount" class="hidden mr-1 px-1.5 rounded-full bg-rose-500 text-white text-[10px]">0</span></button>
-      <button onclick="showSellerTab('snooker')" id="tabBtnSnooker" class="py-2.5 px-3 rounded-xl bg-[#0c2238] text-slate-200 font-extrabold text-xs border border-[#1b3a5c]">4 סנוקר <span id="badgeSnookerCount" class="hidden mr-1 px-1.5 rounded-full bg-rose-500 text-white text-[10px]">0</span></button>
-      <button onclick="showSellerTab('chat')" id="tabBtnChat" class="py-2.5 px-3 rounded-xl bg-[#0c2238] text-slate-200 font-extrabold text-xs border border-[#1b3a5c]">הודעות צוות</button>
-      <button onclick="showSellerTab('guides')" id="tabBtnGuides" class="py-2.5 px-3 rounded-xl bg-[#0c2238] text-slate-200 font-extrabold text-xs border border-[#1b3a5c]">איך מסדרים?</button>
-    </div>
+    <nav id="sellerSidebarNav" class="flex items-center gap-1">
+      <button type="button" onclick="showSellerTab('closing')" id="tabBtnClosing" class="app-nav-tab active"><svg class="ui-ico w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg><span>סגירת קופה</span></button>
+      <button type="button" onclick="showSellerTab('shortages')" id="tabBtnShortages" class="app-nav-tab"><svg class="ui-ico w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg><span>חוסרים <span id="badgeShortagesCount" class="hidden mr-1 px-1.5 rounded-full bg-amber-500 text-white text-[10px]">0</span></span></button>
+      <button type="button" onclick="showSellerTab('queues')" id="tabBtnQueues" class="app-nav-tab"><svg class="ui-ico w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>תורים <span id="badgeQueueCount" class="hidden mr-1 px-1.5 rounded-full bg-[#f05323] text-white text-[10px]">0</span></span></button>
+      <button type="button" onclick="showSellerTab('screens')" id="tabBtnScreens" class="app-nav-tab"><svg class="ui-ico w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg><span>24 מסכים <span id="badgeScreensCount" class="hidden mr-1 px-1.5 rounded-full bg-rose-500 text-white text-[10px]">0</span></span></button>
+      <button type="button" onclick="showSellerTab('snooker')" id="tabBtnSnooker" class="app-nav-tab"><svg class="ui-ico w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg><span>4 סנוקר <span id="badgeSnookerCount" class="hidden mr-1 px-1.5 rounded-full bg-rose-500 text-white text-[10px]">0</span></span></button>
+      <button type="button" onclick="showSellerTab('chat')" id="tabBtnChat" class="app-nav-tab"><svg class="ui-ico w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>הודעות צוות</span></button>
+      <button type="button" onclick="showSellerTab('guides')" id="tabBtnGuides" class="app-nav-tab"><svg class="ui-ico w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span>מדריכים</span></button>
+    </nav>
 
-    <div id="mgrSidebarNav" class="flex items-center gap-2">
-      <button type="button" id="mgrMainBtn-finance" onclick="showMgrMainTab('finance')" class="sub-pill active"><svg class="ui-ico w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg><span>1. מעטפות וכספים</span></button>
-      <button type="button" id="mgrMainBtn-staffEquip" onclick="showMgrMainTab('staffEquip')" class="sub-pill"><svg class="ui-ico w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>2. עובדים וציוד</span></button>
-      <button type="button" id="mgrMainBtn-suppliers" onclick="showMgrMainTab('suppliers')" class="sub-pill"><svg class="ui-ico w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg><span>3. ספקים והזמנות</span></button>
-      <button type="button" id="mgrMainBtn-ops" onclick="showMgrMainTab('ops')" class="sub-pill"><svg class="ui-ico w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg><span>4. תפעול ומשימות</span></button>
-      <button type="button" id="mgrMainBtn-settings" onclick="showMgrMainTab('settings')" class="sub-pill"><svg class="ui-ico w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>5. הגדרות</span></button>
-    </div>
+    <nav id="mgrSidebarNav" class="flex items-center gap-1">
+      <button type="button" id="mgrMainBtn-finance" onclick="showMgrMainTab('finance')" class="app-nav-tab active"><svg class="ui-ico w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg><span>מעטפות וכספים</span></button>
+      <button type="button" id="mgrMainBtn-staffEquip" onclick="showMgrMainTab('staffEquip')" class="app-nav-tab"><svg class="ui-ico w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>עובדים וציוד</span></button>
+      <button type="button" id="mgrMainBtn-suppliers" onclick="showMgrMainTab('suppliers')" class="app-nav-tab"><svg class="ui-ico w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg><span>ספקים והזמנות</span></button>
+      <button type="button" id="mgrMainBtn-ops" onclick="showMgrMainTab('ops')" class="app-nav-tab"><svg class="ui-ico w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg><span>תפעול ומשימות</span></button>
+      <button type="button" id="mgrMainBtn-settings" onclick="showMgrMainTab('settings')" class="app-nav-tab"><svg class="ui-ico w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>הגדרות</span></button>
+    </nav>
 
     <!-- TAB 1: סגירת קופה + טאב פנימי מחשבון שטרות ומטבעות -->
     <section id="tabClosing" class="space-y-4">
@@ -1365,7 +1368,7 @@
       ["closing", "shortages", "queues", "screens", "snooker", "chat", "guides"].forEach(t => {
         const cap = t.charAt(0).toUpperCase() + t.slice(1);
         document.getElementById("tab" + cap).classList.toggle("hidden", state.mode === "manager" || t !== tab);
-        document.getElementById("tabBtn" + cap).className = (t === tab) ? "py-2.5 px-3 rounded-xl btn-friends font-extrabold text-xs shadow" : "py-2.5 px-3 rounded-xl bg-[#0c2238] text-slate-200 font-extrabold text-xs border border-[#1b3a5c]";
+        document.getElementById("tabBtn" + cap).classList.toggle("active", t === tab);
       });
       if (tab === "chat") renderSellerTeamChat();
       window.scrollTo({ top: 0, behavior: "instant" });
