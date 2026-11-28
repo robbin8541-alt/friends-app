@@ -1303,7 +1303,7 @@
             ${clean ? `<a href="tel:${clean}" class="px-2 py-0.5 rounded bg-sky-600/20 text-sky-300 font-bold">חייג</a>` : ''}
             ${wa ? `<a href="https://wa.me/${wa}" target="_blank" class="px-2 py-0.5 rounded bg-emerald-600 text-white font-bold">וואטסאפ</a>` : ''}
             <button type="button" onclick="document.getElementById('ownerStaffNameInput').value='${name}';document.getElementById('ownerStaffCategorySelect').value='${cat}';document.getElementById('ownerStaffPhoneInput').value='${ph}';" class="px-2 py-0.5 rounded bg-slate-700 text-white font-bold">ערוך</button>
-            <button type="button" onclick="deleteOwnerStaffMember('${name}')" class="px-2 py-0.5 rounded bg-rose-600/20 text-rose-300 font-bold">מחק</button>
+            <button type="button" onclick="deleteOwnerStaffMember('${jsq(name)}')" class="px-2 py-0.5 rounded bg-rose-600/20 text-rose-300 font-bold">מחק</button>
           </div>
         </div>`;
       }).join('') : '<div class="text-slate-400">אין עובדים בקטגוריה זו</div>';
