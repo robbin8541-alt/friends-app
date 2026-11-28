@@ -97,6 +97,12 @@
       & .app-nav-tab { color: #334155 !important; }
       & .app-nav-tab:hover:not(.active) { background: rgba(15, 23, 42, 0.05) !important; }
       & .app-nav-tab.active { color: #c2410c !important; background: rgba(249, 115, 22, 0.1) !important; box-shadow: inset 0 0 0 1px rgba(234, 88, 12, 0.3) !important; }
+      & .eod-step-btn { background: #f8fafc !important; border-color: #cbd5e1 !important; color: #475569 !important; }
+      & .eod-step-btn.active { background: rgba(249, 115, 22, 0.1) !important; border-color: rgba(234, 88, 12, 0.45) !important; color: #c2410c !important; }
+      & .eod-step-btn.done:not(.active) { background: #ecfdf5 !important; border-color: rgba(16, 185, 129, 0.45) !important; color: #047857 !important; }
+      & .eod-step-num { background: #e2e8f0 !important; color: #334155 !important; }
+      & .eod-step-btn.active .eod-step-num { background: #ea580c !important; color: #ffffff !important; }
+      & .eod-step-btn.done:not(.active) .eod-step-num { background: #10b981 !important; color: #ffffff !important; }
       & #eodDiscrepancyWarningBanner { background-color: #fef2f2 !important; border-color: #dc2626 !important; color: #991b1b !important; }
     }
 
@@ -106,6 +112,14 @@
     .app-nav-tab { transition: all 0.2s; color: #94a3b8; background: transparent; border: none; border-radius: 10px; min-height: 40px; display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; font-weight: 600; cursor: pointer; }
     .app-nav-tab:hover:not(.active) { background: rgba(148, 163, 184, 0.08); color: #e2e8f0; }
     .app-nav-tab.active { color: #ffffff !important; font-weight: 800; background: rgba(249, 115, 22, 0.14); box-shadow: inset 0 0 0 1px rgba(249, 115, 22, 0.35); }
+    .eod-step-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.25rem; padding: 0.55rem 0.35rem; border-radius: 12px; border: 1px solid #1b3a5c; background: #07192b; color: #94a3b8; font-size: 0.72rem; font-weight: 700; cursor: pointer; transition: all 0.2s; text-align: center; }
+    @media (min-width: 640px) { .eod-step-btn { flex-direction: row; gap: 0.5rem; padding: 0.65rem 0.75rem; font-size: 0.78rem; } }
+    .eod-step-btn:hover:not(.active) { border-color: #2f5c8a; color: #e2e8f0; }
+    .eod-step-btn.active { background: rgba(249, 115, 22, 0.14); border-color: rgba(249, 115, 22, 0.55); color: #ffffff; font-weight: 800; }
+    .eod-step-btn.done:not(.active) { background: rgba(16, 185, 129, 0.1); border-color: rgba(16, 185, 129, 0.45); color: #6ee7b7; }
+    .eod-step-num { width: 22px; height: 22px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 900; background: #0c2238; color: #cbd5e1; flex-shrink: 0; }
+    .eod-step-btn.active .eod-step-num { background: #f97316; color: #ffffff; }
+    .eod-step-btn.done:not(.active) .eod-step-num { background: #10b981; color: #ffffff; }
     body:not(.manager-mode) #mgrSidebarNav { display: none !important; }
     @media (max-width: 1023px) {
       #sellerSidebarNav, body.manager-mode #mgrSidebarNav {
@@ -144,7 +158,7 @@
     @keyframes topBarSweep { 0% { transform: translateX(100%); } 100% { transform: translateX(-260%); } }
     @keyframes spinRing { to { transform: rotate(360deg); } }
     @keyframes appViewIn { from { opacity: 0; transform: translateY(10px) scale(0.992); } to { opacity: 1; transform: translateY(0) scale(1); } }
-    section:not(.hidden), .mgr-main-pane:not(.hidden), .mgr-se-pane:not(.hidden), [id^="mgrSupPane-"]:not(.hidden) { animation: appViewIn 220ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+    section:not(.hidden), .mgr-main-pane:not(.hidden), .mgr-se-pane:not(.hidden), [id^="mgrSupPane-"]:not(.hidden), .eod-step-pane:not(.hidden) { animation: appViewIn 220ms cubic-bezier(0.22, 1, 0.36, 1) both; }
     #topLoadingBar { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 9999; overflow: hidden; pointer-events: none; opacity: 0; transition: opacity 220ms ease; background: rgba(249,115,22,0.14); }
     #topLoadingBar.active { opacity: 1; }
     #topLoadingBar::after { content: ""; position: absolute; inset-block: 0; right: 0; width: 42%; border-radius: 999px; background: linear-gradient(90deg, transparent 0%, #f97316 45%, #fb923c 65%, transparent 100%); animation: topBarSweep 1.15s linear infinite; }
@@ -234,85 +248,158 @@
         </div>
 
         <div id="closingSubForm" class="space-y-4">
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div>
-              <label class="block text-xs text-slate-300 mb-1 font-bold">תאריך (יום עבודה — מתחלף ב-08:00)</label>
-              <select id="sellerDaySelect" onchange="userPickedDay=true;onSellerDaySelect();saveEodDraft()" class="input-dark text-sm font-bold"></select>
-              <div id="dayAlreadyClosedNotice" class="hidden mt-1.5 px-2.5 py-1.5 rounded-lg bg-rose-500/15 border border-rose-500/50 text-rose-300 text-[11px] font-extrabold flex items-center gap-1.5">
-                <svg class="ui-ico w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>סוף יום לתאריך זה כבר בוצע — לא ניתן לבצע סגירה כפולה על אותו יום</span>
-              </div>
+          <!-- פס התקדמות 4 שלבים -->
+          <div class="space-y-2">
+            <div class="grid grid-cols-4 gap-1.5 sm:gap-2" role="tablist" aria-label="שלבי סגירת קופה">
+              <button type="button" id="eodStepBtn-1" onclick="setEodStep(1)" class="eod-step-btn active"><span class="eod-step-num" id="eodStepNum-1">1</span><span>פרטי משמרת</span></button>
+              <button type="button" id="eodStepBtn-2" onclick="setEodStep(2)" class="eod-step-btn"><span class="eod-step-num" id="eodStepNum-2">2</span><span>סכומים</span></button>
+              <button type="button" id="eodStepBtn-3" onclick="setEodStep(3)" class="eod-step-btn"><span class="eod-step-num" id="eodStepNum-3">3</span><span>צילומי תיעוד</span></button>
+              <button type="button" id="eodStepBtn-4" onclick="setEodStep(4)" class="eod-step-btn"><span class="eod-step-num" id="eodStepNum-4">4</span><span>סיכום ואישור</span></button>
             </div>
-            <div>
-              <label class="block text-xs text-slate-300 mb-1 font-bold">סטטוס יום</label>
-              <select id="sellerStatusSelect" onchange="saveEodDraft()" class="input-dark text-sm font-bold">
-                <option value="פעיל רגיל">פעיל רגיל</option><option value="ליל שבת - סגור">ליל שבת - סגור</option><option value="חג - סגור">חג - סגור</option><option value="יום הזיכרון - סגור">יום הזיכרון - סגור</option><option value="צום / אבל - סגור">צום / אבל - סגור</option><option value="אירוע פרטי / סגור">אירוע פרטי / סגור</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-xs text-slate-300 mb-1 font-bold">שם המוכר (חובה לבחור)</label>
-              <select id="sellerNameSelect" onchange="onSellerNameChange();saveEodDraft()" class="input-dark text-sm font-bold"></select>
-              <input id="customSellerInput" type="text" oninput="saveEodDraft()" placeholder="הקלד שם מוכר..." class="input-dark text-sm mt-2 hidden" />
+            <div class="h-1.5 w-full rounded-full bg-[#07192b] border border-[#1b3a5c] overflow-hidden">
+              <div id="eodStepProgress" class="h-full rounded-full bg-gradient-to-l from-orange-500 to-amber-400 transition-all duration-300" style="width:25%"></div>
             </div>
           </div>
 
-          <div class="p-4 rounded-xl bg-[#07192b] border border-[#f05323]/50 space-y-3">
+          <!-- שלב 1: פרטי משמרת -->
+          <div id="eodStep-1" class="eod-step-pane space-y-4">
+            <div class="p-4 rounded-xl bg-[#07192b] border border-[#1b3a5c] space-y-4">
+              <div>
+                <h3 class="text-sm font-extrabold text-white">שלב 1 מתוך 4 — פרטי משמרת</h3>
+                <p class="text-xs text-slate-300 mt-0.5">ודא את תאריך יום העבודה, סטטוס היום ובחר את שם המוכר שסוגר את הקופה</p>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label class="block text-xs text-slate-300 mb-1 font-bold">תאריך (יום עבודה — מתחלף ב-08:00)</label>
+                  <select id="sellerDaySelect" onchange="userPickedDay=true;onSellerDaySelect();saveEodDraft();refreshEodWizardUI()" class="input-dark text-sm font-bold"></select>
+                  <div id="dayAlreadyClosedNotice" class="hidden mt-1.5 px-2.5 py-1.5 rounded-lg bg-rose-500/15 border border-rose-500/50 text-rose-300 text-[11px] font-extrabold flex items-center gap-1.5">
+                    <svg class="ui-ico w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>סוף יום לתאריך זה כבר בוצע — לא ניתן לבצע סגירה כפולה על אותו יום</span>
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs text-slate-300 mb-1 font-bold">סטטוס יום</label>
+                  <select id="sellerStatusSelect" onchange="saveEodDraft();refreshEodWizardUI()" class="input-dark text-sm font-bold">
+                    <option value="פעיל רגיל">פעיל רגיל</option><option value="ליל שבת - סגור">ליל שבת - סגור</option><option value="חג - סגור">חג - סגור</option><option value="יום הזיכרון - סגור">יום הזיכרון - סגור</option><option value="צום / אבל - סגור">צום / אבל - סגור</option><option value="אירוע פרטי / סגור">אירוע פרטי / סגור</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs text-slate-300 mb-1 font-bold">שם המוכר (חובה לבחור)</label>
+                  <select id="sellerNameSelect" onchange="onSellerNameChange();saveEodDraft();refreshEodWizardUI()" class="input-dark text-sm font-bold"></select>
+                  <input id="customSellerInput" type="text" oninput="saveEodDraft();refreshEodWizardUI()" placeholder="הקלד שם מוכר..." class="input-dark text-sm mt-2 hidden" />
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center justify-end gap-2">
+              <button type="button" onclick="eodNextStep()" class="px-5 py-2.5 rounded-xl btn-friends font-extrabold text-sm shadow inline-flex items-center gap-1.5"><span>המשך לסכומים</span><svg class="ui-ico w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
+            </div>
+          </div>
+
+          <!-- שלב 2: סריקה מהירה וסכומים -->
+          <div id="eodStep-2" class="eod-step-pane hidden space-y-4">
+            <div class="p-4 rounded-xl bg-[#07192b] border border-[#f05323]/50 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div><h3 class="text-sm font-extrabold text-[#ff764d]">סריקה מהירה (אופציונלי — לא נשמר ב-Drive)</h3><p class="text-xs text-slate-300">צלם מקרוב את שורות האשראי והמזומן בדוח Z למילוי אוטומטי</p></div>
+                <span id="ocrStatusBadge" class="px-2.5 py-1 rounded-full bg-[#051321] text-amber-300 text-xs font-bold border border-[#f05323]/40">מוכן לסריקה</span>
+              </div>
+              <input id="ocrCameraInput" type="file" accept="image/*" capture="environment" onchange="onCloseUpSelected(this)" class="hidden" />
+              <input id="ocrFileInput" type="file" accept="image/*" onchange="onCloseUpSelected(this)" class="hidden" />
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="document.getElementById('ocrCameraInput').click()" class="flex-1 py-2.5 px-4 rounded-xl btn-friends font-extrabold text-xs shadow">צלם מקרוב לסריקה אוטומטית</button>
+                <button type="button" onclick="document.getElementById('ocrFileInput').click()" class="py-2.5 px-4 rounded-xl bg-[#0c2238] border border-[#23476e] text-slate-200 font-bold text-xs">בחר תמונה מהמכשיר</button>
+              </div>
+              <div id="detectedNumbersBox" class="hidden pt-2 border-t border-[#1b3a5c]"><div id="detectedChips" class="flex flex-wrap gap-1.5"></div></div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-[#07192b] border border-[#1b3a5c] space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="text-sm font-extrabold text-white">שלב 2 מתוך 4 — הזנת סכומי קופה ומעטפה</h3>
+                <div class="text-xs text-slate-300">הפרש חי: <strong id="lblEnvelopeDiffLive" class="font-extrabold text-slate-400">טרם הוזן</strong></div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div><label class="block text-xs text-slate-300 mb-1 font-bold">מזומן שרשום בקבלה (Z) (₪)</label><input id="inpReceiptCash" type="number" oninput="updateSellerDiff();saveEodDraft()" placeholder="למשל 1608" class="input-dark text-lg font-extrabold text-emerald-400" /></div>
+                <div><label class="block text-xs text-slate-300 mb-1 font-bold">אשראי שרשום בקבלה (Z) (₪)</label><input id="inpReceiptCredit" type="number" oninput="updateSellerDiff();saveEodDraft()" placeholder="למשל 1221" class="input-dark text-lg font-extrabold text-sky-400" /></div>
+                <div>
+                  <div class="flex items-center justify-between mb-1"><label class="text-xs text-amber-300 font-bold">מזומן במעטפה בפועל (₪)</label><button type="button" onclick="switchClosingSubTab('calc')" class="text-[11px] text-orange-400 underline font-bold">פתח מחשבון ↗</button></div>
+                  <input id="inpEnvelopeActual" type="number" oninput="updateSellerDiff();saveEodDraft()" placeholder="ספור או חשב במחשבון" class="input-dark text-lg font-extrabold text-amber-300 border-amber-500/50" />
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3 border-t border-[#1b3a5c]">
+                <div><label class="block text-xs text-slate-300 mb-1 font-bold">הכנסה נוספת (₪)</label><input id="inpExtraIncome" type="number" oninput="updateSellerDiff();saveEodDraft()" placeholder="0" class="input-dark text-sm font-bold" /></div>
+                <div class="sm:col-span-2"><label class="block text-xs text-slate-300 mb-1 font-bold">פירוט הכנסה נוספת / הערה</label><input id="inpExtraDetails" type="text" oninput="saveEodDraft();refreshEodWizardUI()" placeholder="השכרה / הערה..." class="input-dark text-sm" /></div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-2">
+              <button type="button" onclick="eodPrevStep()" class="btn-secondary !py-2.5 !px-4 !text-xs inline-flex items-center gap-1.5"><svg class="ui-ico w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg><span>חזור לפרטים</span></button>
+              <button type="button" onclick="eodNextStep()" class="px-5 py-2.5 rounded-xl btn-friends font-extrabold text-sm shadow inline-flex items-center gap-1.5"><span>המשך לצילומי תיעוד</span><svg class="ui-ico w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
+            </div>
+          </div>
+
+          <!-- שלב 3: צילומי תיעוד חובה -->
+          <div id="eodStep-3" class="eod-step-pane hidden space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <div><h3 class="text-sm font-extrabold text-[#ff764d]">שלב 1 (אופציונלי — לא נשמר ב-Drive): סריקה מקרוב של אשראי ומזומן</h3><p class="text-xs text-slate-300">צלם מקרוב רק את שורות האשראי והמזומן למילוי אוטומטי מהיר</p></div>
-              <span id="ocrStatusBadge" class="px-2.5 py-1 rounded-full bg-[#051321] text-amber-300 text-xs font-bold border border-[#f05323]/40">מוכן לסריקה</span>
-            </div>
-            <input id="ocrCameraInput" type="file" accept="image/*" capture="environment" onchange="onCloseUpSelected(this)" class="hidden" />
-            <input id="ocrFileInput" type="file" accept="image/*" onchange="onCloseUpSelected(this)" class="hidden" />
-            <div class="flex flex-wrap gap-2">
-              <button type="button" onclick="document.getElementById('ocrCameraInput').click()" class="flex-1 py-2.5 px-4 rounded-xl btn-friends font-extrabold text-xs shadow">צלם מקרוב לסריקה אוטומטית</button>
-              <button type="button" onclick="document.getElementById('ocrFileInput').click()" class="py-2.5 px-4 rounded-xl bg-[#0c2238] border border-[#23476e] text-slate-200 font-bold text-xs">בחר תמונה מהמכשיר</button>
-            </div>
-            <div id="detectedNumbersBox" class="hidden pt-2 border-t border-[#1b3a5c]"><div id="detectedChips" class="flex flex-wrap gap-1.5"></div></div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div class="p-4 rounded-xl bg-[#07192b] border border-emerald-500/40 space-y-2.5">
-              <div class="flex items-center justify-between"><span class="text-xs font-extrabold text-emerald-400">תיעוד 1 (חובה): דוח Z מלא</span><span id="zFullBadge" class="text-[11px] text-rose-400 font-bold">חובה להעלות *</span></div>
-              <input id="zFullCameraInput" type="file" accept="image/*" capture="environment" onchange="onZFullSelected(this)" class="hidden" />
-              <input id="zFullFileInput" type="file" accept="image/*,application/pdf,*/*" onchange="onZFullSelected(this)" class="hidden" />
-              <div class="grid grid-cols-2 gap-2">
-                <button type="button" onclick="document.getElementById('zFullCameraInput').click()" class="py-2 px-3 rounded-lg bg-[#0c2238] border border-emerald-500/40 text-emerald-300 text-xs font-bold">צלם דוח Z מלא</button>
-                <button type="button" onclick="document.getElementById('zFullFileInput').click()" class="py-2 px-3 rounded-lg bg-[#0c2238] border border-[#23476e] text-slate-200 text-xs font-bold">העלה מהקבצים</button>
+              <div>
+                <h3 class="text-sm font-extrabold text-white">שלב 3 מתוך 4 — צילומי תיעוד (חובה)</h3>
+                <p class="text-xs text-slate-300 mt-0.5">העלה צילום ברור של דוח Z המלא וצילום של המעטפה לפני האישור הסופי</p>
               </div>
-              <div id="zFullPreviewBox" class="hidden pt-1"><img id="zFullPreviewImg" class="max-h-28 rounded-lg border border-slate-700 mx-auto object-contain" /></div>
+              <span id="eodPhotosProgressBadge" class="px-2.5 py-1 rounded-full bg-[#07192b] border border-[#1b3a5c] text-xs font-extrabold text-amber-300">0 / 2 הועלו</span>
             </div>
 
-            <div class="p-4 rounded-xl bg-[#07192b] border border-sky-500/40 space-y-2.5">
-              <div class="flex items-center justify-between"><span class="text-xs font-extrabold text-sky-400">תיעוד 2 (חובה): צילום מעטפה</span><span id="envPhotoBadge" class="text-[11px] text-rose-400 font-bold">חובה להעלות *</span></div>
-              <input id="envCameraInput" type="file" accept="image/*" capture="environment" onchange="onEnvelopeSelected(this)" class="hidden" />
-              <input id="envFileInput" type="file" accept="image/*,application/pdf,*/*" onchange="onEnvelopeSelected(this)" class="hidden" />
-              <div class="grid grid-cols-2 gap-2">
-                <button type="button" onclick="document.getElementById('envCameraInput').click()" class="py-2 px-3 rounded-lg bg-[#0c2238] border border-sky-500/40 text-sky-300 text-xs font-bold">צלם מעטפה</button>
-                <button type="button" onclick="document.getElementById('envFileInput').click()" class="py-2 px-3 rounded-lg bg-[#0c2238] border border-[#23476e] text-slate-200 text-xs font-bold">העלה מהקבצים</button>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="p-4 rounded-xl bg-[#07192b] border border-emerald-500/40 space-y-2.5">
+                <div class="flex items-center justify-between"><span class="text-xs font-extrabold text-emerald-400">תיעוד 1 (חובה): דוח Z מלא</span><span id="zFullBadge" class="text-[11px] text-rose-400 font-bold">חובה להעלות *</span></div>
+                <input id="zFullCameraInput" type="file" accept="image/*" capture="environment" onchange="onZFullSelected(this)" class="hidden" />
+                <input id="zFullFileInput" type="file" accept="image/*,application/pdf,*/*" onchange="onZFullSelected(this)" class="hidden" />
+                <div class="grid grid-cols-2 gap-2">
+                  <button type="button" onclick="document.getElementById('zFullCameraInput').click()" class="py-2.5 px-3 rounded-lg bg-[#0c2238] border border-emerald-500/40 text-emerald-300 text-xs font-bold">צלם דוח Z מלא</button>
+                  <button type="button" onclick="document.getElementById('zFullFileInput').click()" class="py-2.5 px-3 rounded-lg bg-[#0c2238] border border-[#23476e] text-slate-200 text-xs font-bold">העלה מהקבצים</button>
+                </div>
+                <div id="zFullPreviewBox" class="hidden pt-1"><img id="zFullPreviewImg" class="max-h-36 rounded-lg border border-slate-700 mx-auto object-contain" /></div>
               </div>
-              <div id="envPreviewBox" class="hidden pt-1"><img id="envPreviewImg" class="max-h-28 rounded-lg border border-slate-700 mx-auto object-contain" /></div>
+
+              <div class="p-4 rounded-xl bg-[#07192b] border border-sky-500/40 space-y-2.5">
+                <div class="flex items-center justify-between"><span class="text-xs font-extrabold text-sky-400">תיעוד 2 (חובה): צילום מעטפה</span><span id="envPhotoBadge" class="text-[11px] text-rose-400 font-bold">חובה להעלות *</span></div>
+                <input id="envCameraInput" type="file" accept="image/*" capture="environment" onchange="onEnvelopeSelected(this)" class="hidden" />
+                <input id="envFileInput" type="file" accept="image/*,application/pdf,*/*" onchange="onEnvelopeSelected(this)" class="hidden" />
+                <div class="grid grid-cols-2 gap-2">
+                  <button type="button" onclick="document.getElementById('envCameraInput').click()" class="py-2.5 px-3 rounded-lg bg-[#0c2238] border border-sky-500/40 text-sky-300 text-xs font-bold">צלם מעטפה</button>
+                  <button type="button" onclick="document.getElementById('envFileInput').click()" class="py-2.5 px-3 rounded-lg bg-[#0c2238] border border-[#23476e] text-slate-200 text-xs font-bold">העלה מהקבצים</button>
+                </div>
+                <div id="envPreviewBox" class="hidden pt-1"><img id="envPreviewImg" class="max-h-36 rounded-lg border border-slate-700 mx-auto object-contain" /></div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-2">
+              <button type="button" onclick="eodPrevStep()" class="btn-secondary !py-2.5 !px-4 !text-xs inline-flex items-center gap-1.5"><svg class="ui-ico w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg><span>חזור לסכומים</span></button>
+              <button type="button" onclick="eodNextStep()" class="px-5 py-2.5 rounded-xl btn-friends font-extrabold text-sm shadow inline-flex items-center gap-1.5"><span>המשך לסיכום ואישור</span><svg class="ui-ico w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
             </div>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div><label class="block text-xs text-slate-300 mb-1 font-bold">מזומן שרשום בקבלה (Z) (₪)</label><input id="inpReceiptCash" type="number" oninput="updateSellerDiff();saveEodDraft()" placeholder="למשל 1608" class="input-dark text-lg font-extrabold text-emerald-400" /></div>
-            <div><label class="block text-xs text-slate-300 mb-1 font-bold">אשראי שרשום בקבלה (Z) (₪)</label><input id="inpReceiptCredit" type="number" oninput="updateSellerDiff();saveEodDraft()" placeholder="למשל 1221" class="input-dark text-lg font-extrabold text-sky-400" /></div>
-            <div>
-              <div class="flex items-center justify-between mb-1"><label class="text-xs text-amber-300 font-bold">מזומן במעטפה בפועל (₪)</label><button type="button" onclick="switchClosingSubTab('calc')" class="text-[11px] text-orange-400 underline font-bold">פתח מחשבון ↗</button></div>
-              <input id="inpEnvelopeActual" type="number" oninput="updateSellerDiff();saveEodDraft()" placeholder="ספור או חשב במחשבון" class="input-dark text-lg font-extrabold text-amber-300 border-amber-500/50" />
+          <!-- שלב 4: סיכום ואישור -->
+          <div id="eodStep-4" class="eod-step-pane hidden space-y-4">
+            <div class="p-4 rounded-xl bg-[#07192b] border border-[#1b3a5c] space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#1b3a5c] pb-2.5">
+                <div>
+                  <h3 class="text-sm font-extrabold text-white">שלב 4 מתוך 4 — סיכום לפני שליחה</h3>
+                  <p class="text-xs text-slate-300 mt-0.5">בדוק שכל הנתונים והתמונות תקינים ולאחר מכן אשר את סגירת הקופה</p>
+                </div>
+                <div id="eodSummaryMissingBox" class="hidden flex flex-wrap gap-1.5"></div>
+              </div>
+
+              <div id="eodSummaryGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs"></div>
+
+              <div class="p-3.5 rounded-xl bg-[#051321] border border-[#1b3a5c] flex flex-wrap items-center justify-between gap-3">
+                <div class="text-xs text-slate-300">סה״כ (מעטפה + אשראי): <strong id="lblTotalDaily" class="text-white text-sm tabular-nums">0 ₪</strong></div>
+                <div class="text-xs">הפרש מעטפה: <strong id="lblEnvelopeDiff" class="text-sm font-extrabold text-slate-400">טרם הוזן</strong></div>
+              </div>
             </div>
-          </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-[#1b3a5c]">
-            <div><label class="block text-xs text-slate-300 mb-1 font-bold">הכנסה נוספת (₪)</label><input id="inpExtraIncome" type="number" oninput="updateSellerDiff();saveEodDraft()" placeholder="0" class="input-dark text-sm font-bold" /></div>
-            <div class="sm:col-span-2"><label class="block text-xs text-slate-300 mb-1 font-bold">פירוט הכנסה נוספת / הערה</label><input id="inpExtraDetails" type="text" oninput="saveEodDraft()" placeholder="השכרה / הערה..." class="input-dark text-sm" /></div>
-          </div>
-
-          <div class="p-3.5 rounded-xl bg-[#07192b] border border-[#1b3a5c] flex flex-wrap items-center justify-between gap-3">
-            <div class="text-xs text-slate-300">סה״כ (מעטפה + אשראי): <strong id="lblTotalDaily" class="text-white text-sm">0 ₪</strong></div>
-            <div class="text-xs">הפרש מעטפה: <strong id="lblEnvelopeDiff" class="text-sm font-extrabold text-slate-400">טרם הוזן</strong></div>
-            <div class="flex items-center gap-2">
-              <button type="button" onclick="openEodChecklistModal(false)" id="btnSubmitSeller" class="px-5 py-2.5 rounded-xl btn-friends font-extrabold text-sm shadow-lg">שמור דיווח סוף יום ✓</button>
-              <button type="button" onclick="openEodChecklistModal(true)" id="btnSubmitSellerWa" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs shadow-lg">שמור ושלח לווצאפ</button>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <button type="button" onclick="eodPrevStep()" class="btn-secondary !py-2.5 !px-4 !text-xs inline-flex items-center gap-1.5"><svg class="ui-ico w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg><span>חזור לתיעוד</span></button>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" onclick="openEodChecklistModal(false)" id="btnSubmitSeller" class="px-5 py-2.5 rounded-xl btn-friends font-extrabold text-sm shadow-lg">שמור דיווח סוף יום ✓</button>
+                <button type="button" onclick="openEodChecklistModal(true)" id="btnSubmitSellerWa" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs shadow-lg">שמור ושלח לווצאפ</button>
+              </div>
             </div>
           </div>
         </div>
@@ -1374,6 +1461,112 @@
       window.scrollTo({ top: 0, behavior: "instant" });
     }
 
+    let eodCurrentStep = 1;
+
+    function getSelectedSellerNameSafe() {
+      const sel = document.getElementById("sellerNameSelect")?.value || "";
+      if (sel === "__custom__") return (document.getElementById("customSellerInput")?.value || "").trim();
+      return sel.trim();
+    }
+
+    function setEodStep(step) {
+      eodCurrentStep = Math.max(1, Math.min(4, Number(step) || 1));
+      [1, 2, 3, 4].forEach(n => {
+        const pane = document.getElementById("eodStep-" + n);
+        if (pane) pane.classList.toggle("hidden", n !== eodCurrentStep);
+      });
+      const prog = document.getElementById("eodStepProgress");
+      if (prog) prog.style.width = (eodCurrentStep * 25) + "%";
+      refreshEodWizardUI();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function eodNextStep() {
+      if (eodCurrentStep === 1) {
+        const r = state.dailyRows[Number(document.getElementById("sellerDaySelect")?.value || 0)];
+        if (isDayAlreadyClosed(r)) {
+          applyClosedDayLockUI(true, r?.sellerName);
+          return showSellerToast("סוף יום לתאריך זה כבר בוצע — בחר תאריך פתוח", "error");
+        }
+        if (!getSelectedSellerNameSafe()) {
+          return showSellerToast("חובה לבחור שם מוכר לפני שממשיכים", "error");
+        }
+      }
+      if (eodCurrentStep === 3) {
+        if (!state.receiptPhotoBase64 || !state.envelopePhotoBase64) {
+          return showSellerToast("חובה להעלות את שני הצילומים (דוח Z + מעטפה)", "error");
+        }
+      }
+      if (eodCurrentStep < 4) setEodStep(eodCurrentStep + 1);
+    }
+
+    function eodPrevStep() {
+      if (eodCurrentStep > 1) setEodStep(eodCurrentStep - 1);
+    }
+
+    function refreshEodWizardUI() {
+      const sellerName = getSelectedSellerNameSafe();
+      const daySel = document.getElementById("sellerDaySelect");
+      const dayText = daySel && daySel.selectedIndex >= 0 ? daySel.options[daySel.selectedIndex].text : "—";
+      const statusText = document.getElementById("sellerStatusSelect")?.value || "פעיל רגיל";
+      const cashVal = document.getElementById("inpReceiptCash")?.value ?? "";
+      const credVal = document.getElementById("inpReceiptCredit")?.value ?? "";
+      const envVal = document.getElementById("inpEnvelopeActual")?.value ?? "";
+      const extraVal = document.getElementById("inpExtraIncome")?.value ?? "";
+      const extraDet = (document.getElementById("inpExtraDetails")?.value || "").trim();
+      const hasZ = Boolean(state.receiptPhotoBase64);
+      const hasEnv = Boolean(state.envelopePhotoBase64);
+      const photoCount = (hasZ ? 1 : 0) + (hasEnv ? 1 : 0);
+
+      const stepDone = {
+        1: Boolean(sellerName),
+        2: cashVal !== "" || credVal !== "" || envVal !== "",
+        3: hasZ && hasEnv,
+        4: Boolean(sellerName) && hasZ && hasEnv
+      };
+
+      const chkSvg = `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
+      [1, 2, 3, 4].forEach(n => {
+        const btn = document.getElementById("eodStepBtn-" + n);
+        const num = document.getElementById("eodStepNum-" + n);
+        if (!btn || !num) return;
+        const isActive = n === eodCurrentStep;
+        const isDone = Boolean(stepDone[n]);
+        btn.classList.toggle("active", isActive);
+        btn.classList.toggle("done", isDone);
+        num.innerHTML = (isDone && !isActive) ? chkSvg : String(n);
+      });
+
+      const pBadge = document.getElementById("eodPhotosProgressBadge");
+      if (pBadge) {
+        pBadge.textContent = `${photoCount} / 2 הועלו`;
+        pBadge.className = "px-2.5 py-1 rounded-full bg-[#07192b] border text-xs font-extrabold " +
+          (photoCount === 2 ? "border-emerald-500/50 text-emerald-400" : "border-[#1b3a5c] text-amber-300");
+      }
+
+      const grid = document.getElementById("eodSummaryGrid");
+      if (grid) {
+        const fmtNum = v => (v === "" ? "—" : Number(v).toLocaleString() + " ₪");
+        grid.innerHTML = `
+          <div class="p-2.5 rounded-xl bg-[#051321] border border-[#1b3a5c]"><div class="text-[11px] text-slate-400">תאריך וסטטוס</div><div class="font-extrabold text-white mt-0.5 truncate">${esc(dayText)}</div><div class="text-[11px] text-slate-300 truncate">${esc(statusText)}</div></div>
+          <div class="p-2.5 rounded-xl bg-[#051321] border ${sellerName ? 'border-[#1b3a5c]' : 'border-rose-500/50'}"><div class="text-[11px] text-slate-400">מוכר סוגר</div><div class="font-extrabold mt-0.5 ${sellerName ? 'text-white' : 'text-rose-400'}">${sellerName ? esc(sellerName) : 'לא נבחר *'}</div></div>
+          <div class="p-2.5 rounded-xl bg-[#051321] border border-[#1b3a5c]"><div class="text-[11px] text-slate-400">מזומן (Z) / אשראי (Z)</div><div class="font-extrabold text-emerald-400 mt-0.5 tabular-nums">${fmtNum(cashVal)} <span class="text-slate-400 font-normal">/</span> <span class="text-sky-400">${fmtNum(credVal)}</span></div></div>
+          <div class="p-2.5 rounded-xl bg-[#051321] border border-[#1b3a5c]"><div class="text-[11px] text-slate-400">מזומן במעטפה</div><div class="font-extrabold text-amber-300 mt-0.5 tabular-nums">${fmtNum(envVal)}</div>${Number(extraVal) ? `<div class="text-[11px] text-slate-300">נוסף: ${Number(extraVal).toLocaleString()} ₪${extraDet ? ' (' + esc(extraDet) + ')' : ''}</div>` : ''}</div>
+          <div class="p-2.5 rounded-xl bg-[#051321] border ${hasZ ? 'border-emerald-500/40' : 'border-rose-500/50'} col-span-1 sm:col-span-2"><div class="text-[11px] text-slate-400">צילום דוח Z מלא</div><div class="font-extrabold mt-0.5 ${hasZ ? 'text-emerald-400' : 'text-rose-400'}">${hasZ ? 'הועלה ✓' : 'חסר — חובה להעלות *'}</div></div>
+          <div class="p-2.5 rounded-xl bg-[#051321] border ${hasEnv ? 'border-sky-500/40' : 'border-rose-500/50'} col-span-1 sm:col-span-2"><div class="text-[11px] text-slate-400">צילום מעטפה</div><div class="font-extrabold mt-0.5 ${hasEnv ? 'text-sky-400' : 'text-rose-400'}">${hasEnv ? 'הועלה ✓' : 'חסר — חובה להעלות *'}</div></div>
+        `;
+      }
+
+      const missBox = document.getElementById("eodSummaryMissingBox");
+      if (missBox) {
+        const missingBtns = [];
+        if (!sellerName) missingBtns.push(`<button type="button" onclick="setEodStep(1)" class="px-2.5 py-1 rounded-lg bg-rose-500/15 border border-rose-500/40 text-rose-300 text-[11px] font-bold">השלם מוכר ←</button>`);
+        if (!hasZ || !hasEnv) missingBtns.push(`<button type="button" onclick="setEodStep(3)" class="px-2.5 py-1 rounded-lg bg-rose-500/15 border border-rose-500/40 text-rose-300 text-[11px] font-bold">העלה צילומים (${photoCount}/2) ←</button>`);
+        missBox.innerHTML = missingBtns.join("");
+        missBox.classList.toggle("hidden", missingBtns.length === 0);
+      }
+    }
+
     function switchClosingSubTab(sub) {
       const isCalc = sub === "calc";
       document.getElementById("closingSubForm").classList.toggle("hidden", isCalc);
@@ -1381,6 +1574,7 @@
       document.getElementById("eodSubBtnForm").classList.toggle("active", !isCalc);
       document.getElementById("eodSubBtnCalc").classList.toggle("active", isCalc);
       if (isCalc) recalcCoinsAndBills();
+      else refreshEodWizardUI();
     }
 
     function saveEodDraft() {
@@ -1424,6 +1618,7 @@
         if (d.extraDetails !== undefined) document.getElementById("inpExtraDetails").value = d.extraDetails;
         onSellerDaySelect();
         updateSellerDiff();
+        refreshEodWizardUI();
       } catch (e) {}
     }
 
@@ -1643,6 +1838,7 @@
       saveEodDraft();
       resetCoinCalc();
       switchClosingSubTab("form");
+      setEodStep(2);
       showSellerToast(`הועבר ${valToSet.toLocaleString()} ₪ למעטפה והמחשבון אופס ✓`);
     }
 
@@ -3829,8 +4025,8 @@
         } else { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(file); }
       });
     }
-    async function onZFullSelected(inp) { if (inp.files && inp.files[0]) { state.receiptPhotoBase64 = await fileToBase64(inp.files[0]); document.getElementById("zFullBadge").textContent = inp.files[0].name + " ✓"; document.getElementById("zFullBadge").className = "text-[11px] text-emerald-400 font-bold"; if (inp.files[0].type.startsWith("image/")) { document.getElementById("zFullPreviewImg").src = state.receiptPhotoBase64; document.getElementById("zFullPreviewBox").classList.remove("hidden"); } } }
-    async function onEnvelopeSelected(inp) { if (inp.files && inp.files[0]) { state.envelopePhotoBase64 = await fileToBase64(inp.files[0]); document.getElementById("envPhotoBadge").textContent = inp.files[0].name + " ✓"; document.getElementById("envPhotoBadge").className = "text-[11px] text-sky-400 font-bold"; if (inp.files[0].type.startsWith("image/")) { document.getElementById("envPreviewImg").src = state.envelopePhotoBase64; document.getElementById("envPreviewBox").classList.remove("hidden"); } } }
+    async function onZFullSelected(inp) { if (inp.files && inp.files[0]) { state.receiptPhotoBase64 = await fileToBase64(inp.files[0]); document.getElementById("zFullBadge").textContent = inp.files[0].name + " ✓"; document.getElementById("zFullBadge").className = "text-[11px] text-emerald-400 font-bold"; if (inp.files[0].type.startsWith("image/")) { document.getElementById("zFullPreviewImg").src = state.receiptPhotoBase64; document.getElementById("zFullPreviewBox").classList.remove("hidden"); } refreshEodWizardUI(); } }
+    async function onEnvelopeSelected(inp) { if (inp.files && inp.files[0]) { state.envelopePhotoBase64 = await fileToBase64(inp.files[0]); document.getElementById("envPhotoBadge").textContent = inp.files[0].name + " ✓"; document.getElementById("envPhotoBadge").className = "text-[11px] text-sky-400 font-bold"; if (inp.files[0].type.startsWith("image/")) { document.getElementById("envPreviewImg").src = state.envelopePhotoBase64; document.getElementById("envPreviewBox").classList.remove("hidden"); } refreshEodWizardUI(); } }
     async function onFaultFileSelected(inp, t) { if (inp.files && inp.files[0]) { const b = await fileToBase64(inp.files[0]); if (t === "screen") { state.faultScreenPhotoBase64 = b; document.getElementById("faultScreenFileBadge").textContent = "צורף ✓"; } else { state.faultSnookerPhotoBase64 = b; document.getElementById("faultSnookerFileBadge").textContent = "צורף ✓"; } } }
     async function onShortageFileSelected(inp) { if (inp.files && inp.files[0]) { state.shortagePhotoBase64 = await fileToBase64(inp.files[0]); document.getElementById("shortPhotoBadge").textContent = "צורף ✓"; } }
 
@@ -3912,15 +4108,25 @@
       document.getElementById("zFullBadge").textContent = "חובה להעלות *"; document.getElementById("zFullBadge").className = "text-[11px] text-rose-400 font-bold";
       document.getElementById("envPhotoBadge").textContent = "חובה להעלות *"; document.getElementById("envPhotoBadge").className = "text-[11px] text-rose-400 font-bold";
       document.getElementById("zFullPreviewBox").classList.add("hidden"); document.getElementById("envPreviewBox").classList.add("hidden");
-      document.getElementById("detectedNumbersBox").classList.add("hidden"); resetCoinCalc(); updateSellerDiff();
+      document.getElementById("detectedNumbersBox").classList.add("hidden"); resetCoinCalc(); updateSellerDiff(); setEodStep(1);
     }
     function updateSellerDiff() {
       const cashZ = Number(document.getElementById("inpReceiptCash").value) || 0, cred = Number(document.getElementById("inpReceiptCredit").value) || 0, ex = Number(document.getElementById("inpExtraIncome").value) || 0;
       const envStr = document.getElementById("inpEnvelopeActual").value, envN = envStr === "" ? cashZ : Number(envStr);
       document.getElementById("lblTotalDaily").textContent = (envN + cred + ex).toLocaleString() + " ₪";
       const el = document.getElementById("lblEnvelopeDiff");
-      if (envStr === "") { el.textContent = "טרם הוזן"; el.className = "text-sm font-extrabold text-slate-400"; }
-      else { const d = Number(envStr) - cashZ; el.textContent = `${d>0?'+':''}${d} ₪ ${d===0?'(מדויק ✓)':(d>0?'(עודף)':'(חוסר)')}`; el.className = "text-sm font-extrabold " + (d===0?"text-emerald-400":(d>0?"text-sky-400":"text-rose-400")); }
+      const liveEl = document.getElementById("lblEnvelopeDiffLive");
+      if (envStr === "") {
+        el.textContent = "טרם הוזן"; el.className = "text-sm font-extrabold text-slate-400";
+        if (liveEl) { liveEl.textContent = "טרם הוזן"; liveEl.className = "font-extrabold text-slate-400"; }
+      } else {
+        const d = Number(envStr) - cashZ;
+        const txt = `${d>0?'+':''}${d} ₪ ${d===0?'(מדויק ✓)':(d>0?'(עודף)':'(חוסר)')}`;
+        const cls = d===0?"text-emerald-400":(d>0?"text-sky-400":"text-rose-400");
+        el.textContent = txt; el.className = "text-sm font-extrabold " + cls;
+        if (liveEl) { liveEl.textContent = txt; liveEl.className = "font-extrabold " + cls; }
+      }
+      refreshEodWizardUI();
     }
     let _submittingReport = false;
     async function submitSellerReport(sendWa) {
